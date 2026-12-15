@@ -142,7 +142,7 @@ theorem posDef_of_leading_submatrix_posDef_and_det_pos
       rfl;
     · contrapose! hv;
       ext i; by_cases hi : i = Fin.last n <;> simp_all +decide [ Finsupp.ext_iff ] ;
-      convert hv ⟨ i.val, lt_of_le_of_ne ( Fin.le_last _ ) ( by simpa [ Fin.ext_iff ] using hi ) ⟩;
+      simpa [Finsupp.comapDomain] using hv ⟨i.val, lt_of_le_of_ne (Fin.le_last _) (by simpa [Fin.ext_iff] using hi)⟩
   · -- Since $v (Fin.last n) \neq 0$, we have $schurComplement M * (v (Fin.last n))^2 > 0$.
     have h_schur_pos : 0 < schurComplement M * (v (Fin.last n))^2 := by
       exact mul_pos ( schur_complement_pos M hM hA hdet ) ( by positivity );

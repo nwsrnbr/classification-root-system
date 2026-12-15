@@ -1,0 +1,580 @@
+\subsection{2分岐以下の場合の分類}
+
+\filebox{
+  RootSystem.Classification.Branch.PathCase
+}
+
+この節では，$m \in \N,\ C \in \M_m(\Z)$とする．
+
+ルート系のことは一旦忘れて，一般のグラフの話をする．
+
+\begin{theorem}
+  \label{thm:exists_path_order}
+  \lean{exists_path_order}
+  \leanok
+  \uses{}
+  有限グラフが連結で，閉路を持たず，各頂点の次数が高々2であるとき，そのグラフの頂点を一直線に並べることができる：
+
+  $\alpha$は空でない有限集合とし，$a, b \in \alpha$が隣接しているとき$a \sim b$と書く(隣接の定義は任意)．
+  また，以下がすべて成り立つとする：
+  \begin{enumerate}[label=(\roman*)]
+    \item 任意の$a, b \in \alpha$に対し，$a \sim b$ならば$b \sim a$である．\label{enum:hsymm}
+    \item 任意の$a \in \alpha$に対し，$a \not\sim a$である．\label{enum:hirr}
+    \item 任意の$S \subseteq \alpha$に対し，$S$が空でも$\alpha$でもないとき，$a \in S,\ b \notin S$で$a \sim b$となるものが存在する(連結である)．\label{enum:hconn}
+    \item 任意の$3 \le k$と任意の単射$f : \mapinj{[k]}{\alpha}$に対し，「任意の$i \in [k]$に対し，$f(i) \sim f(i + 1 \mod k)$が成り立つ」は偽である(閉路がない)．\label{enum:hacyc}
+    \item 任意の$a, b, c, d \in \alpha$に対し，$a \sim b,\ a \sim c,\ a \sim d$がすべて成り立つならば$b, c, d$のうち少なくとも1組は等しい(次数は高々2)．\label{enum:hdeg}
+  \end{enumerate}
+  このとき，$g : \map{\N}{\alpha}$で，以下をすべて満たすものが存在する：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $g|_{[\#\alpha]}$は単射である．
+    \item $g|_{[\#\alpha]}$は全射である．
+    \item $i, j < \#\alpha$のとき，$g(i) \sim g(j)$と$i + 1 = j\ \lor\ j + 1 = i$は同値である．
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  $k \in \N$に対し，命題$Q(k)$を「以下の条件を満たす$\alpha$のリスト(並び順や重複を区別する集合のようなもの) $l$が存在する」と定義する：
+  \begin{enumerate}[label=(q\arabic*)]
+    \item $l$の要素に重複はない．\label{enum:hnd}
+    \item $l$において，要素$a, b$が隣接していれば，$a \sim b$である．\label{enum:hch}
+    \item $l$の長さは$k$である．
+  \end{enumerate}
+  $K = \max \set{k \le \#\alpha}{Q(k)}$と定める．
+  $\alpha$は空でないから$a_0 \in \alpha$がとれる．
+  $a_0$のみからなるリスト$L_0 := (a_0)$を考えると，$Q(1)$は真である．
+  また，任意の$\alpha$のリスト$l$に対し，$l$の要素に重複がなければ，$l$の長さ$k$は$\#\alpha$以下である．
+  よって，$l = L_0$のとき，$1 = k \le \#\alpha$である．
+  したがって，$1 \le K$がわかる．
+  もちろん，$Q(K)$も真であるから，$l := (l_0, \ldots, l_{K-1})$を$Q(K)$の条件を満たす$\alpha$のリストとする．
+  また，任意のリスト$l'$に対し，\ref{enum:hnd}, \ref{enum:hch}を満たすとき，$l'$の長さは$K$以下である．
+
+  以下，任意の$x \in \alpha$に対し，$x \in l$であることを背理法で示す．
+  $x \notin l$を満たす$x \in \alpha$が存在すると仮定する．
+  \ref{enum:hconn}において，$S = \set{x}{x \in l}$とすると，$a, b \in \alpha$を$a \in l,\ b \notin l,\ a \sim b$となるようにとれる．
+  $a \in l$であるから，$i < K$を用いて$a = l_i$と書ける．
+
+  $i = 0$のとき，$a$は$l$の最初の要素である．
+  \ref{enum:hsymm}より$b \sim a$であるから，$l$の先頭に$b$を追加したリスト$L := (b, a, \ldots, l_{K-1})$は\ref{enum:hch}を満たす．
+  また，$b \notin l$より\ref{enum:hnd}も満たす．
+  \ref{enum:hnd}, \ref{enum:hch}を満たすリストの長さは$K$以下であるが，$L$の長さは$K + 1$であり，これは矛盾する．
+
+  $i = K - 1$のとき，$a$は$l$の最後の要素である．
+  この場合も$i = 0$のときと同様にして，$l$の末尾に$b$を追加したリスト$L := (l_0, \ldots, a, b)$を考えると矛盾する．
+
+  $0 < i < K - 1$のとき，\ref{enum:hch}, \ref{enum:hsymm}より，$l_i \sim l_{i-1},\ l_i \sim l_{i+1}$が成り立つ．
+  $l_i = a$であり，さらに$a \sim b$でもあるから，\ref{enum:hdeg}より，$l_{i-1}, l_{i+1}, b$のうち少なくとも1組は等しい．
+  $l_{i-1} = l_{i+1}$のとき，\ref{enum:hnd}より$i - 1 = i + 1$となるが，これは矛盾する．
+  残りの2通りの場合，$b \notin l$に矛盾する．
+  
+  以上より，任意の$x \in \alpha$に対し，$x \in l$であることが示せた．
+  したがって，$l$を通常の集合と見たとき，$l = \alpha$であるから，$l$の長さ$K$は$\#\alpha$である．
+  $g : \map{\N}{\alpha}$を以下で定める：
+  \begin{equation}
+    g(i) := \begin{cases}
+      l_i, & i < K, \\
+      a_0, & \textrm{otherwise}.
+    \end{cases}
+  \end{equation}
+  この$g$が補題の主張の3条件を満たすことを示す．
+
+  $g|_{[\#\alpha]}$は単射であることを示す．
+  $i, j < \#\alpha$とし，$g(i) = g(j)$とする．
+  このとき，$g(i) = l_i,\ g(j) = l_j$であるから，$l_i = l_j$である．
+  よって，\ref{enum:hnd}より$i = j$である．
+
+  $g|_{[\#\alpha]}$は全射であることを示す．
+  $x \in \alpha$をとる．
+  先ほど示したように，$x \in l$であるから，$x = l_i = g(i)$となるような$i < K = \#\alpha$が存在する．
+
+  $i, j < \#\alpha$のとき，$g(i) \sim g(j)$と$i + 1 = j\ \lor\ j + 1 = i$は同値であることを示す．
+  $g(i) \sim g(j)$，すなわち$l_i \sim l_j$とする．
+  $i + 1 \ne j$かつ$j + 1 \ne i$と仮定する．
+  \ref{enum:hirr}より$i \ne j$である．
+  $i < j$とする．
+  このとき，$i + 2 \le j$である．
+  $k = j - i + 1$とすると，$3 \le k$である．
+  $f : \map{[k]}{\alpha}$を$f(t) = l_{i+t}$で定める．
+  すると，\ref{enum:hnd}より$f$は単射である．
+  
+  この$f$が\ref{enum:hacyc}に反することを示す．
+  すなわち，任意に$t \in [k]$をとり，$f(t) \sim f(t + 1 \mod k)$となることを示す．
+
+  $t + 1 < k$のとき，$f(t) = l_{i+t},\ f(t + 1 \mod k) = l_{i+t+1}$である．
+  $i + t + 1 < K$であるから，これらは$l$の隣接する要素であり，\ref{enum:hch}より$f(t) \sim f(t + 1 \mod k)$である．
+
+  $t + 1 = k$のとき，$f(t) = l_{i+t} = l_{j},\ f(t + 1 \mod k) = l_{i}$である．
+  仮定より，$l_i \sim l_j$であるから，\ref{enum:hsymm}より$l_j \sim l_i$，すなわち$f(t) \sim f(t + 1 \mod k)$である．
+
+  $j < i$のときも同様にして，\ref{enum:hacyc}に反することが示せる．
+
+  したがって，\ref{enum:hacyc}に矛盾することがわかり，したがって，$i + 1 = j$または$j + 1 = i$である．
+
+  逆に，$i + 1 = j$または$j + 1 = i$とする．
+  前者のとき，$i + 1 < \#\alpha$であるから，\ref{enum:hch}より$g(i) = l_i \sim l_{i+1} = g(j)$である．
+  後者のときも同様にして，$g(i) \sim g(j)$である．
+
+  以上より，$g$は補題の主張の3条件をすべて満たすことが示せた．
+\end{proof}
+
+以下，再びルート系の話に戻る．
+隣接の記号$\sim$も，ルート系での定義を用いる：
+\begin{equation}
+  i \sim j :\!\!\iff i \ne j\ \land\ C_{ij} \ne 0.
+\end{equation}
+
+\begin{lemma}
+  \label{lem:DynkinAux.three_le_degree}
+  \lean{DynkinAux.three_le_degree}
+  \leanok
+  \uses{}
+  $a, b, c, d \in [m]$は相異なるとし，$C_{ab}, C_{ac}, C_{ad} \neq 0$とする．
+  このとき，頂点$a$は3分岐以上である：
+  \begin{equation}
+    3 \le \deg(a).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  $\deg(a) = \#\set{j}{C_{aj} \ne 0\ \land\ a \ne j}$であった．
+  $\{b, c, d\} \subseteq \set{j}{C_{aj} \ne 0\ \land\ a \ne j}$を示す．
+  左辺から$x$をとると，もちろん$x = b, c, d$である．
+  それぞれの場合を考えると，補題の仮定より従う．
+  
+  よって，$3 = \#\{b, c, d\} \le \#\set{j}{C_{aj} \ne 0\ \land\ a \ne j} = \deg(a)$である．
+\end{proof}
+
+\begin{definition}
+  \label{def:DynkinAux.PathOrder}
+  \lean{DynkinAux.PathOrder}
+  \leanok
+  \uses{}
+  $g : \map{\N}{[m]}$とする．
+  以下をすべて満たすとき，$g$は$C$の\textbf{path order}であるという：
+  \begin{enumerate}[label=(\roman*)]
+    \item $g|_{[m]}$は単射である．
+    \item $g|_{[m]}$は全射である．
+    \item 任意の$i, j \in [m]$に対し，$i \ne j\ \land\ C_{g(i), g(j)} \ne 0$と$i + 1 = j\ \lor\ j + 1 = i$は同値である．
+  \end{enumerate}
+\end{definition}
+
+\begin{lemma}
+  \label{lem:DynkinAux.exists_pathOrder}
+  \lean{DynkinAux.exists_pathOrder}
+  \leanok
+  \uses{thm:exists_path_order}
+  $0 < m$とする．
+  $C$はGCMでindecomposableであり，$S(C)$は正定値であるとする．
+  また，任意の$i \in [m]$に対し，$\deg(i) \le 2$であるとする．
+  このとき，$C$のpath order $g$が存在する．
+\end{lemma}
+
+\begin{proof}
+  定理~\ref{thm:exists_path_order}を$\alpha = [m]$として適用したい．
+  定理の前提条件を確認する．
+  \ref{enum:hsymm}, \ref{enum:hirr}は明らかである．
+  \ref{enum:hconn}は，$C$のindecomposable性(定義~\ref{def:IsIndecomposable})より従う．
+  \ref{enum:hacyc}は，定理~\ref{thm:no_cycle}より従う．
+  \ref{enum:hdeg}は，$a \sim b,\ a \sim c,\ a \sim d$がすべて成り立つとすると，補題~\ref{lem:DynkinAux.three_le_degree}より$3 \le \deg(a)$であるが，これは仮定の$\deg(i) \le 2$に反する．
+  よって，定理~\ref{thm:exists_path_order}が適用でき，$g : \map{\N}{[m]}$で，以下をすべて満たすものが存在する：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $g|_{[m]}$は単射である．
+    \item $g|_{[m]}$は全射である．
+    \item $i, j \le m$のとき，$g(i) \sim g(j)$と$i + 1 = j\ \lor\ j + 1 = i$は同値である．
+  \end{enumerate}
+  この$g$は，まさに補題の主張のpath orderである．
+\end{proof}
+
+以下，$g : \map{\N}{[m]}$とする．
+
+\begin{lemma}
+  \label{lem:DynkinAux.PathOrder.rev}
+  \lean{DynkinAux.PathOrder.rev}
+  \leanok
+  \uses{}
+  $g$は$C$のpath orderであるとする．
+  このとき，写像$(\rev g)(i) := g(m - i - 1)$もまた$C$のpath orderである．
+\end{lemma}
+
+\begin{proof}
+  $(\rev g)|_{[m]}$の単射性を調べる．
+  $i, j \le m$とし，$(\rev g)(i) = (\rev g)(j)$とする．
+  すると，$g(m - i - 1) = g(m - j - 1)$であり，$g|_{[m]}$の単射性より$m - i - 1 = m - j - 1$である．
+  よって，$i = j$である．
+
+  $(\rev g)|_{[m]}$の全射性を調べる．
+  $x \in [m]$をとる．
+  $g|_{[m]}$の全射性より，$i < m$で$g(i) = x$となるものが存在する．
+  よって，$(\rev g)(m - i - 1) = g(i) = x$である．
+
+  同値性を調べる．
+  $(\rev g)(i) \sim (\rev g)(j)$，すなわち$i, j < m$で$i \ne j$かつ$C_{g(m-i-1), g(m-j-1)} \ne 0$とする．
+  $g$のpath order性より，$(m - i - 1) + 1 = m - j - 1\ \lor\ (m - j - 1) + 1 = m - i - 1$である．
+  これを整理すると，$i + 1 = j\ \lor\ j + 1 = i$である．
+  逆も同様にして示せる．
+
+  以上より，$\rev g$もpath orderである．
+\end{proof}
+
+\begin{definition}
+  \label{def:DynkinAux.wt}
+  \lean{DynkinAux.wt}
+  \leanok
+  \uses{}
+  以下を頂点$g(k)$と$g(k+1)$間の辺の\textbf{weight}と呼ぶ：
+  \begin{equation}
+    \wt_g(k) := C_{g(k), g(k+1)} C_{g(k+1), g(k)}.
+  \end{equation}
+\end{definition}
+
+\begin{lemma}
+  \label{lem:DynkinAux.wt_cases}
+  \lean{DynkinAux.wt_cases}
+  \leanok
+  \uses{lem:DynkinAux.edge_values}
+  $C$はGCMで，$S(C)$は正定値であるとする．
+  また，$g$は$C$のpath orderであるとする．
+  $k + 1 \le m$とする．
+  このとき，以下が成り立つ：
+  \begin{equation}
+    (C_{g(k), g(k+1)}, C_{g(k+1), g(k)}) \in \{(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)\}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  $g$のpath order性より，$g(k) \sim g(k+1)$である．
+  よって，補題~\ref{lem:DynkinAux.edge_values}より従う．
+\end{proof}
+
+\begin{lemma}
+  \label{lem:DynkinAux.wt_rev}
+  \lean{DynkinAux.wt_rev}
+  \leanok
+  \uses{}
+  $k + 1 \le m$とする．
+  また，$(\rev g)(i) := g(m - i - 1)$とする．
+  このとき，以下が成り立つ：
+  \begin{equation}
+    \wt_{(\rev g)}(k) = \wt_g(m - k - 1).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  定義通り計算すると，
+  \begin{align}
+    \wt_{(\rev g)}(k)
+    &= C_{(\rev g)(k), (\rev g)(k+1)} C_{(\rev g)(k+1), (\rev g)(k)} \\
+    &= C_{g(m-k-1), g(m-k)} C_{g(m-k), g(m-k-1)} \\
+    &= \wt_g(m - k - 1)
+  \end{align}
+  となる．
+\end{proof}
+
+\begin{lemma}
+  \label{lem:DynkinAux.two_nonsimple_false}
+  \lean{DynkinAux.two_nonsimple_false}
+  \leanok
+  \uses{lem:DynkinAux.no_Ctilde}
+  正定値グラフにおいて，2以上の多重辺が2つ以上あることはない($\widetilde{C}_n$型は部分グラフにない)：
+
+  $C$はGCMで，$S(C)$は正定値であるとする．
+  また，$g$は$C$のpath orderであるとする．
+  さらに，$k_1 < k_2,\ k_2 + 1 < m$とし，$2 \le \wt_g(k_1), \wt_g(k_2)$とする．
+  このとき，矛盾が起こる．
+\end{lemma}
+
+\begin{proof}
+  補題~\ref{lem:DynkinAux.no_Ctilde}において，$k := k_2 - k_1 - 1,\ p(a) := g(k_1 + a)$として適用したい．
+  仮定を満たすことを確認する．
+
+  任意に$a, b$をとり，$a , b < k_2 - k_1 - 1 + 3$とする．
+  さらに，$p(a) = p(b)$，すなわち$g(k_1 + a) = g(k_1 + b)$とする．
+  このとき，$k_1 + a,\ k_1 + b < m$であるから，$g|_{[m]}$の単射性より$a = b$である．
+
+  任意に$a$をとり，$a + 1 < k_2 - k_1 - 1 + 3$とする．
+  $k_1 + a,\ k_1 + (a + 1) < m$であるから，$g$のpath order性より，$p(a) \sim p(a + 1)$である．
+  よって，$C_{p(a), p(a + 1)} \ne 0$である．
+
+  また，
+  \begin{gather}
+    C_{p(0), p(1)} C_{p(1), p(0)} = C_{g(k_1), g(k_1 + 1)} C_{g(k_1 + 1), g(k_1)} = \wt_g(k_1) \ge 2, \\
+    C_{p(k+1), p(k+2)} C_{p(k+2), p(k+1)} = C_{g(k_2), g(k_2 + 1)} C_{g(k_2 + 1), g(k_2)} = \wt_g(k_2) \ge 2
+  \end{gather}
+  である．
+
+  以上より，補題~\ref{lem:DynkinAux.no_Ctilde}の仮定をすべて満たす．
+  したがって，補題~\ref{lem:DynkinAux.no_Ctilde}より矛盾が起こる．
+\end{proof}
+
+\begin{lemma}
+  \label{lem:DynkinAux.nonsimple_unique}
+  \lean{DynkinAux.nonsimple_unique}
+  \leanok
+  \uses{lem:DynkinAux.wt_cases}
+  $C$はGCMで，$S(C)$は正定値であるとする．
+  また，$g$は$C$のpath orderであるとする．
+  $k + 1 < m$とし，$2 \le \wt_g(k)$とする．
+  このとき，任意の$k'$に対し，$k' + 1 < m$かつ$k' \ne k$ならば$\wt_g(k') = 1$である．
+\end{lemma}
+
+\begin{proof}
+  補題~\ref{lem:DynkinAux.wt_cases}より，$2 \le \wt_g(k')$または$\wt_g(k') = 1$であることがわかる．
+  前者の場合，補題~\ref{lem:DynkinAux.two_nonsimple_false}より矛盾が起こる．
+  よって，$\wt_g(k') = 1$である．
+\end{proof}
+
+\begin{lemma}
+  \label{lem:DynkinAux.triple_rank_two}
+  \lean{DynkinAux.triple_rank_two}
+  \leanok
+  \uses{lem:DynkinAux.no_G2tilde}
+  正定値グラフにおいて，3以上の多重辺があるとき，グラフの頂点数は2である($\widetilde{G}_2$型は部分グラフにない)：
+
+  $C$はGCMで，$S(C)$は正定値であるとする．
+  また，$g$は$C$のpath orderであるとする．
+  $k + 1 < m$とし，$3 \le \wt_g(k)$とする．
+  このとき，$m = 2$かつ$k = 0$である．
+\end{lemma}
+
+\begin{proof}
+  背理法による．
+  $m \ne 2$または$k \ne 0$と仮定する．
+  このとき，$3 \le m$である．
+  
+  $k = 0$のとき，補題~\ref{lem:DynkinAux.no_G2tilde}を$a := g(2),\ b := g(1),\ c := g(0)$として適用したい．
+  仮定を満たすことを確認する．
+  $g$はpath orderであるから，$g(2),\ g(1),\ g(0)$は相異なり，$g(2) \sim g(1)$，すなわち$C_{g(2), g(1)} \ne 0$である．
+  さらに，$3 \le \wt_g(0) = C_{g(0), g(1)} C_{g(1), g(0)}$である．
+
+  $k > 0$のとき，全く同様にして，補題~\ref{lem:DynkinAux.no_G2tilde}を$a := g(k - 1),\ b := g(k),\ c := g(k + 1)$として適用すればよい．
+  
+  以上より，補題~\ref{lem:DynkinAux.no_G2tilde}より矛盾が起こる．
+\end{proof}
+
+\begin{lemma}
+  \label{lem:DynkinAux.double_interior}
+  \lean{DynkinAux.double_interior}
+  \leanok
+  \uses{lem:DynkinAux.no_F4tilde}
+  正定値グラフにおいて，2以上の多重辺がグラフの内部にあるとき，グラフの頂点数は4である($\widetilde{F}_4$型は部分グラフにない)：
+
+  $C$はGCMで，$S(C)$は正定値であるとする．
+  また，$g$は$C$のpath orderであるとする．
+  $1 \le k,\ k + 3 \le m$とし，$2 \le \wt_g(k)$とする．
+  このとき，$m = 4$かつ$k = 1$である．
+\end{lemma}
+
+\begin{proof}
+  背理法による．
+  $m \ne 4$または$k \ne 1$と仮定する．
+  $k$が$2$未満かどうかで場合分けする．
+
+  $k < 2$のとき，$k = 1$である．
+  しかし，背理法の仮定より$k \ne 1$であるから，このとき$m \ge 5$である．
+
+  補題~\ref{lem:DynkinAux.no_F4tilde}を，$p(a) := g(4 - a)$として適用したい．
+  仮定を満たすことを確認する．
+  $g|_{[m]}$の単射性より，$p$も$a < 6$の定義域で単射である．
+  また，$g$はpath orderであるから，$C_{p(0), p(1)},\ C_{p(1), p(2)},\ C_{p(3), p(4)} \ne 0$である．
+  さらに，$2 \le \wt_g(1) = C_{g(1), g(2)} C_{g(2), g(1)} = C_{p(3), p(2)} C_{p(2), p(3)}$である．
+
+  $k \ge 2$のとき，全く同様にして，補題~\ref{lem:DynkinAux.no_F4tilde}を，$p(a) := g(k - 2 + a)$として適用すればよい．
+
+  以上より，補題~\ref{lem:DynkinAux.no_F4tilde}より矛盾が起こる．
+\end{proof}
+
+\begin{lemma}
+  \label{lem:DynkinAux.entry_formula}
+  \lean{DynkinAux.entry_formula}
+  \leanok
+  \uses{lem:DynkinAux.wt_cases}
+  $C$はGCMで，$S(C)$は正定値であるとする．
+  また，$g$は$C$のpath orderであるとする．
+  $k \in \N$とする．
+  さらに，任意の$k'$に対し，$k' + 1 < m$かつ$k' \ne k$のとき，$\wt_g(k') = 1$であるとする．
+  このとき，$i, j < m$に対し，以下が成り立つ：
+  \begin{equation}
+    C_{g(i), g(j)} = \begin{cases}
+      2, & i = j, \\
+      C_{g(k), g(k+1)}, & i = k\ \land\ i + 1 = j, \\
+      C_{g(k+1), g(k)}, & j = k\ \land\ j + 1 = i, \\
+      -1, & i + 1 = j\ \lor\ j + 1 = i, \\
+      0, & \textrm{otherwise}.
+    \end{cases}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  補題~\ref{lem:DynkinAux.wt_cases}より，$(C_{g(k'), g(k'+1)},\ C_{g(k'+1), g(k')}) = (-1, -1)$である．
+  よって，各場合において，$C_{g(i), g(j)}$の値を計算すると，主張の通りである．
+\end{proof}
+
+いよいよ，2分岐以下のGCMの分類に入る．
+
+\begin{lemma}
+  \label{lem:DynkinAux.cartanEquiv_of_order}
+  \lean{DynkinAux.cartanEquiv_of_order}
+  \leanok
+  \uses{}
+  $X \in \M_n(\Z),\ C \in \M_m(\Z)$とする．
+  また，$g : \map{\N}{[m]},\ \pi : \map{[n]}{\N}$とし，$g|_{[m]}, \pi$は単射であるとする．
+  任意の$k, l \in [n]$に対し，$\pi(k) < m$かつ$C_{g(\pi(k)), g(\pi(l))} = X_{kl}$とする．
+  さらに，$n = m$とする．
+  このとき，$X$と$C$はCartan同値である．
+\end{lemma}
+
+\begin{proof}
+  $\sigma := g \circ \pi$は単射である．
+  $n = m$であるから，$\sigma : \map{[n]}{[n]}$は全単射である．
+  よって，$C_{\sigma(i), \sigma(j)} = X_{ij}$であるから，$X$と$C$はCartan同値である．
+\end{proof}
+
+\begin{lemma}
+  \label{lem:DynkinAux.typeA}
+  \lean{DynkinAux.typeA}
+  \leanok
+  \uses{lem:DynkinAux.cartanEquiv_of_order, lem:DynkinAux.entry_formula}
+  $C$はGCMで，$S(C)$は正定値であるとする．
+  また，$g$は$C$のpath orderであるとする．
+  さらに，任意の$k$に対し，$k + 1 < m$のとき，$\wt_g(k) = 1$であるとする．
+  このとき，$C$はCartan行列$A_m$とCartan同値である．
+\end{lemma}
+
+\begin{proof}
+  補題~\ref{lem:DynkinAux.cartanEquiv_of_order}を，$X := A_m,\ \pi := \id_{[m]}$として適用すると，$C_{g(k), g(l)} = (A_m)_{kl}$を示せば十分である．
+  補題~\ref{lem:DynkinAux.entry_formula}を用いて，$C_{g(k), g(l)}$の値を計算すると，$A_m$の値と一致することがわかる．
+\end{proof}
+
+\begin{lemma}
+  \label{lem:DynkinAux.typeBC}
+  \lean{DynkinAux.typeBC}
+  \leanok
+  \uses{lem:DynkinAux.nonsimple_unique, lem:DynkinAux.wt_cases, lem:DynkinAux.cartanEquiv_of_order, lem:DynkinAux.entry_formula}
+  $C$はGCMで，$S(C)$は正定値であるとする．
+  また，$g$は$C$のpath orderであるとする．
+  $2 \le m$とし，$\wt_g(m - 2) = 2$とする．
+  このとき，$C$はCartan行列$B_m$または$C_m$とCartan同値である．
+\end{lemma}
+
+\begin{proof}
+  補題~\ref{lem:DynkinAux.nonsimple_unique}を，$k := m - 2$として適用すると，任意の$k'$に対し，$k' + 1 < m$かつ$k' \ne m - 2$ならば$\wt_g(k') = 1$である．
+  補題~\ref{lem:DynkinAux.wt_cases}より，$(C_{g(m-2), g(m-1)},\ C_{g(m-1), g(m-2)})$の値についての5パターンで場合分けして調べる．
+
+  $(C_{g(m-2), g(m-1)},\ C_{g(m-1), g(m-2)}) = (-1, -1), (-1, -3), (-3, -1)$のとき，これは$\wt_g(m - 2) = 2$に矛盾する．
+
+  $(C_{g(m-2), g(m-1)},\ C_{g(m-1), g(m-2)}) = (-1, -2), (-2, -1)$のとき，$C$はそれぞれCartan行列$C_m, B_m$とCartan同値である．
+  補題~\ref{lem:DynkinAux.cartanEquiv_of_order}を，$X := C_m, B_m,\ \pi := \id_{[m]}$として適用すると，$C_{g(k), g(l)} = (C_m)_{kl}, (B_m)_{kl}$を示せば十分である．
+  補題~\ref{lem:DynkinAux.entry_formula}を用いて，$C_{g(k), g(l)}$の値を計算すると，$C_m, B_m$の値と一致することがわかる．
+\end{proof}
+
+\begin{lemma}
+  \label{lem:DynkinAux.typeF4_aux}
+  \lean{DynkinAux.typeF4_aux}
+  \leanok
+  \uses{lem:DynkinAux.nonsimple_unique, lem:DynkinAux.cartanEquiv_of_order, lem:DynkinAux.entry_formula}
+  $C$はGCMで，$S(C)$は正定値であるとする．
+  また，$g$は$C$のpath orderであるとする．
+  $m = 4$とし，$\wt_g(1) = 2$とする．
+  さらに，$(C_{g(1), g(2)},\ C_{g(2), g(1)}) = (-2, -1)$とする．
+  このとき，$C$はCartan行列$F_4$とCartan同値である．
+\end{lemma}
+
+\begin{proof}
+  補題~\ref{lem:DynkinAux.nonsimple_unique}を，$k := 1$として適用すると，任意の$k'$に対し，$k' + 1 < m$かつ$k' \ne 1$ならば$\wt_g(k') = 1$である．
+  補題~\ref{lem:DynkinAux.cartanEquiv_of_order}を，$X := F_4,\ \pi := \id_{[m]}$として適用すると，$C_{g(k), g(l)} = (F_4)_{kl}$を示せば十分である．
+  補題~\ref{lem:DynkinAux.entry_formula}を用いて，$C_{g(k), g(l)}$の値を計算すると，$F_4$の値と一致することがわかる．
+\end{proof}
+
+\begin{lemma}
+  \label{lem:DynkinAux.typeF4}
+  \lean{DynkinAux.typeF4}
+  \leanok
+  \uses{lem:DynkinAux.wt_cases, lem:DynkinAux.typeF4_aux, lem:DynkinAux.PathOrder.rev}
+  $C$はGCMで，$S(C)$は正定値であるとする．
+  また，$g$は$C$のpath orderであるとする．
+  $m = 4$とし，$\wt_g(1) = 2$とする．
+  このとき，$C$はCartan行列$F_4$とCartan同値である．
+\end{lemma}
+
+\begin{proof}
+  補題~\ref{lem:DynkinAux.wt_cases}より，$(C_{g(1), g(2)},\ C_{g(2), g(1)})$の値についての5パターンで場合分けして調べる．
+
+  $(C_{g(1), g(2)},\ C_{g(2), g(1)}) = (-1, -1), (-1, -3), (-3, -1)$のとき，これは$\wt_g(2) = 2$に矛盾する．
+
+  $(C_{g(1), g(2)},\ C_{g(2), g(1)}) = (-1, -2)$のとき，補題~\ref{lem:DynkinAux.typeF4_aux}を，$g := \rev g : i \mapsto g(m - i - 1)$として適用したい．
+  仮定を満たすことを確認する．
+  補題~\ref{lem:DynkinAux.PathOrder.rev}より，$\rev g$もpath orderである．
+  さらに，$(\rev g)(1) = g(2),\ (\rev g)(2) = g(1)$であるからよい．
+
+  $(C_{g(1), g(2)},\ C_{g(2), g(1)}) = (-2, -1)$のとき，この場合は補題~\ref{lem:DynkinAux.typeF4_aux}を，$g := g$のまま適用できる．
+\end{proof}
+
+\begin{lemma}
+  \label{lem:DynkinAux.typeG2_aux}
+  \lean{DynkinAux.typeG2_aux}
+  \leanok
+  \uses{lem:DynkinAux.cartanEquiv_of_order}
+  $C$はGCMで，$S(C)$は正定値であるとする．
+  また，$g$は$C$のpath orderであるとする．
+  $m = 2$とする．
+  さらに，$(C_{g(0), g(1)},\ C_{g(1), g(0)}) = (-3, -1)$とする．
+  このとき，$C$はCartan行列$G_2$とCartan同値である．
+\end{lemma}
+
+\begin{proof}
+  補題~\ref{lem:DynkinAux.cartanEquiv_of_order}を，$X := G_2,\ \pi := \id_{[m]}$として適用すると，$C_{g(k), g(l)} = (G_2)_{kl}$を示せば十分である．
+  $C$は$2 \times 2$のGCMであるから，すべての成分の値がわかる．
+  よって，$G_2$の値と一致することがわかる．
+\end{proof}
+
+\begin{lemma}
+  \label{lem:DynkinAux.typeG2}
+  \lean{DynkinAux.typeG2}
+  \leanok
+  \uses{}
+  $C$はGCMで，$S(C)$は正定値であるとする．
+  また，$g$は$C$のpath orderであるとする．
+  $m = 2$とし，$\wt_g(0) = 3$とする．
+  このとき，$C$はCartan行列$G_2$とCartan同値である．
+\end{lemma}
+
+\begin{proof}
+  補題~\ref{lem:DynkinAux.wt_cases}より，$(C_{g(0), g(1)},\ C_{g(1), g(0)})$の値についての5パターンで場合分けして調べる．
+
+  $(C_{g(0), g(1)},\ C_{g(1), g(0)}) = (-1, -1), (-1, -2), (-2, -1)$のとき，これは$\wt_g(0) = 3$に矛盾する．
+
+  $(C_{g(0), g(1)},\ C_{g(1), g(0)}) = (-1, -3)$のとき，補題~\ref{lem:DynkinAux.typeG2_aux}を，$g := \rev g : i \mapsto g(m - i - 1)$として適用したい．
+  仮定を満たすことを確認する．
+  補題~\ref{lem:DynkinAux.PathOrder.rev}より，$\rev g$もpath orderである．
+  さらに，$(\rev g)(0) = g(1),\ (\rev g)(1) = g(0)$であるからよい．
+
+  $(C_{g(0), g(1)},\ C_{g(1), g(0)}) = (-3, -1)$のとき，この場合は補題~\ref{lem:DynkinAux.typeG2_aux}を，$g := g$のまま適用できる．
+\end{proof}
+
+\begin{theorem}
+  \label{thm:DynkinAux.classify_path}
+  \lean{DynkinAux.classify_path}
+  \leanok
+  \uses{lem:DynkinAux.typeA, lem:DynkinAux.wt_cases, lem:DynkinAux.typeBC, lem:DynkinAux.wt_rev, lem:DynkinAux.double_interior, lem:DynkinAux.typeF4, lem:DynkinAux.triple_rank_two, lem:DynkinAux.typeG2}
+  $C$はGCMで，$S(C)$は正定値であるとする．
+  また，$g$は$C$のpath orderであるとする．
+  このとき，$n \in \N$が存在して，$C$はCartan行列$A_n, B_n, C_n, D_n, E_6, E_7, E_8, F_4, G_2$のいずれかとCartan同値である．
+\end{theorem}
+
+\begin{proof}
+  任意の$k$に対し，$k + 1 < m$のとき，$\wt_g(k) = 1$であるかどうかで場合分けする．
+  
+  $\wt_g(k) = 1$のとき，補題~\ref{lem:DynkinAux.typeA}より，$C$はCartan行列$A_m$とCartan同値である．
+
+  そうでないとき，すなわち，ある$k$に対し，$k + 1 < m$かつ$\wt_g(k) \ge 2$であるとする．
+  このとき，補題~\ref{lem:DynkinAux.wt_cases}より，$\wt_g(k) = 2$または$\wt_g(k) = 3$である．
+
+  $\wt_g(k) = 2$のとき，$k = m - 2$，$k = 0$，その他の場合で場合分けする．
+  $k = m - 2$のとき，補題~\ref{lem:DynkinAux.typeBC}より，$C$はCartan行列$B_m$または$C_m$とCartan同値である．
+  $k = 0$のとき，補題~\ref{lem:DynkinAux.wt_rev}より，$\rev g : i \mapsto g(m - i - 1)$に対し，$\wt_{\rev g}(m - 2) = \wt_g(0) = 2$である．
+  よって，補題~\ref{lem:DynkinAux.typeBC}を$g := \rev g$として適用すると，$C$はCartan行列$B_m$または$C_m$とCartan同値である．
+  $k$が$m-2, 0$でないとき，補題~\ref{lem:DynkinAux.double_interior}より，$m = 4,\ k = 1$である．
+  したがって，補題~\ref{lem:DynkinAux.typeF4}より，$C$はCartan行列$F_4$とCartan同値である．
+
+  $\wt_g(k) = 3$のとき，補題~\ref{lem:DynkinAux.triple_rank_two}より，$m = 2,\ k = 0$である．
+  したがって，補題~\ref{lem:DynkinAux.typeG2}より，$C$はCartan行列$G_2$とCartan同値である．
+\end{proof}

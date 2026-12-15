@@ -1,19 +1,92 @@
 \subsection{主定理}
 
-\begin{theorem}
-  \label{thm:classification_cartan}
-  \lean{classification_cartan}
-  \uses{}
-  $C \in \M_n(\Z)$はindecomposableなGCMで，$S(C)$は正定値であるとする．
-  このとき，$C$はCartan行列$A_n, B_n, C_n, D_n, E_6, E_7, E_8, F_4, G_2$のいずれか1つとCartan同値である．
-\end{theorem}
+\filebox{
+  RootSystem.Classification.Main
+}
 
 \begin{theorem}
-  \label{thm:classification_root}
-  \lean{classification_root}
+  \label{thm:DynkinAux.classify}
+  \lean{DynkinAux.classify}
+  \leanok
+  \uses{lem:DynkinAux.exists_pathOrder, thm:DynkinAux.classify_path, thm:pos_degree_le_three, thm:pos_numOfBranch_le_one, lem:DynkinAux.exists_branchOrder, thm:DynkinAux.classify_of_branchOrder}
+  $m \in \N$とし，$C \in \M_m(\Z)$とする．
+  $C$はGCMかつindecomposableで，$S(C)$が正定値であるとする．
+  このとき，$C$はCartan行列$A_n, B_n, C_n, D_n, E_6, E_7, E_8, F_4, G_2$のいずれかとCartan同値である．
+\end{theorem}
+
+\begin{proof}
+  $m = 0$のときは明らかである．
+  $m > 0$とする．
+
+  任意の$i \in [m]$に対し，$\deg(i) \le 2$のとき，補題~\ref{lem:DynkinAux.exists_pathOrder}より，path order $g$が存在する．
+  よって，定理~\ref{thm:DynkinAux.classify_path}より従う．
+
+  $\deg(u) > 2$となる$u \in [m]$が存在するとする．
+  定理~\ref{thm:pos_degree_le_three}より，$\deg(u) = 3$である．
+  任意に$v \in [m]$をとる．
+  $v \ne u$ならば，$\deg(v) \le 2$であることを背理法により示す．
+  $\deg(v) \not\le 2$と仮定する．
+  すると，$\{u, v\} \subseteq \set{i}{3 \le \deg(i)}$であるから，$2 \le \#\set{i}{3 \le \deg(i)}$である．
+  しかし，これは定理~\ref{thm:pos_numOfBranch_le_one}に矛盾する．
+
+  よって，補題~\ref{lem:DynkinAux.exists_branchOrder}より，branch order $g$が存在する．
+  したがって，定理~\ref{thm:DynkinAux.classify_of_branchOrder}より従う．
+\end{proof}
+
+\begin{lemma}
+  \label{lem:DynkinAux.posDef_submatrix_equiv}
+  \lean{DynkinAux.posDef_submatrix_equiv}
   \leanok
   \uses{}
-  $P$はcrystallographicなroot pairingであるとする．
-  $C$を$P$から定まるCartan行列とする．
-  このとき，$C$はCartan行列$A_n, B_n, C_n, D_n, E_6, E_7, E_8, F_4, G_2$のいずれか1つとCartan同値である．
+  $\alpha, \beta$を有限集合とする．
+  $M \in \M_{\alpha}(\R)$は正定値であるとする．
+  また，$e : \beta \simeq \alpha$とする．
+  このとき，$M$の添え字を$e$によって付け替えた行列$M' := (M_{e(i), e(j)})_{i, j \in \beta}$も正定値である．
+\end{lemma}
+
+\begin{proof}
+  $x \in \R^{\beta},\ x \ne 0$とする．
+  $0 < \transpose{x} M' x$を示す．
+  $x' \in \R^{\alpha}$を$x'_{i} = x_{e^{-1}(i)}$で定める．
+  すると，$x' \ne 0$である．
+  $M$の正定値性より，$0 < \transpose{x'} M x'$である．
+  展開して計算すると，$\transpose{x'} M x' = \transpose{x} M' x$である．
+\end{proof}
+
+\begin{theorem}
+  \label{thm:classification_root_corrected}
+  \lean{classification_root_corrected}
+  \leanok
+  \uses{lem:RootPairing.Base.cartanMatrix_le_zero_of_ne, lem:RootPairing.Base.cartanMatrix_apply_eq_zero_iff_symm, thm:DynkinAux.exists_cartanMatrix_ne_zero, lem:DynkinAux.posDef_submatrix_equiv}
+  $\iota$を添字集合とし，$E, F$は$\R$-内積空間とする．
+  $P$は$E, F$に関するroot pairingでcrystallographicかつirreducibleであるとする．
+  また，$\iota$は有限であるとする．
+  $b$を$P$のbaseとする．
+  このとき，$P$から定まるCartan行列$M$は，$A_n, B_n, C_n, D_n, E_6, E_7, E_8, F_4, G_2$のいずれかとCartan同値である．
 \end{theorem}
+
+\begin{proof}
+  $m = \#b,\ e : b \simeq [m],\ C = (M_{e^{-1}(i), e^{-1}(j)})_{i, j \in [m]}$とする．
+
+  $C$はGCMであることを示す．
+  対角成分がすべて$2$であることはよい．
+  補題~\ref{lem:RootPairing.Base.cartanMatrix_le_zero_of_ne}より，非対角成分はすべて$0$以下である．
+  補題~\ref{lem:RootPairing.Base.cartanMatrix_apply_eq_zero_iff_symm}より，非対角成分の$0$である成分は対称である．
+
+  $C$はindecoposableであることを示す．
+  空でも全体でもない$S \subseteq [m]$をとる．
+  すると，$e^{-1}(S)$も空でも全体でもない．
+  定理~\ref{thm:DynkinAux.exists_cartanMatrix_ne_zero}より，$i \in e^{-1}(S),\ j \notin e^{-1}(S)$で，$M_{ij} \ne 0$となるような$i, j$が存在する．
+  したがって，$C_{e(i), e(j)} = M_{ij} \ne 0$である．
+
+  $S(C)$は正定値であることを示す．
+  $S(C) = (S(M)_{e^{-1}(i), e^{-1}(j)})_{i, j \in [m]}$である．
+  補題~\ref{lem:DynkinAux.posDef_submatrix_equiv}より，これは正定値である．
+
+  $k \in \N,\ X \in \M_k(\Z)$とする．
+  $X$と$C$がCartan同値のとき，$X$と$M$もCartan同値であることを示す．
+  $X$と$C$がCartan同値であるとき，$C = (X_{\sigma(i), \sigma(j)})_{i, j \in [k]}$となるような$\sigma : [k] \simeq [m]$が存在する．
+  よって，$M = (X_{\sigma^{-1}(e(i)), \sigma^{-1}(e(j))})_{i, j \in [b]}$である．
+
+  以上より，定理~\ref{thm:DynkinAux.classify}より従う．
+\end{proof}

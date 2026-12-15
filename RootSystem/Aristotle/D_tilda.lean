@@ -32,7 +32,7 @@ lemma D_rev_eq' (n : ℕ) : D_rev' n =
 lemma det_D_rev (n : ℕ) : det (D_rev n) = det (D n) := by
   simp [D_rev_eq, D_rev_eq']
 
-/-- The Cartan matrix of type D_tildaₙ.
+/-- The Cartan matrix of type D_tildeₙ.
 
 The corresponding Coxeter-Dynkin diagram is:
 ```
@@ -43,7 +43,7 @@ The corresponding Coxeter-Dynkin diagram is:
     o                       o
 ```
 -/
-def D_tilda : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
+def D_tilde : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
   Matrix.of fun i j : Fin (n + 1) ↦
     if h : i < n ∧ j < n then (D_rev n) (i.castLT h.1) (j.castLT h.2)
     else if i = j then 2
@@ -51,21 +51,21 @@ def D_tilda : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
     else if (i : ℕ) + 2 = j then -1
     else 0
 
-/-- Null vector for D_tilda: entries are 1,1,2,2,...,2,1,1 -/
-noncomputable def D_tilda_null_vec (n : ℕ) : Fin (n + 1) → ℤ := fun i =>
+/-- Null vector for D_tilde: entries are 1,1,2,2,...,2,1,1 -/
+noncomputable def D_tilde_null_vec (n : ℕ) : Fin (n + 1) → ℤ := fun i =>
   if i.val = 0 ∨ i.val = 1 then 1
   else if i.val = n - 1 ∨ i.val = n then 1
   else 2
 
-lemma D_tilda_null_vec_ne_zero (n : ℕ) (hn : n ≥ 2) : D_tilda_null_vec n ≠ 0 := by
-  exact fun h => absurd ( congr_fun h 0 ) ( by norm_num [ D_tilda_null_vec ] ) ;
+lemma D_tilde_null_vec_ne_zero (n : ℕ) (hn : n ≥ 2) : D_tilde_null_vec n ≠ 0 := by
+  exact fun h => absurd ( congr_fun h 0 ) ( by norm_num [ D_tilde_null_vec ] ) ;
 
 set_option maxHeartbeats 800000 in
-lemma D_tilda_mulVec_null (n : ℕ) (hn : n ≥ 4) :
-    (D_tilda n).mulVec (D_tilda_null_vec n) = 0 := by
-  rcases n with ( _ | _ | _ | _ | n ) <;> simp_all +decide [ Fin.sum_univ_succ, D_tilda ];
+lemma D_tilde_mulVec_null (n : ℕ) (hn : n ≥ 4) :
+    (D_tilde n).mulVec (D_tilde_null_vec n) = 0 := by
+  rcases n with ( _ | _ | _ | _ | n ) <;> simp_all +decide [ Fin.sum_univ_succ, D_tilde ];
   ext i; simp +decide [ *, Matrix.mulVec, dotProduct ] ;
-  rw [ Finset.sum_fin_eq_sum_range ] ; norm_num [ Finset.sum_range_succ', D_rev, D_tilda_null_vec ] ; ring;
+  rw [ Finset.sum_fin_eq_sum_range ] ; norm_num [ Finset.sum_range_succ', D_rev, D_tilde_null_vec ] ; ring;
   rcases i with ⟨ _ | _ | _ | _ | _ | i, hi ⟩ <;> norm_num [ Fin.ext_iff, Fin.castLT ] at *;
   all_goals simp +arith +decide [ Finset.sum_ite ] at *;
   · grind +qlia;
@@ -96,19 +96,19 @@ lemma D_tilda_mulVec_null (n : ℕ) (hn : n ≥ 4) :
             simp +arith +decide [ Finset.filter_eq, Finset.filter_ne ];
             grind
 
-lemma det_D_tilda_eq_zero (n : ℕ) (hn : n ≥ 4) : (D_tilda n).det = 0 := by
-  -- Use `Matrix.exists_mulVec_eq_zero_iff.mp` with the witness `D_tilda_null_vec n` and the lemmas `D_tilda_mulVec_null` and `D_tilda_null_vec_ne_zero`.
+lemma det_D_tilde_eq_zero (n : ℕ) (hn : n ≥ 4) : (D_tilde n).det = 0 := by
+  -- Use `Matrix.exists_mulVec_eq_zero_iff.mp` with the witness `D_tilde_null_vec n` and the lemmas `D_tilde_mulVec_null` and `D_tilde_null_vec_ne_zero`.
   have h := Matrix.exists_mulVec_eq_zero_iff.mp (by
-  use D_tilda_null_vec n;
-  exact ⟨ D_tilda_null_vec_ne_zero n ( by linarith ), D_tilda_mulVec_null n ( by linarith ) ⟩ : ∃ v : Fin (n + 1) → ℤ, v ≠ 0 ∧ (D_tilda n).mulVec v = 0);
+  use D_tilde_null_vec n;
+  exact ⟨ D_tilde_null_vec_ne_zero n ( by linarith ), D_tilde_mulVec_null n ( by linarith ) ⟩ : ∃ v : Fin (n + 1) → ℤ, v ≠ 0 ∧ (D_tilde n).mulVec v = 0);
   aesop;
 
-theorem det_D_tilda (n : ℕ) (h0 : ¬n = 0) (h1 : ¬n = 1) (v : Fin (n + 1) → ℤ := fun x ↦ 1) :
-    (D_tilda n).det =
+theorem det_D_tilde (n : ℕ) (h0 : ¬n = 0) (h1 : ¬n = 1) (v : Fin (n + 1) → ℤ := fun x ↦ 1) :
+    (D_tilde n).det =
   if n = 0 then 2
   else if n = 1 then 4
   else if n = 2 then 6
   else if n = 3 then 5
   else 0 := by
   rcases n with ( _ | _ | _ | _ | n ) <;> simp_all +decide;
-  exact det_D_tilda_eq_zero _ le_add_self
+  exact det_D_tilde_eq_zero _ le_add_self

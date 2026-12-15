@@ -1,5 +1,54 @@
+/-
+Copyright (c) 2026 Noboru Nawashiro. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Noboru Nawashiro
+-/
+
 import RootSystem.Classification.Branch.Energy
 import RootSystem.Classification.NoCycle
+
+/-!
+# Bounds on the sizes of branches at a trivalent vertex
+
+This file establishes bounds on the sizes of the three branches
+emanating from a vertex of degree three in the Dynkin graph of
+a generalized Cartan matrix with positive definite symmetrization.
+
+The proof uses a combinatorial description of the branches obtained
+by deleting the chosen vertex. Each branch is equipped with a
+nonnegative weighting satisfying a lower bound for its rooted
+energy. These weightings are then combined to construct a test
+vector for the quadratic form of the symmetrized Cartan matrix.
+
+Positive definiteness yields an inequality involving the sizes
+of the three branches. An elementary estimate on reciprocal sums
+then restricts the possible branch sizes.
+
+## Main definitions / results:
+
+* `Gadj`: The simple-graph adjacency relation associated with
+  a generalized Cartan matrix.
+* `adjExcl`, `reachExcl`, `branchSet`, `branchFinset`,
+  `branchSize`: Define reachability and the branch through a
+  specified neighbor after deleting a vertex, together with
+  the number of vertices in that branch.
+* `branch_marking`: Constructs a nonnegative weighting on each
+  branch satisfying a lower bound for its rooted energy.
+* `branches_disjoint`: Shows that distinct branches at a vertex
+  are disjoint when the symmetrized Cartan matrix is positive
+  definite.
+* `schur_ineq`: Establishes that the sum of
+  `aᵢ / (aᵢ + 1)` over the three branches at a vertex of
+  degree three is strictly less than two, where `aᵢ` is the
+  size of the corresponding branch.
+* `branchSize_inequality`: Derives the corresponding inequality
+  that the sum of the three reciprocals `1 / (aᵢ + 1)` is
+  strictly greater than one.
+* `branchSize_bounds`: Shows that, after ordering the three
+  branch sizes as `a ≤ b ≤ c`, one has `a = 1` and either
+  `b = 1` or `b = 2` with `c ≤ 4`.
+
+-/
 
 variable {n : ℕ}
 
@@ -58,16 +107,19 @@ noncomputable def branchSize (C : Matrix (Fin n) (Fin n) ℤ) (u v : Fin n) : �
   (branchSet C u v).ncard
 
 /-- The branch at `u` through `v`, as a `Finset`. -/
-noncomputable def branchFinset (C : Matrix (Fin n) (Fin n) ℤ) (u v : Fin n) : Finset (Fin n) :=
-  (branchSet C u v).toFinset
+noncomputable def branchFinset (C : Matrix (Fin n) (Fin n) ℤ) (u v : Fin n) : Finset (Fin n) := by
+  classical
+  exact (branchSet C u v).toFinset
 
 @[simp] lemma mem_branchFinset (C : Matrix (Fin n) (Fin n) ℤ) (u v w : Fin n) :
     w ∈ branchFinset C u v ↔ reachExcl C u v w := by
   simp [branchFinset, branchSet]
+  grind
 
 lemma branchSize_eq_card (C : Matrix (Fin n) (Fin n) ℤ) (u v : Fin n) :
     branchSize C u v = (branchFinset C u v).card := by
-  rw [branchSize, branchFinset, Set.ncard_eq_toFinset_card']
+  rw [branchSize, branchFinset, ← Set.ncard_eq_toFinset_card']
+
 
 lemma branchFinset_refl (C : Matrix (Fin n) (Fin n) ℤ) (u v : Fin n) :
     v ∈ branchFinset C u v := by
@@ -153,17 +205,20 @@ lemma form_le_Gadj (C : Matrix (Fin n) (Fin n) ℤ) (hGCM : IsGeneralizedCartanM
       ≤ (if i = j then 2 * x i * x j else 0) - (if Gadj C i j then x i * x j else 0) := by
     intro i j
     split_ifs
-    <;> simp_all [SymmMatrix]
+    <;> simp_all only [SymmMatrix, Matrix.of_apply, ↓reduceIte, mul_neg, neg_mul, zero_sub,
+      neg_le_neg_iff]
     · exact absurd ‹Gadj C j j› (by unfold Gadj; aesop)
     · linarith
     · exact mul_le_mul_of_nonneg_right (le_mul_of_one_le_right (hx i)
         (by exact_mod_cast SymmMatrix_bond_ge_one C hGCM ‹_› (by unfold Gadj at *; tauto))) (hx j)
     · exact mul_nonneg (mul_nonneg (hx i) (Real.sqrt_nonneg _)) (hx j)
   convert Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => h_term_by_term i j using 1
-  simp only [Finset.mul_sum _ _ _, mul_assoc]
-  ring!
-  simp [Finset.sum_ite, mul_assoc, sq]
-  rw [Finset.mul_sum _ _ _]
+  · simp only [Finset.mul_sum _ _ _, mul_assoc]
+    ring!
+  · simp only [Finset.sum_sub_distrib, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte,
+    sub_left_inj]
+    rw [Finset.mul_sum _ _ _]
+    ring_nf
 
 /-- The only neighbour of `u` lying in the branch through `v₁` is `v₁` itself. -/
 lemma only_neighbor_in_branch (C : Matrix (Fin n) (Fin n) ℤ) (u v₁ v₂ v₃ : Fin n)
@@ -217,7 +272,8 @@ lemma assembly_sq (C : Matrix (Fin n) (Fin n) ℤ) (u v₁ v₂ v₃ : Fin n)
     <;> by_cases hi2 : i ∈ branchFinset C u v₂
     <;> by_cases hi3 : i ∈ branchFinset C u v₃
     <;> simp_all [Finset.disjoint_left]
-  simp [Finset.sum_ite, Finset.filter_ne', Finset.filter_eq']
+  simp only [ite_pow, one_pow, Finset.sum_ite, Finset.filter_eq', Finset.mem_univ, ↓reduceIte,
+    Finset.sum_const, Finset.card_singleton, one_smul, Finset.filter_ne', Finset.sum_erase_eq_sub]
   rw [Finset.sum_congr rfl fun i hi => h_split i]
   norm_num [Finset.sum_add_distrib, add_assoc]
   rw [← Finset.sum_subset (Finset.subset_univ (branchFinset C u v₁)) fun i hi₁ hi₂ => by aesop,
@@ -276,7 +332,7 @@ lemma assembly_cross (C : Matrix (Fin n) (Fin n) ℤ) (hGCM : IsGeneralizedCarta
         = ∑ x ∈ Finset.filter (fun x => Gadj C x u) Finset.univ, y₂ x from ?_,
         show (∑ x : Fin n, ↑ (if Gadj C x u then {u} else ∅ : Finset (Fin n)).card * y₃ x)
         = ∑ x ∈ Finset.filter (fun x => Gadj C x u) Finset.univ, y₃ x from ?_]
-      ring!
+      · ring!
       · rw [Finset.sum_filter] ; congr ; ext ; aesop
       · rw [Finset.sum_filter] ; congr ; ext ; aesop
       · rw [Finset.sum_filter] ; congr ; ext ; aesop
@@ -291,7 +347,12 @@ lemma assembly_cross (C : Matrix (Fin n) (Fin n) ℤ) (hGCM : IsGeneralizedCarta
       congr! 1
       · simp only [← Finset.sum_add_distrib]
         rw [Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun j hj => h_split i j]
-      · grind +suggestions
+      · --rw [← Finset.sum_add_distrib]
+        have (j : Fin n) : Gadj C j u ↔ Gadj C u j := by
+          constructor
+          <;> apply Gadj_symm C hGCM
+        simp only [this]
+        rw [two_mul]
     _ = (∑ i ∈ branchFinset C u v₁, ∑ j ∈ branchFinset C u v₁,
             if Gadj C i j then y₁ i * y₁ j else 0)
         + (∑ i ∈ branchFinset C u v₂, ∑ j ∈ branchFinset C u v₂,
@@ -301,31 +362,31 @@ lemma assembly_cross (C : Matrix (Fin n) (Fin n) ℤ) (hGCM : IsGeneralizedCarta
         + 2 * (y₁ v₁ + y₂ v₂ + y₃ v₃) := by
       congr 1
       · congr 1
-        congr 1
-        · have : branchFinset C u v₁ ⊆ Finset.univ.erase u := by
-            intro x hx
-            apply Finset.mem_erase_of_ne_of_mem
-            · rintro rfl
-              exact hu1 hx
-            · apply Finset.mem_univ
-          rw [← Finset.sum_subset this]
-          · apply Finset.sum_congr rfl
-            intro i hi
+        · congr 1
+          · have : branchFinset C u v₁ ⊆ Finset.univ.erase u := by
+              intro x hx
+              apply Finset.mem_erase_of_ne_of_mem
+              · rintro rfl
+                exact hu1 hx
+              · apply Finset.mem_univ
             rw [← Finset.sum_subset this]
-            grind
-          · simp +contextual [hs1]
-        · have : branchFinset C u v₂ ⊆ Finset.univ.erase u := by
-            intro x hx
-            apply Finset.mem_erase_of_ne_of_mem
-            · rintro rfl
-              exact hu2 hx
-            · apply Finset.mem_univ
-          rw [← Finset.sum_subset this]
-          · apply Finset.sum_congr rfl
-            intro i hi
+            · apply Finset.sum_congr rfl
+              intro i hi
+              rw [← Finset.sum_subset this]
+              grind
+            · simp +contextual [hs1]
+          · have : branchFinset C u v₂ ⊆ Finset.univ.erase u := by
+              intro x hx
+              apply Finset.mem_erase_of_ne_of_mem
+              · rintro rfl
+                exact hu2 hx
+              · apply Finset.mem_univ
             rw [← Finset.sum_subset this]
-            grind
-          · simp +contextual [hs2]
+            · apply Finset.sum_congr rfl
+              intro i hi
+              rw [← Finset.sum_subset this]
+              grind
+            · simp +contextual [hs2]
         · have : branchFinset C u v₃ ⊆ Finset.univ.erase u := by
             intro x hx
             apply Finset.mem_erase_of_ne_of_mem
@@ -391,50 +452,55 @@ lemma no_posDef_of_branch_path (C : Matrix (Fin n) (Fin n) ℤ)
               exact hk₃.trans (SimpleGraph.Adj.reachable <| by
                 unfold adjExcl at hk₂; unfold Gadj; aesop)
           exact h_path hpath
-        exact ⟨h_reachable.some, trivial⟩;
-      exact ⟨p.toPath, p.toPath.isPath⟩;
-    refine' ⟨p.support, _, _, _, _⟩
-    <;> simp_all +decide [SimpleGraph.Walk.isPath_def];
-    · cases p <;> aesop;
-    · cases p <;> simp_all +decide [List.getLast?];
-    · simp_all +decide [List.isChain_iff_getElem];
+        exact ⟨h_reachable.some, trivial⟩
+      exact ⟨p.toPath, p.toPath.isPath⟩
+    use p.support
+    split_ands
+    <;> simp_all only [ne_eq, SimpleGraph.Walk.isPath_def]
+    · cases p <;> aesop
+    · cases p <;> simp_all [List.getLast?]
+    · simp_all only [List.isChain_iff_getElem, SimpleGraph.Walk.length_support,
+      Order.lt_add_one_iff, Order.add_one_le_iff]
       intro i hi
       have := p.adj_getVert_succ hi
-      simp_all +decide [SimpleGraph.fromRel_adj];
-      grind +suggestions;
+      simp_all [SimpleGraph.fromRel_adj]
+      grind +suggestions
   -- Put `L := u :: s`. Then `L.length = s.length + 1 ≥ 3`,
   -- and `L.Nodup` by `List.nodup_cons.mpr ⟨hnotu, hs.2.2.1⟩`.
   set L : List (Fin n) := u :: s
   have hL_len : 3 ≤ L.length := by
     rcases s with (_ | ⟨x, _ | ⟨y, s⟩⟩)
-    <;> simp_all +decide; all_goals grind
+    <;> simp_all; all_goals grind
   have hL_nodup : L.Nodup := by
-    simp +zetaDelta at *
-    have := hs.2.2.2; simp_all +decide [List.isChain_iff_getElem]
+    -- simp +zetaDelta at *
+    simp only [L]
+    have := hs.2.2.2; simp_all only [ne_eq, List.isChain_iff_getElem, not_false_eq_true, and_self,
+      implies_true, List.nodup_cons, and_true]
     intro hu
     rcases List.mem_iff_get.mp hu with ⟨i, hi⟩
     rcases i with ⟨_ | i, hi⟩
-    <;> simp_all +decide
+    <;> simp_all
     cases s <;> aesop
   have hL_cycle : ∀ i : Fin L.length,
       C (L.get i) (L.get ⟨(i.val + 1) % L.length, Nat.mod_lt _ (by omega)⟩) ≠ 0 := by
     intro i
     by_cases hi : i.val = 0 ∨ i.val = L.length - 1
     · rcases hi with (hi | hi)
-      <;> simp_all +decide;
+      <;> simp_all only [ne_eq, Fin.val_eq_zero_iff, List.get_eq_getElem, Fin.coe_ofNat_eq_mod,
+        Nat.zero_mod, zero_add]
       · rcases s with (_ | ⟨x, _ | ⟨y, s⟩⟩)
-        <;> simp_all +decide [Gadj]
-        · grind;
-        · aesop;
-      · simp +zetaDelta at *;
-        convert hv'.2 using 1;
-        grind +splitIndPred;
+        <;> simp_all [Gadj]
+        · grind
+        · aesop
+      · simp only [List.length_cons, add_tsub_cancel_right, Nat.mod_self, List.getElem_cons_zero, L]
+        convert hv'.2 using 1
+        grind +splitIndPred
     · have := List.isChain_iff_getElem.mp hs.2.2.2
-      rcases i with ⟨_ | i, hi⟩ <;> simp_all +decide
+      rcases i with ⟨_ | i, hi⟩ <;> simp_all only [ne_eq, true_or, not_true_eq_false]
       have := this i (by grind)
-      generalize_proofs at *;
-      simp +zetaDelta at *;
-      simp_all +decide [Nat.mod_eq_of_lt (by linarith : i + 1 + 1 < s.length + 1), Gadj];
+      generalize_proofs at *
+      simp +zetaDelta at *
+      simp_all [Nat.mod_eq_of_lt (by linarith : i + 1 + 1 < s.length + 1), Gadj]
   have hemb : Function.Injective L.get := List.nodup_iff_injective_get.mp hL_nodup
   exact no_cycle C hGCM L.length hL_len ⟨L.get, hemb⟩ hL_cycle
 
@@ -447,13 +513,14 @@ lemma branches_disjoint (C : Matrix (Fin n) (Fin n) ℤ) (hGCM : IsGeneralizedCa
     Disjoint (branchFinset C u v) (branchFinset C u v') := by
   rw [Finset.disjoint_left]
   intro w hw hw'
-  have hadjsymm : Symmetric (adjExcl C u) := by
+  have hadjsymm : Std.Symm (adjExcl C u) := by
+    constructor
     rintro a b ⟨h1, h2, h3, h4⟩
     exact ⟨h1.symm, h3, h2, fun h => h4 ((hGCM.vanish_symm b a).mp h)⟩
   have hreach_w : reachExcl C u v w := (mem_branchFinset C u v w).mp hw
   have hreach_w' : reachExcl C u v' w := (mem_branchFinset C u v' w).mp hw'
   have hpath : reachExcl C u v v' :=
-    hreach_w.trans (Relation.ReflTransGen.symmetric hadjsymm hreach_w')
+    hreach_w.trans (Std.Symm.symm _ _ hreach_w')
   exact no_posDef_of_branch_path C hGCM u v v' hvv
     ((neighbor_iff_Gadj C u v).mp hv) ((neighbor_iff_Gadj C u v').mp hv') hpath hP
 
@@ -471,7 +538,7 @@ lemma schur_ineq (C : Matrix (Fin n) (Fin n) ℤ)
     (branchSize C u v₂ : ℝ) / ((branchSize C u v₂ : ℝ) + 1) +
     (branchSize C u v₃ : ℝ) / ((branchSize C u v₃ : ℝ) + 1) < 2 := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have htrip := neighborSet_eq_triple C u hu v₁ v₂ v₃ hv₁ hv₂ hv₃ hdist
   have hv₁u : v₁ ≠ u := ((neighbor_iff_Gadj C u v₁).mp hv₁).1.symm
   have hv₂u : v₂ ≠ u := ((neighbor_iff_Gadj C u v₂).mp hv₂).1.symm
@@ -550,12 +617,12 @@ lemma reciprocal_sum_gt_one_bounds (a b c : ℕ) (ha : 0 < a) (hab : a ≤ b) (h
     have hc1d3 : 1 / ((c : ℝ) + 1) ≤ 1 / 3 := by linarith
     linarith
   subst a
-  simp
+  simp only [true_and]
   by_cases hb1 : b = 1
   · exact Or.inl hb1
   · by_cases hb2 : b = 2
     · subst b
-      simp
+      simp only [OfNat.ofNat_ne_one, true_and, false_or, ge_iff_le]
       by_contra
       have hc1d5 : 1 / ((c : ℝ) + 1) ≤ 1 / 6 := by
         apply one_div_le_one_div_of_le

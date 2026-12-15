@@ -1,4 +1,32 @@
+/-
+Copyright (c) 2026 Noboru Nawashiro. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Noboru Nawashiro
+-/
+
 import RootSystem.Classification.BoundLemma
+
+/-!
+# Bounding the degrees of vertices in Dynkin graphs
+
+This file proves that every vertex of the Dynkin graph of a
+generalized Cartan matrix with positive definite symmetrization
+has degree at most three.
+
+The proof proceeds by contradiction. If a vertex had degree at
+least four, it constructs a nonzero nonnegative vector that takes
+the value two at that vertex, the value one at each of its
+neighbors, and zero elsewhere. Applying the quadratic form upper
+bound from `BoundLemma` shows that the associated quadratic form
+is nonpositive, contradicting positive definiteness.
+
+## Main results:
+
+* `pos_degree_le_three`: Every vertex in the Dynkin graph of a
+  generalized Cartan matrix with positive definite symmetrization
+  has degree at most three.
+
+-/
 
 variable {n : ℕ}
 
@@ -37,12 +65,13 @@ theorem pos_degree_le_three (C : Matrix (Fin n) (Fin n) ℤ)
         symmMatrix_quadform_upper_bound C hGCM x hx_nn E hE_adj hE_nodup
       _ = ∑ i, 2 * x i ^ 2 - 2 * (2 * (neighborSet C i).card) := by
         congr
-        simp [E]
+        simp only [Prod.mk.injEq, true_and, implies_true, Set.injOn_of_eq_iff_eq, Finset.sum_image,
+          E]
         rw [Finset.sum_eq_card_nsmul (b := 2)]
         · ring
         · intro a ha
           have : i ≠ a := by
-            simp [neighborSet] at ha
+            simp only [neighborSet, ne_eq, Finset.mem_filter, Finset.mem_univ, true_and] at ha
             apply ha.2
           simp [x]
           split_ifs

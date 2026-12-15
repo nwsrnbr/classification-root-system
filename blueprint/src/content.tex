@@ -15,30 +15,28 @@
   \end{enumerate}
 \end{theorem}
 
-以下，$M \in \M_n(\R)$とし，$I = \{1, 2, \ldots, n\}$とする(Lean内では$0, 1, \ldots, n - 1$であることに注意)．
+以下，$M \in \M_n(\R)$とし，$I = \{0, 1, \ldots, n - 1\}$とする．
 これを示すために，いくつか定義と補題を用意する．
 
 \input{subsections/SylvesterCriterion1.tex}
 \input{subsections/SylvesterCriterion2.tex}
 
-\section{行列式}
+\section{行列式と正定値性}
 \input{subsections/InductionMatrix.tex}
 \input{subsections/Cartan.tex}
 \input{subsections/ExtendedCartan.tex}
 \input{subsections/SymmMatrix.tex}
-
-\section{正定値性}
 \input{subsections/CartanPosDef.tex}
-\input{subsections/SubGraph.tex}
 
 \section{Root pairing}
 節~\ref{sec:def_and_properties_of_RootPairing}, \ref{sec:Cartan_defined_by_RootPairing}は，2026年7月時点ですでにMathlibに実装されているルート系に関する定義・補題などをまとめたものである．
-節~\ref{sec:PosDef_of_Cartan_defined_by_RootPairing}は，筆者オリジナルの結果である．
+節~\ref{sec:PosDef_of_Cartan_defined_by_RootPairing}以降は，筆者オリジナルの結果である．
 
 この節では，$\iota$を(有限とは限らない)添え字集合，$R$を可換環, $M, N$を$R$-加群とする．
 \input{subsections/RootPairing.tex}
 \input{subsections/RootPairingCartan.tex}
 \input{subsections/RootPairingCartanPosDef.tex}
+\input{subsections/RootPairingConnected.tex}
 
 \section{GCMとDynkin graph}
 今までの具体的な行列たち($A_n, B_n, \ldots, G_2$)と一般のroot pairingから定まるCartan行列の理論は個別であった(互いに全く関連がない)．
@@ -48,7 +46,6 @@
 \input{subsections/DynkinGraph.tex}
 
 \section{分類}
-引き続き$C \in \M_n(\Z),\ V = I = \{1, 2, \ldots, n\}$とする．
 
 \input{subsections/BoundLemma.tex}
 \input{subsections/NoCycle.tex}
@@ -56,12 +53,103 @@
 \input{subsections/DegreeLeThree.tex}
 \input{subsections/Energy.tex}
 \input{subsections/Inequality.tex}
+\input{subsections/EdgeWeight.tex}
+\input{subsections/PathCase.tex}
+\input{subsections/BranchOrder.tex}
+\input{subsections/BranchCase.tex}
 \input{subsections/Classification.tex}
-%\input{subsections/Size.tex}
 
 \newpage
 \section{付録}
-Mathlibや自作ファイルの定義通りに頂点に番号付けをしたDynkin graph:
+Mathlibや自作ファイルの各行列の定義と，その定義通りに頂点に番号付けをしたDynkin graphをまとめる．
+
+\begin{gather}
+  A_n = \begin{pmatrix}
+    2  & -1 & 0  & \cdots & 0 & 0 & 0 \\
+    -1 & 2  & -1 & \cdots & 0 & 0 & 0 \\
+    0  & -1 & 2  & \cdots & 0 & 0 & 0 \\
+    \vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots \\
+    0  & 0  & 0 & \cdots & 2 & -1 & 0 \\
+    0  & 0  & 0 & \cdots & -1 & 2 & -1 \\
+    0  & 0  & 0 & \cdots & 0 & -1 & 2
+  \end{pmatrix},\quad
+  B_n = \begin{pmatrix}
+    2  & -1 & 0  & \cdots & 0 & 0 & 0 \\
+    -1 & 2  & -1 & \cdots & 0 & 0 & 0 \\
+    0  & -1 & 2  & \cdots & 0 & 0 & 0 \\
+    \vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots \\
+    0  & 0  & 0 & \cdots & 2 & -1 & 0 \\
+    0  & 0  & 0 & \cdots & -1 & 2 & -2 \\
+    0  & 0  & 0 & \cdots & 0 & -1 & 2
+  \end{pmatrix},\\
+  C_n = \begin{pmatrix}
+    2  & -1 & 0  & \cdots & 0 & 0 & 0 \\
+    -1 & 2  & -1 & \cdots & 0 & 0 & 0 \\
+    0  & -1 & 2  & \cdots & 0 & 0 & 0 \\
+    \vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots \\
+    0  & 0  & 0 & \cdots & 2 & -1 & 0 \\
+    0  & 0  & 0 & \cdots & -1 & 2 & -1 \\
+    0  & 0  & 0 & \cdots & 0 & -2 & 2
+  \end{pmatrix},\quad
+  D_n = \begin{pmatrix}
+    2  & -1 & 0  & \cdots & 0 & 0 & 0 \\
+    -1 & 2  & -1 & \cdots & 0 & 0 & 0 \\
+    0  & -1 & 2  & \cdots & 0 & 0 & 0 \\
+    \vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots \\
+    0  & 0  & 0 & \cdots & 2 & -1 & -1 \\
+    0  & 0  & 0 & \cdots & -1 & 2 & 0 \\
+    0  & 0  & 0 & \cdots & -1 & 0  & 2
+  \end{pmatrix},\\
+  E_n = \begin{pmatrix}
+    2  & 0  & -1 & 0  & 0  & \cdots & 0 & 0 \\
+    0  & 2  & 0  & -1 & 0  & \cdots & 0 & 0 \\
+    -1 & 0  & 2  & -1 & 0  & \cdots & 0 & 0 \\
+    0  & -1 & -1 & 2  & -1 & \cdots & 0 & 0 \\
+    0  & 0  & 0  & -1 & 2  & \cdots & 0 & 0 \\
+    \vdots & \vdots & \vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
+    0  & 0  & 0  & 0  & 0  & \cdots & 2 & -1 \\
+    0  & 0  & 0  & 0  & 0  & \cdots & -1 & 2
+  \end{pmatrix},\quad
+  E_6 = \begin{pmatrix}
+    2  & 0  & -1 & 0  & 0  & 0 \\
+    0  & 2  & 0  & -1 & 0  & 0 \\
+    -1 & 0  & 2  & -1 & 0  & 0 \\
+    0  & -1 & -1 & 2  & -1 & 0 \\
+    0  & 0  & 0  & -1 & 2  & -1 \\
+    0  & 0  & 0  & 0  & -1 & 2
+  \end{pmatrix},\\
+  E_7 = \begin{pmatrix}
+    2  & 0  & -1 & 0  & 0  & 0 & 0 \\
+    0  & 2  & 0  & -1 & 0  & 0 & 0 \\
+    -1 & 0  & 2  & -1 & 0  & 0 & 0 \\
+    0  & -1 & -1 & 2  & -1 & 0 & 0 \\
+    0  & 0  & 0  & -1 & 2  & -1 & 0 \\
+    0  & 0  & 0  & 0  & -1 & 2 & -1 \\
+    0  & 0  & 0  & 0  & 0  & -1 & 2
+  \end{pmatrix},\quad
+  E_8 = \begin{pmatrix}
+    2  & 0  & -1 & 0  & 0  & 0 & 0 & 0 \\
+    0  & 2  & 0  & -1 & 0  & 0 & 0 & 0 \\
+    -1 & 0  & 2  & -1 & 0  & 0 & 0 & 0 \\
+    0  & -1 & -1 & 2  & -1 & 0 & 0 & 0 \\
+    0  & 0  & 0  & -1 & 2  & -1 & 0 & 0 \\
+    0  & 0  & 0  & 0  & -1 & 2 & -1 & 0 \\
+    0  & 0  & 0  & 0  & 0  & -1 & 2 & -1 \\
+    0  & 0  & 0  & 0  & 0  & 0  & -1 & 2
+  \end{pmatrix},\\
+  F_4 = \begin{pmatrix}
+    2  & -1 & 0  & 0 \\
+    -1 & 2  & -2 & 0 \\
+    0  & -1 & 2  & -1 \\
+    0  & 0  & -1 & 2
+  \end{pmatrix},\quad
+  G_2 = \begin{pmatrix}
+    2  & -3 \\
+    -1 & 2
+  \end{pmatrix}.
+\end{gather}
+
+\newpage
 \begin{figure}[htbp]
   \begin{center}
     \includegraphics{graphics/positive_definite_graph.pdf}
@@ -69,6 +157,93 @@ Mathlibや自作ファイルの定義通りに頂点に番号付けをしたDynk
   \caption{正定値グラフ\label{fig:positive_definite_graph}}
 \end{figure}
 
+\newpage
+\begin{gather}
+  \widetilde{A}_n = \begin{pmatrix}
+    2  & -1 & 0  & \cdots & 0 & 0 & 0 & -1 \\
+    -1 & 2  & -1 & \cdots & 0 & 0 & 0 & 0 \\
+    0  & -1 & 2  & \cdots & 0 & 0 & 0 & 0 \\
+    \vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots & \vdots \\
+    0  & 0  & 0 & \cdots & 2 & -1 & 0 & 0 \\
+    0  & 0  & 0 & \cdots & -1 & 2 & -1 & 0 \\
+    0  & 0  & 0 & \cdots & 0 & -1 & 2 & -1 \\
+    -1 & 0  & 0 & \cdots & 0 & 0  & -1 & 2
+  \end{pmatrix},\quad
+  \widetilde{B}_n = \begin{pmatrix}
+    2  & 0  & -1 & 0  & \cdots & 0 & 0 & 0 \\
+    0  & 2  & -1 & 0  & \cdots & 0 & 0 & 0 \\
+    -1 & -1 & 2  & -1 & \cdots & 0 & 0 & 0 \\
+    0  & 0  & -1 & 2  & \cdots & 0 & 0 & 0 \\
+    \vdots & \vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots \\
+    0  & 0  & 0 & 0 & \cdots & 2 & -1 & 0 \\
+    0  & 0  & 0 & 0 & \cdots & -1 & 2 & -2 \\
+    0  & 0  & 0 & 0 & \cdots & 0  & -1 & 2
+  \end{pmatrix},\\
+  \widetilde{C}_n = \begin{pmatrix}
+    2  & -2 & 0  & \cdots & 0 & 0 & 0 \\
+    -1 & 2  & -1 & \cdots & 0 & 0 & 0 \\
+    0  & -1 & 2  & \cdots & 0 & 0 & 0 \\
+    \vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots \\
+    0  & 0  & 0 & \cdots & 2 & -1 & 0 \\
+    0  & 0  & 0 & \cdots & -1 & 2 & -1 \\
+    0  & 0  & 0 & \cdots & 0 & -2 & 2
+  \end{pmatrix},\quad
+  \widetilde{D}_n = \begin{pmatrix}
+    2  & 0  & -1 & 0 & \cdots & 0 & 0 & 0 & 0 \\
+    0  & 2  & -1 & 0 & \cdots & 0 & 0 & 0 & 0 \\
+    -1 & -1 & 2  & -1 & \cdots & 0 & 0 & 0 & 0 \\
+    0  & 0  & -1 & 2  & \cdots & 0 & 0 & 0 & 0 \\
+    \vdots & \vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots & \vdots \\
+    0  & 0  & 0 & 0 & \cdots & 2 & 0  & -1 & 0 \\
+    0  & 0  & 0 & 0 & \cdots & 0  & 2 & -1 & 0 \\
+    0  & 0  & 0 & 0 & \cdots & -1 & -1 & 2 & -1 \\
+    0  & 0  & 0 & 0 & \cdots & 0  & 0  & -1 & 2
+  \end{pmatrix},\\
+  \widetilde{E}_6 = \begin{pmatrix}
+    2 & -1 & 0 & 0 & 0 & 0 & 0 \\
+    -1 & 2 & 0 & 0 & -1 & 0 & 0 \\
+    0 & 0 & 2 & -1 & 0 & 0 & 0 \\
+    0 & 0 & -1 & 2 & -1 & 0 & 0 \\
+    0 & -1 & 0 & -1 & 2 & -1 & 0 \\
+    0 & 0 & 0 & 0 & -1 & 2 & -1 \\
+    0 & 0 & 0 & 0 & 0 & -1 & 2
+  \end{pmatrix},\quad
+  \widetilde{E}_7 = \begin{pmatrix}
+    2 & -1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+    -1 & 2 & -1 & 0 & 0 & 0 & 0 & 0 \\
+    0 & -1 & 2 & -1 & 0 & 0 & 0 & 0 \\
+    0 & 0 & -1 & 2 & -1 & -1 & 0 & 0 \\
+    0 & 0 & 0 & -1 & 2 & 0 & -1 & 0 \\
+    0 & 0 & 0 & -1 & 0 & 2 & 0 & 0 \\
+    0 & 0 & 0 & 0 & -1 & 0 & 2 & -1 \\
+    0 & 0 & 0 & 0 & 0 & 0 & -1 & 2
+  \end{pmatrix},\\
+  \widetilde{E}_8 = \begin{pmatrix}
+    2 &  0 & -1 &  0 &  0 &  0 &  0 &  0 &  0 \\
+    0 &  2 &  0 & -1 &  0 &  0 &  0 &  0 &  0 \\
+    -1 &  0 &  2 & -1 &  0 &  0 &  0 &  0 &  0 \\
+    0 & -1 & -1 &  2 & -1 &  0 &  0 &  0 &  0 \\
+    0 &  0 &  0 & -1 &  2 & -1 &  0 &  0 &  0 \\
+    0 &  0 &  0 &  0 & -1 &  2 & -1 &  0 &  0 \\
+    0 &  0 &  0 &  0 &  0 & -1 &  2 & -1 &  0 \\
+    0 &  0 &  0 &  0 &  0 &  0 & -1 &  2 & -1 \\
+    0 &  0 &  0 &  0 &  0 &  0 &  0 & -1 &  2
+  \end{pmatrix},\quad
+  \widetilde{F}_4 = \begin{pmatrix}
+    2 & -1 & 0 & 0 & 0 \\
+    -1 & 2 & -2 & 0 & 0 \\
+    0 & -1 & 2 & -1 & 0 \\
+    0 & 0 & -1 & 2 & -1 \\
+    0 & 0 & 0 & -1 & 2
+  \end{pmatrix},\\
+  \widetilde{G}_2 = \begin{pmatrix}
+    2 & -3 & 0 \\
+    -1 & 2 & -1 \\
+    0 & -1 & 2
+  \end{pmatrix}.
+\end{gather}
+
+\newpage
 \begin{figure}[htbp]
   \begin{center}
     \includegraphics{graphics/non-positive_definite_graph.pdf}

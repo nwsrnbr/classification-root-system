@@ -17,8 +17,8 @@ def DRev (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
         else(if i = (0 : ℕ) ∧ j = (1 : ℕ) ∨ j = (0 : ℕ) ∧ i = (1 : ℕ) then 0
           else (if (j : ℕ) + 1 = i ∨ (i : ℕ) + 1 = j then -1 else 0)))
 
-/-- The extended Cartan matrix D_tilda. -/
-def DTilda (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
+/-- The extended Cartan matrix D_tilde. -/
+def Dtilde (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
   Matrix.of fun i j : Fin (n + 1) ↦
     if h : i < n ∧ j < n then (DRev n) (i.castLT h.1) (j.castLT h.2)
     else if i = j then 2
@@ -134,11 +134,11 @@ def indMatrix2 (Y : Matrix (Fin n) (Fin n) R) (a b : R) :
     else 0
 
 -- ============================================================
--- DTilda = indMatrix2(DRev, -1, -1)
+-- Dtilde = indMatrix2(DRev, -1, -1)
 -- ============================================================
 
-lemma DTilda_eq_indMatrix2 (n : ℕ) : DTilda n = indMatrix2 (DRev n) (-1) (-1) := by
-  ext i j; simp [DTilda, indMatrix2]
+lemma Dtilde_eq_indMatrix2 (n : ℕ) : Dtilde n = indMatrix2 (DRev n) (-1) (-1) := by
+  ext i j; simp [Dtilde, indMatrix2]
 
 /-
 ============================================================
@@ -256,12 +256,12 @@ lemma DRev_last_diag (n : ℕ) :
   simp [DRev]
 
 -- ============================================================
--- The inductive formula for det(DTilda)
+-- The inductive formula for det(Dtilde)
 -- ============================================================
 
-lemma det_DTilda_formula (n : ℕ) (hn : n ≥ 2) :
-    (DTilda (n + 2)).det = 2 * (DRev (n + 2)).det - 2 * (DRev n).det := by
-  rw [DTilda_eq_indMatrix2]
+lemma det_Dtilde_formula (n : ℕ) (hn : n ≥ 2) :
+    (Dtilde (n + 2)).det = 2 * (DRev (n + 2)).det - 2 * (DRev n).det := by
+  rw [Dtilde_eq_indMatrix2]
   have h := indDet2 (DRev (n + 2)) (DRev n) (-1) (-1)
     (DRev_disconnected_row n hn)
     (DRev_disconnected_col n hn)
@@ -270,14 +270,14 @@ lemma det_DTilda_formula (n : ℕ) (hn : n ≥ 2) :
   ring
 
 -- ============================================================
--- The inductive proof of det(DTilda) = 0
+-- The inductive proof of det(Dtilde) = 0
 -- ============================================================
 
-/-- Alternative inductive proof that det(DTilda n) = 0 for n ≥ 4,
+/-- Alternative inductive proof that det(Dtilde n) = 0 for n ≥ 4,
     using cofactor expansion instead of the null vector approach. -/
-theorem det_DTilda_inductive (n : ℕ) (hn : n ≥ 4) : (DTilda n).det = 0 := by
+theorem det_Dtilde_inductive (n : ℕ) (hn : n ≥ 4) : (Dtilde n).det = 0 := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 4 := ⟨n - 4, by omega⟩
-  show (DTilda ((m + 2) + 2)).det = 0
-  rw [det_DTilda_formula (m + 2) (by omega)]
+  show (Dtilde ((m + 2) + 2)).det = 0
+  rw [det_Dtilde_formula (m + 2) (by omega)]
   simp [det_DRev, det_D_ge2 _ (by omega : m + 2 + 2 ≥ 2),
         det_D_ge2 _ (by omega : m + 2 ≥ 2)]

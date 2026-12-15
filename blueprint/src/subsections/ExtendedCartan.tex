@@ -1,12 +1,18 @@
 \subsection{拡大Cartan行列}
 
+\filebox{
+  RootSystem.Cartan.ExtendedCartan,
+  RootSystem.Cartan.ExtendedDeterminant
+}
+
 拡大Cartan行列$\widetilde{A}_n, \widetilde{B}_n, \ldots, \widetilde{G}_2$の行列式を求める．
 これらの定義はMathlibに存在しないため，自分で定義した(例えば$\widetilde{A}_n$)：
 
 \begin{definition}
-  \label{def:CartanMatrix.A_tilda}
-  \lean{CartanMatrix.A_tilda}
+  \label{def:CartanMatrix.A_tilde}
+  \lean{CartanMatrix.A_tilde}
   \leanok
+  各$\widetilde{X}_n$は$(n+1) \times (n+1)$行列であるが，一番右下は$(n, n)$成分であることに注意する．
   \begin{equation}
     \widetilde{A}_n = \begin{pmatrix}
       2  & -1 & 0  & 0  & \cdots & 0  & -1 \\
@@ -16,21 +22,22 @@
       0  & 0  & 0  & 0  & \cdots & 2  & -1 \\
       -1 & 0  & 0  & 0  & \cdots & -1 & 2
     \end{pmatrix}
+    \in \M_{n+1}(\Z).
   \end{equation}
 \end{definition}
 
-なお，各定義からCoxeter-Dynkin図形を描くと図~\ref{fig:non-positive_definite_graph}のようになる．
+なお，各$\widetilde{A}_n, \ldots, \widetilde{G}_2$の定義と，それらから定まるCoxeter-Dynkin図形は付録にまとめてある．
 
 \begin{theorem}
-  \label{thm:CartanMatrix.det_A_tilda}
-  \lean{CartanMatrix.det_A_tilda}
+  \label{thm:CartanMatrix.det_A_tilde}
+  \lean{CartanMatrix.det_A_tilde}
   \leanok
   \uses{lem:CartanMatrix.ind_det, lem:CartanMatrix.A_leadingSubmatrix}
-  各拡大Cartan行列$\widetilde{X}_n\ (n \ne 0)$に対し，行列式は表~\ref{table:CartanMatrix.det_A_tilda}のようになる：
+  各拡大Cartan行列$\widetilde{X}_n\ (n \ne 0)$に対し，行列式は表~\ref{table:CartanMatrix.det_A_tilde}のようになる：
   \begin{table}[htbp]
     \centering
     \caption{Cartan行列の行列式}
-    \label{table:CartanMatrix.det_A_tilda}
+    \label{table:CartanMatrix.det_A_tilde}
     \begin{tabular}{c|ccccccccc}
       $\widetilde{X}_n$ & $\widetilde{A}_{n \ge 2}$ & $\widetilde{B}_{n \ge 3}$ & $\widetilde{C}_{n \ge 2}$ & $\widetilde{D}_{n \ge 5}$ & $\widetilde{E}_{n \ge 6}$ & $\widetilde{F}_4$ & $\widetilde{G}_2$ \\ \hline
       $\det \widetilde{X}_n$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$
@@ -45,29 +52,29 @@
   Leanでの求め方を簡単に述べる．$i$を固定する．
   $i, j \le n$に関しては$(\widetilde{A}_n)_{ij} = (A_n)_{ij}$であるから
   \begin{equation}
-    \sum_{j = 1}^{n + 1} (\widetilde{A}_n)_{ij}
-    = \sum_{j = 1}^{n} (\widetilde{A}_n)_{ij} + (\widetilde{A}_n)_{i\ n+1}
+    \sum_{j = 0}^{n} (\widetilde{A}_n)_{ij}
+    = \sum_{j = 0}^{n-1} (\widetilde{A}_n)_{ij} + (\widetilde{A}_n)_{in}
   \end{equation}
   と分ける．
 
-  $2 \le i \le n-1$のとき
+  $1 \le i \le n-2$のとき
   \begin{equation}
-    \sum_{j = 1}^{n} (\widetilde{A}_n)_{ij} = \sum_{j = 1}^{n} (A_n)_{ij} = 0, \qquad
-    (\widetilde{A}_n)_{i\ n+1} = 0
+    \sum_{j = 0}^{n-1} (\widetilde{A}_n)_{ij} = \sum_{j = 0}^{n-1} (A_n)_{ij} = 0, \qquad
+    (\widetilde{A}_n)_{in} = 0
   \end{equation}
   である．
 
-  $i = 1 \lor i = n$のとき
+  $i = 0, n-1$のとき
   \begin{equation}
-    \sum_{j = 1}^{n} (\widetilde{A}_n)_{ij} = \sum_{j = 1}^{n} (A_n)_{ij} = 1, \qquad
-    (\widetilde{A}_n)_{i\ n+1} = -1
+    \sum_{j = 0}^{n-1} (\widetilde{A}_n)_{ij} = \sum_{j = 0}^{n-1} (A_n)_{ij} = 1, \qquad
+    (\widetilde{A}_n)_{in} = -1
   \end{equation}
   である．
 
-  $i = n + 1$のとき
+  $i = n$のとき
   \begin{equation}
-    \sum_{j = 1}^{n} (\widetilde{A}_n)_{ij} = -2, \qquad
-    (\widetilde{A}_n)_{i\ n+1} = 2
+    \sum_{j = 0}^{n-1} (\widetilde{A}_n)_{ij} = -2, \qquad
+    (\widetilde{A}_n)_{in} = 2
   \end{equation}
   である．
 \end{proof}

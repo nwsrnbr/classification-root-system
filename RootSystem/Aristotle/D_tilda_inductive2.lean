@@ -63,7 +63,7 @@ The corresponding Coxeter-Dynkin diagram is:
     o                       o
 ```
 -/
-def D_tilda (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
+def D_tilde (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
   Matrix.of fun i j : Fin (n + 1) ↦
     if h : i < n - 2 ∧ j < n - 2 then (D_rev n) (i.castLT (by omega)) (j.castLT (by omega))
     else if i = j then 2
@@ -71,27 +71,27 @@ def D_tilda (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
     else if j.val + 1 = n ∧ (i.val + 3 = n ∨ i.val + 2 = n ∨ i.val = n) then -1
     else 0
 
-def D_tilda_remove_last (n : ℕ) (h : 2 ≤ n) : Matrix (Fin n) (Fin n) ℤ :=
+def D_tilde_remove_last (n : ℕ) (h : 2 ≤ n) : Matrix (Fin n) (Fin n) ℤ :=
   let e := Equiv.swap ⟨n-2, by omega⟩ ⟨n-1, by omega⟩
   (reindex e e) (D_rev n)
 
-lemma det_D_tilda_remove_last (n : ℕ) (h : 2 ≤ n) : (D_tilda_remove_last n h).det = (D n).det := by
-  simp [D_tilda_remove_last, det_D_rev]
+lemma det_D_tilde_remove_last (n : ℕ) (h : 2 ≤ n) : (D_tilde_remove_last n h).det = (D n).det := by
+  simp [D_tilde_remove_last, det_D_rev]
 
-def D_tilda_remove_last_two (n : ℕ) :=
+def D_tilde_remove_last_two (n : ℕ) :=
   Matrix.fromBlocks
     (D_rev (n-1))
     (0 : Matrix (Fin (n-1)) (Fin 1) ℤ)
     (0 : Matrix (Fin 1) (Fin (n-1)) ℤ)
     (fun _ _ => (2 : ℤ))
 
-lemma det_D_tilda_remove_last_two (n : ℕ) :
-    (D_tilda_remove_last_two n).det = (D (n - 1)).det * 2 := by
-  simp [D_tilda_remove_last_two, det_D_rev]
+lemma det_D_tilde_remove_last_two (n : ℕ) :
+    (D_tilde_remove_last_two n).det = (D (n - 1)).det * 2 := by
+  simp [D_tilde_remove_last_two, det_D_rev]
 
-lemma D_tilda_eq_ind_matrix (n : ℕ) (hn : ¬n = 0) (hn' : ¬n = 1) (hn2 : ¬n = 2) :
-    D_tilda (n + 1 + 1) = ind_matrix (D_tilda_remove_last (n + 1 + 1) (by omega)) (-1) (-1) := by
-  ext i j; simp +decide [ D_tilda, ind_matrix, D_tilda_remove_last ] ;
+lemma D_tilde_eq_ind_matrix (n : ℕ) (hn : ¬n = 0) (hn' : ¬n = 1) (hn2 : ¬n = 2) :
+    D_tilde (n + 1 + 1) = ind_matrix (D_tilde_remove_last (n + 1 + 1) (by omega)) (-1) (-1) := by
+  ext i j; simp +decide [ D_tilde, ind_matrix, D_tilde_remove_last ] ;
   rcases i with ⟨ _ | i, hi ⟩ <;> rcases j with ⟨ _ | j, hj ⟩ <;> norm_num [ Fin.ext_iff, Equiv.swap_apply_def ];
   · cases n <;> aesop;
   · rcases n with ( _ | _ | n ) <;> simp_all +arith +decide;
@@ -107,10 +107,10 @@ lemma D_tilda_eq_ind_matrix (n : ℕ) (hn : ¬n = 0) (hn' : ¬n = 1) (hn2 : ¬n 
     all_goals unfold D_rev; simp +decide [ * ];
     all_goals omega
 
-lemma isTopLeftBlock_D_tilda_remove_last (n : ℕ) (hn : ¬n = 0) (hn' : ¬n = 1) (hn2 : ¬n = 2) :
-    isTopLeftBlock (D_tilda_remove_last (n + 1 + 1) (by omega)) =
-    (reindex finSumFinEquiv finSumFinEquiv) (D_tilda_remove_last_two (n + 1)) := by
-  unfold isTopLeftBlock D_tilda_remove_last D_tilda_remove_last_two
+lemma isTopLeftBlock_D_tilde_remove_last (n : ℕ) (hn : ¬n = 0) (hn' : ¬n = 1) (hn2 : ¬n = 2) :
+    isTopLeftBlock (D_tilde_remove_last (n + 1 + 1) (by omega)) =
+    (reindex finSumFinEquiv finSumFinEquiv) (D_tilde_remove_last_two (n + 1)) := by
+  unfold isTopLeftBlock D_tilde_remove_last D_tilde_remove_last_two
   generalize_proofs at *;
   ext i j; simp [Equiv.swap_apply_def, finSumFinEquiv];
   rcases i with ⟨ i, hi ⟩ ; rcases j with ⟨ j, hj ⟩ ; simp +decide [ Fin.ext_iff, Fin.addCases ] at hi hj ⊢;
@@ -118,7 +118,7 @@ lemma isTopLeftBlock_D_tilda_remove_last (n : ℕ) (hn : ¬n = 0) (hn' : ¬n = 1
   all_goals unfold D_rev; simp +decide [ * ];
   all_goals omega
 
-theorem det_D_tilda (n : ℕ) : (D_tilda n).det =
+theorem det_D_tilde (n : ℕ) : (D_tilde n).det =
   if n = 0 then 2
   else if n = 1 then 3
   else if n = 2 ∨ n = 3 then 4
@@ -142,16 +142,16 @@ theorem det_D_tilda (n : ℕ) : (D_tilda n).det =
       by_cases hn2 : n = 2
       · rw [hn2]
         native_decide
-      · rw [ind_det (D_tilda (n + 1 + 1)) (D_tilda_remove_last (n + 1 + 1) (by omega))
-            ((D_tilda_remove_last_two (n + 1)).reindex (finSumFinEquiv (m := n) (n := 1)) (finSumFinEquiv (m := n) (n := 1)))
+      · rw [ind_det (D_tilde (n + 1 + 1)) (D_tilde_remove_last (n + 1 + 1) (by omega))
+            ((D_tilde_remove_last_two (n + 1)).reindex (finSumFinEquiv (m := n) (n := 1)) (finSumFinEquiv (m := n) (n := 1)))
             (-1) (-1)]
         · -- Goal: computation
-          rw [det_D_tilda_remove_last, det_D]
-          rw [det_reindex_self, det_D_tilda_remove_last_two, det_D]
+          rw [det_D_tilde_remove_last, det_D]
+          rw [det_reindex_self, det_D_tilde_remove_last_two, det_D]
           simp only [show n + 1 + 1 ≠ 0 by omega, show n + 1 + 1 ≠ 1 by omega,
             show ¬(n + 1 + 1 = 2 ∨ n + 1 + 1 = 3) by omega, ite_false,
             show ¬(n + 1 + 1 = 4) by omega, show ¬(n + 1 - 1 = 0) by omega,
             show ¬(n + 1 - 1 = 1) by omega]
           simp
-        · exact D_tilda_eq_ind_matrix n hn hn' hn2
-        · exact isTopLeftBlock_D_tilda_remove_last n hn hn' hn2
+        · exact D_tilde_eq_ind_matrix n hn hn' hn2
+        · exact isTopLeftBlock_D_tilde_remove_last n hn hn' hn2

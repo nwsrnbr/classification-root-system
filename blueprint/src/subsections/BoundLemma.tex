@@ -1,12 +1,18 @@
 \subsection{二次形式の上界}
 
+\filebox{
+  RootSystem.Classification.BoundLemma
+}
+
+引き続き$C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
+
 \begin{lemma}
   \label{lem:symmMatrix_quadform_upper_bound}
   \lean{symmMatrix_quadform_upper_bound}
   \leanok
   \uses{lem:edge_product_ge_one}
   $C$はGCMであるとする．
-  $x := \transpose{(x_1, x_2, \ldots, x_n)} \in \R^n$とし，任意の$i$に対し，$0 \le x_i$とする．
+  $x := \transpose{(x_0, x_1, \ldots, x_{n-1})} \in \R^n$とし，任意の$i$に対し，$0 \le x_i$とする．
   また，$E \subseteq I \times I$とし，任意の$p := (p_1, p_2) \in E$に対し，$p_2 \in N(p_1)$と$(p_2, p_1) \notin E$が成り立つとする．
   このとき，次が成り立つ：
   \begin{equation}
@@ -54,7 +60,7 @@
   \leanok
   \uses{lem:edge_product_ge_one}
   $C$はGCMであるとする．
-  $x := \transpose{(x_1, x_2, \ldots, x_n)} \in \R^n$とし，任意の$i$に対し$0 \le x_i$とする．
+  $x := \transpose{(x_0, x_1, \ldots, x_{n-1})} \in \R^n$とし，任意の$i$に対し$0 \le x_i$とする．
   また，$0 < x_i$を満たすすべての$i$に対し，
   \begin{equation}
     2 x_i

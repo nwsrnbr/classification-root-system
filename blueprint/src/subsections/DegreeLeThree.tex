@@ -1,5 +1,11 @@
 \subsection{各頂点は3分岐以下であること}
 
+\filebox{
+  RootSystem.Classification.Branch.DegreeLeThree
+}
+
+引き続き$C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
+
 \begin{theorem}
   \label{thm:pos_degree_le_three}
   \lean{pos_degree_le_three}
@@ -15,7 +21,7 @@
 
 \begin{proof}
   $\# N(i) = \deg(i) \ge 4$と仮定して矛盾を導く．
-  $x := \transpose{(x_1, x_2, \ldots, x_n)} \in \R^n$を以下で定める：
+  $x := \transpose{(x_0, x_1, \ldots, x_{n-1})} \in \R^n$を以下で定める：
   \begin{equation}
     x_j = \begin{cases}
       2, & j = i,\\

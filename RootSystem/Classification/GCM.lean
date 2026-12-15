@@ -1,4 +1,10 @@
-import Mathlib.Data.Matrix.Cartan
+/-
+Copyright (c) 2026 Noboru Nawashiro. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Noboru Nawashiro
+-/
+
+import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 import Mathlib.Tactic
 import RootSystem.SymmMatrix.Basic
@@ -124,10 +130,12 @@ Cartan equivalence preserves indecomposability.
 theorem IsIndecomposable.of_cartanEquiv {m n : Type}
     [DecidableEq m] [DecidableEq n]
     {C : Matrix m m ℤ} {C' : Matrix n n ℤ}
-    (hC : IsIndecomposable C) (h : CartanEquiv C C') :
-    IsIndecomposable C' := by
-  -- We have `h : CartanEquiv C C'`, i.e., an equivalence `σ : m ≃ n` such that `C' = (reindex σ σ) C`.
-  -- We can extract `σ`, rewrite `C'` as the reindex image, then introduce a subset `S ⊆ n` and use the bijection `σ`
+    (hC : _root_.IsIndecomposable C) (h : CartanEquiv C C') :
+    _root_.IsIndecomposable C' := by
+  -- We have `h : CartanEquiv C C'`, i.e., an equivalence `σ : m ≃ n` such that
+  -- `C' = (reindex σ σ) C`.
+  -- We can extract `σ`, rewrite `C'` as the reindex image, then introduce a subset `S ⊆ n` and
+  -- use the bijection `σ`
   -- to transport the hypothesis `hC` (indecomposability of `C`) to the required statement for `C'`.
   rcases h with ⟨σ, hσ⟩
   rw [hσ]
@@ -151,12 +159,27 @@ theorem IsIndecomposable.of_cartanEquiv {m n : Type}
 
 variable {n : ℕ}
 
+lemma symm_ne_zero {C : Matrix (Fin n) (Fin n) ℤ} (hGCM : IsGeneralizedCartanMatrix C)
+    {i j : Fin n} (h : C i j ≠ 0) :
+    C j i ≠ 0 := fun h' => h ((hGCM.vanish_symm i j).mpr h')
+
+/-
+For a GCM, the product C i j * C j i ≥ 0.
+-/
+lemma edge_product_ge_zero (C : Matrix (Fin n) (Fin n) ℤ)
+    (hGCM : IsGeneralizedCartanMatrix C)
+    (i j : Fin n) : 0 ≤ C i j * C j i := by
+  by_cases hij : i = j
+  · subst hij; rw [hGCM.diag]; norm_num
+  · exact mul_nonneg_of_nonpos_of_nonpos (hGCM.off_diag_nonpos i j hij)
+      (hGCM.off_diag_nonpos j i (Ne.symm hij))
+
 /-
 For i ≠ j with C i j ≠ 0 in a GCM, the product C i j * C j i ≥ 1.
 -/
 lemma edge_product_ge_one (C : Matrix (Fin n) (Fin n) ℤ)
     (hGCM : IsGeneralizedCartanMatrix C)
-    (i j : Fin n) (hij : i ≠ j) (h : C i j ≠ 0) :
+    {i j : Fin n} (hij : i ≠ j) (h : C i j ≠ 0) :
     1 ≤ C i j * C j i := by
   have : C i j < 0 := by
     have := hGCM.off_diag_nonpos i j hij
@@ -174,10 +197,12 @@ lemma symmMatrix_adj_le_neg_one (C : Matrix (Fin n) (Fin n) ℤ)
     (hGCM : IsGeneralizedCartanMatrix C)
     {i j : Fin n} (hij : i ≠ j) (hadj : C i j ≠ 0) :
     SymmMatrix C i j ≤ -1 := by
-  have := edge_product_ge_one C hGCM i j hij hadj
-  -- Since $C i j \neq 0$ and $C i j \leq 0$, we have $C i j \leq -1$. By $hsym$, $C j i \neq 0$, and similarly $C j i \leq -1$. So $C i j * C j i = |C i j| * |C j i| \geq 1 * 1 = 1$.
+  have := edge_product_ge_one C hGCM hij hadj
+  -- Since $C i j \neq 0$ and $C i j \leq 0$, we have $C i j \leq -1$.
+  -- By $hsym$, $C j i \neq 0$, and
+  -- similarly $C j i \leq -1$. So $C i j * C j i = |C i j| * |C j i| \geq 1 * 1 = 1$.
   unfold SymmMatrix
-  simp [hij]
+  rw [of_apply, ite_eq_right hij, neg_le_neg_iff, Real.one_le_sqrt]
   exact_mod_cast this
 
 /-! ### The root system Cartan matrix is a generalized Cartan matrix

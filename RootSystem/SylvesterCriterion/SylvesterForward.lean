@@ -64,5 +64,5 @@ Forward direction: A positive definite matrix has positive leading principal min
 theorem posDef_leading_minors_pos {M : Matrix (Fin n) (Fin n) ℝ}
     (hM : M.PosDef) (k : ℕ) (hk : k ≤ n) :
     0 < (M.leadingSubmatrix k hk).det := by
-  convert Matrix.PosDef.det_pos _;
-  convert PosDef.submatrix_injective hM ( Fin.castLE hk ) ( Fin.castLE_injective hk )
+  apply Matrix.PosDef.det_pos
+  exact PosDef.submatrix_injective hM ( Fin.castLE hk ) ( Fin.castLE_injective hk )

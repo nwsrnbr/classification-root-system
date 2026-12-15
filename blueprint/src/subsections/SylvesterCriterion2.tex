@@ -1,13 +1,18 @@
 
 \subsection{Sylvesterの判定法2}
 
+\filebox{
+  RootSystem.SylvesterCriterion.SchurComplement,
+  RootSystem.SylvesterCriterion.SylvesterBackward
+}
+
 このsubsectionでは$M \in \M_{n+1}(\R)$とする．
 
 \begin{definition}
   \label{def:lastCol}
   \lean{lastCol}
   \leanok
-  ベクトル$b := (b_1, \ldots, b_n) \in \R^n$を$b_i = M_{i\ n+1}$で定める．
+  ベクトル$b := (b_0, \ldots, b_{n-1}) \in \R^n$を$b_i = M_{in}$で定める．
   すなわち，$b$は$M$の最後の列から一番下の行を除いた縦ベクトルである．
 \end{definition}
 
@@ -15,7 +20,7 @@
   \label{def:lastEntry}
   \lean{lastEntry}
   \leanok
-  定数$c \in \R$を$c = M_{n+1\ n+1}$で定める．
+  定数$c \in \R$を$c = M_{nn}$で定める．
   すなわち，$c$は$M$の一番右下の成分である．
 \end{definition}
 
@@ -47,7 +52,7 @@
   \lean{quadratic_form_decomp}
   \leanok
   $M$はエルミートであるとする．
-  任意のベクトル$v := (x_1, \ldots, x_n, t) \in \R^{n+1}$に対し，
+  任意のベクトル$v := (x_0, \ldots, x_{n-1}, t) \in \R^{n+1}$に対し，
   \begin{equation}
     \transpose{v} M v
     = \transpose{x} A x + 2t(\transpose{b}x) + ct^2
@@ -105,7 +110,7 @@
 \end{theorem}
 
 \begin{proof}
-  任意の$0 \ne v := (x_1, \ldots, x_n, t) \in \R^{n+1}$に対し，$\transpose{v} M v > 0$を示す．
+  任意の$0 \ne v := (x_0, \ldots, x_{n-1}, t) \in \R^{n+1}$に対し，$\transpose{v} M v > 0$を示す．
 
   $t = 0$のとき，$A$の正定値性から
   \begin{equation}

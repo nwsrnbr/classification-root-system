@@ -1,4 +1,32 @@
+/-
+Copyright (c) 2026 Noboru Nawashiro. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Noboru Nawashiro
+-/
+
 import RootSystem.Classification.BoundLemma
+
+/-!
+# Excluding cycles in Dynkin graphs
+
+This file proves that the Dynkin graph of a generalized Cartan
+matrix whose associated symmetric matrix is positive definite
+cannot contain a cycle of length at least three.
+
+The proof constructs a nonzero nonnegative vector supported on
+the vertices of a given cycle. Each vertex on the cycle has at
+least two distinct neighbors on the cycle, so the neighbor bound
+from `BoundLemma` implies that the associated quadratic form is
+nonpositive. This contradicts positive definiteness.
+
+## Main results:
+
+* `no_cycle`: A generalized Cartan matrix with positive definite
+  symmetrization has no cycle of length at least three in its
+  Dynkin graph. The cycle is represented by an injective map
+  from `Fin k` whose consecutive vertices are adjacent.
+
+-/
 
 variable {n : ℕ}
 
@@ -25,29 +53,30 @@ theorem no_cycle (C : Matrix (Fin n) (Fin n) ℤ)
       simp [x] at hxi
       split_ifs at hxi with hxi'
       <;> simp_all
-    simp [hi_mem, x]
+    simp only [hi_mem, EmbeddingLike.apply_eq_iff_eq, exists_eq', ↓reduceIte, mul_one,
+      Finset.subset_univ, Finset.filter_mem_eq_of_subset, Finset.sum_boole, Nat.ofNat_le_cast, x]
     let r₁ : Fin k := ⟨(r.val + 1) % k, Nat.mod_lt _ (by omega)⟩
     let r₂ : Fin k := ⟨(r.val + k - 1) % k, Nat.mod_lt _ (by omega)⟩
     have hr1_ne : r ≠ r₁ := by
-      simp [Fin.ext_iff, r₁]
-      rw [Nat.mod_eq]
+      simp only [ne_eq, Fin.ext_iff, r₁]
+      rw [Nat.mod_eq_ite]
       split_ifs
       · rw [Nat.mod_eq_of_lt (by omega)]
         omega
       · omega
     have hr2_ne : r ≠ r₂ := by
-      simp [Fin.ext_iff, r₂]
-      rw [Nat.mod_eq]
+      simp only [ne_eq, Fin.ext_iff, r₂]
+      rw [Nat.mod_eq_ite]
       split_ifs
       · rw [Nat.mod_eq_of_lt (by omega)]
         omega
       · omega
     have hr12_ne : r₁ ≠ r₂ := by
-      simp [r₁, r₂]
-      rw [Nat.mod_eq]
-      nth_rw 2 [Nat.mod_eq]
+      simp only [ne_eq, Fin.mk.injEq, r₁, r₂]
+      rw [Nat.mod_eq_ite]
+      nth_rw 2 [Nat.mod_eq_ite]
       split_ifs
-      <;> simp_all
+      <;> simp_all only [Order.add_one_le_iff, Fin.is_lt, Nat.sub_eq_zero_of_le, Nat.zero_mod]
       · rw [Nat.mod_eq_of_lt (by omega)]
         omega
       · omega
@@ -57,16 +86,19 @@ theorem no_cycle (C : Matrix (Fin n) (Fin n) ℤ)
     rw [Finset.le_card_iff_exists_subset_card]
     use {f r₁, f r₂}
     split_ands
-    · simp [Finset.subset_iff]
+    · simp only [Finset.subset_iff, Finset.mem_insert, Finset.mem_singleton, Finset.mem_filter,
+      forall_eq_or_imp, EmbeddingLike.apply_eq_iff_eq, exists_eq', and_true, forall_eq]
       split_ands
-      · simp [neighborSet]
+      · simp only [neighborSet, ne_eq, Finset.mem_filter, Finset.mem_univ,
+        EmbeddingLike.apply_eq_iff_eq, true_and]
         exact ⟨hcycle r, hr1_ne⟩
-      · simp [neighborSet]
+      · simp only [neighborSet, ne_eq, Finset.mem_filter, Finset.mem_univ,
+        EmbeddingLike.apply_eq_iff_eq, true_and]
         split_ands
         · rw [hGCM.vanish_symm]
           have : (r₂ + 1) % k = r := by
-            simp [r₂]
-            rw [Nat.mod_eq]
+            simp only [Nat.mod_add_mod, r₂]
+            rw [Nat.mod_eq_ite]
             split_ifs
             · rw [Nat.mod_eq_of_lt (by omega)]
               omega

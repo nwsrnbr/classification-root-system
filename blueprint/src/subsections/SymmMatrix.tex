@@ -1,11 +1,19 @@
 \subsection{対称化行列}
 
+\filebox{
+  RootSystem.SymmMatrix.Basic,
+  RootSystem.SymmMatrix.Determinant,
+  RootSystem.SymmMatrix.ExtendedDeterminant
+}
+
 以下$C \in \M_n(\Z)$とする．
 
 \begin{definition}
   \label{def:SymmMatrix}
   \lean{SymmMatrix}
   \leanok
+  この定義内では，$C \in \M_\iota(\Z)$とする．
+  ただし，$\M_\iota(\Z)$は$\iota$を行，列の添字集合とする$\Z$上の行列全体の集合である．
   次のような行列$S(C)$を定める：
   \begin{equation}
     S(C)_{ij} = \begin{cases}
@@ -92,11 +100,11 @@
 \end{proof}
 
 \begin{theorem}
-  \label{thm:CartanMatrix.det_SymmMatrix_A_tilda}
-  \lean{CartanMatrix.det_SymmMatrix_A_tilda}
+  \label{thm:CartanMatrix.det_SymmMatrix_A_tilde}
+  \lean{CartanMatrix.det_SymmMatrix_A_tilde}
   \leanok
   \uses{lem:det_SymmMatrix_eq_rfl, lem:CartanMatrix.ind_det}
-  表~\ref{table:CartanMatrix.det_A_tilda}の各$\widetilde{A}_n, \widetilde{B}_n, \ldots, \widetilde{G}_2$に対し，対称化しても行列式は変わらない．
+  表~\ref{table:CartanMatrix.det_A_tilde}の各$\widetilde{A}_n, \widetilde{B}_n, \ldots, \widetilde{G}_2$に対し，対称化しても行列式は変わらない．
 \end{theorem}
 
 \begin{proof}

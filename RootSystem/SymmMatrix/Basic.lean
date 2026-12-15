@@ -1,14 +1,57 @@
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Data.Matrix.Cartan
+/-
+Copyright (c) 2026 Noboru Nawashiro. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Noboru Nawashiro
+-/
+
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 import RootSystem.Cartan.LeadingSubmatrix
+
+/-!
+# Symmetric matrices associated with Cartan matrices
+
+This file defines a symmetric real matrix associated with a generalized
+Cartan matrix and establishes its basic properties.
+
+The matrix `SymmMatrix` is obtained by replacing each off-diagonal entry
+with the negative square root of the product of the corresponding pair
+of Cartan matrix entries. It is used to study positive definiteness
+of generalized Cartan matrices.
+
+This file also establishes the compatibility of `SymmMatrix` with
+leading principal submatrices and describes the resulting matrices
+for Cartan matrices of types A, B, D, E, and F.
+
+## Main definitions / results:
+
+* `SymmMatrix`: The symmetric real matrix associated with an integer
+  matrix, used to study positive definiteness.
+* `SymmMatrix_isSymm`, `symmMatrix_off_diag_nonpos`:
+  Symmetry and nonpositivity of the off-diagonal entries.
+* `SymmMatrix_eq_rfl`, `det_SymmMatrix_eq_rfl`:
+  Under symmetry, diagonal-entry, and simply-laced assumptions,
+  `SymmMatrix` agrees with the real-valued Cartan matrix, and their
+  determinants coincide.
+* `SymmMatrix_leadingSubmatrix_comm`:
+  Shows that constructing `SymmMatrix` commutes with taking
+  leading principal submatrices.
+* `SymmMatrix_A_isTopLeftBlock`, `SymmMatrix_B_isTopLeftBlock`,
+  `SymmMatrix_D_rev_isTopLeftBlock`, `SymmMatrix_E_isTopLeftBlock`,
+  `SymmMatrix_F₄_isTopLeftBlock`:
+  Describe the corresponding leading principal submatrices
+  for Cartan matrices of types A, B, D, E, and F.
+
+-/
 
 open Matrix
 
+variable {ι : Type*} [DecidableEq ι]
+
 variable {n : ℕ} {k : ℕ} {hk : k ≤ n} {C : Matrix (Fin n) (Fin n) ℤ}
 
-/-- Coxeter グラフの正定値性を定義する対称行列 (x2) -/
-noncomputable def SymmMatrix (C : Matrix (Fin n) (Fin n) ℤ) : Matrix (Fin n) (Fin n) ℝ :=
-  Matrix.of fun i j : Fin n ↦
+noncomputable def SymmMatrix (C : Matrix ι ι ℤ) : Matrix ι ι ℝ :=
+  Matrix.of fun i j : ι ↦
     if i = j then 2
     else -√(C i j * C j i)
 

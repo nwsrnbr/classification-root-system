@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1778595611.28054 "/Users/noboru/Documents/classification-root-system/blueprint/src/graphics/non-positive_definite_graph.tex" "non-positive_definite_graph.pdf" "non-positive_definite_graph" 1778595611.87991 0
-  "/Users/noboru/Documents/classification-root-system/blueprint/src/graphics/non-positive_definite_graph.tex" 1778595610.98377 8134 95d67e87649bbfac1d55aa2a9acc2179 ""
+["pdflatex"] 1794971603.43286 "/Users/noboru/Documents/classification-root-system/blueprint/src/graphics/non-positive_definite_graph.tex" "non-positive_definite_graph.pdf" "non-positive_definite_graph" 1794971603.98635 0
+  "/Users/noboru/Documents/classification-root-system/blueprint/src/graphics/non-positive_definite_graph.tex" 1794971603.23181 8132 5b4fc8a79a4e7f6cc6d1abb717e81b7d ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmmi6.tfm" 1136768653 1512 f21f83efb36853c0b70002322c1ab3ad ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmmi8.tfm" 1136768653 1520 eccf95517727cb11801f4f1aee3a21b4 ""
@@ -113,8 +113,8 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1741906866 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1741887453 3345753 199a827d8dea8c2eecb0dd8ed4518507 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741887365.46517 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "non-positive_definite_graph.aux" 1778595611.84462 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
-  "non-positive_definite_graph.tex" 1778595610.98377 8134 95d67e87649bbfac1d55aa2a9acc2179 ""
+  "non-positive_definite_graph.aux" 1794971603.95155 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "non-positive_definite_graph.tex" 1794971603.23181 8132 5b4fc8a79a4e7f6cc6d1abb717e81b7d ""
   (generated)
   "non-positive_definite_graph.aux"
   "non-positive_definite_graph.log"

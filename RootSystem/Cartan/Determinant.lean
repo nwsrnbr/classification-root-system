@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Noboru Nawashiro. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Noboru Nawashiro, Daisuke Matsushita
+Authors: Noboru Nawashiro
 -/
 
 import Mathlib.Tactic
@@ -12,7 +12,7 @@ import RootSystem.Cartan.LeadingSubmatrix
 # Cartan matrices
 
 This file computes determinants of Cartan matrices for simple Lie algebras, both the exceptional
-types (E₆, E₇, E₈, F₄, G₂) and the classical infinite families (A, B, C, D).
+types (E 6, E₇, E₈, F₄, G₂) and the classical infinite families (A, B, C, D).
 
 ## Main results
 
@@ -195,38 +195,38 @@ theorem det_D (n : ℕ) : det (D n) =
 
 /-! ### Exceptional Cartan matrices -/
 
-/-- The determinant of E₆. -/
-theorem det_E₆ : det E₆ = 3 := by
-  rw [ind_det E₆ (E 5) (E 4) (-1) (-1)]
+/-- The determinant of E 6. -/
+theorem det_E₆ : det (E 6) = 3 := by
+  rw [ind_det (E 6) (E 5) (E 4) (-1) (-1)]
   · simp [det_E₅, det_E₄]
   · ext i j
-    simp only [ind_matrix, E₆, E, Fin.castLT]
+    simp only [ind_matrix, E, Fin.castLT]
     fin_cases i
     <;> fin_cases j
     <;> simp
   · rw [E_isTopLeftBlock (by linarith)]
 
 /-- The determinant of E₇. -/
-theorem det_E₇ : det E₇ = 2 := by
-  rw [ind_det E₇ E₆ (E 5) (-1) (-1)]
+theorem det_E₇ : det (E 7) = 2 := by
+  rw [ind_det (E 7) (E 6) (E 5) (-1) (-1)]
   · simp [det_E₆, det_E₅]
   · ext i j
-    simp only [ind_matrix, E₇, E₆, Fin.castLT]
+    simp only [ind_matrix, E, Fin.castLT]
     fin_cases i
     <;> fin_cases j
     <;> simp
-  · rw [← E, E_isTopLeftBlock (by linarith)]
+  · rw [E_isTopLeftBlock (by linarith)]
 
 /-- The determinant of E₈. -/
-theorem det_E₈ : det E₈ = 1 := by
-  rw [ind_det E₈ E₇ E₆ (-1) (-1)]
+theorem det_E₈ : det (E 8) = 1 := by
+  rw [ind_det (E 8) (E 7) (E 6) (-1) (-1)]
   · simp [det_E₇, det_E₆]
   · ext i j
-    simp only [ind_matrix, E₈, E₇, Fin.castLT]
+    simp only [ind_matrix, E, Fin.castLT]
     fin_cases i
     <;> fin_cases j
     <;> simp
-  · rw [← E, ← E, E_isTopLeftBlock (by linarith)]
+  · rw [E_isTopLeftBlock (by linarith)]
 
 /-- The determinant of F₄. -/
 theorem det_F₄ : det F₄ = 1 := by

@@ -1,5 +1,9 @@
 \subsection{Cartan行列の正定値性}
 
+\filebox{
+  RootSystem.SymmMatrix.PosDef
+}
+
 \begin{theorem}
   \label{thm:CartanMatrix.A_isPosDef}
   \lean{CartanMatrix.A_isPosDef}
@@ -24,17 +28,17 @@
 \end{proof}
 
 \begin{theorem}
-  \label{thm:CCartanMatrix.A_tilda_isNotPosDef}
-  \lean{CartanMatrix.A_tilda_isNotPosDef}
+  \label{thm:CCartanMatrix.A_tilde_isNotPosDef}
+  \lean{CartanMatrix.A_tilde_isNotPosDef}
   \leanok
-  \uses{thm:sylvester_criterion, thm:CartanMatrix.det_SymmMatrix_A_tilda}
-  表~\ref{table:CartanMatrix.det_A_tilda}の各$\widetilde{A}_n, \widetilde{B}_n, \ldots, \widetilde{G}_2$に対し，それを対称化した行列$S(\widetilde{A}_n), S(\widetilde{B}_n), \ldots, S(\widetilde{G}_2)$はいずれも正定値でない．
+  \uses{thm:sylvester_criterion, thm:CartanMatrix.det_SymmMatrix_A_tilde}
+  表~\ref{table:CartanMatrix.det_A_tilde}の各$\widetilde{A}_n, \widetilde{B}_n, \ldots, \widetilde{G}_2$に対し，それを対称化した行列$S(\widetilde{A}_n), S(\widetilde{B}_n), \ldots, S(\widetilde{G}_2)$はいずれも正定値でない．
 \end{theorem}
 
 \begin{proof}
   例として$\widetilde{A}_n$の場合を示す．
   定理~\ref{thm:sylvester_criterion} (Sylvesterの判定法)より，$k$次主小行列式が非正となる$k$が$1$つでもあればよい．
-  $k = n + 1$とすると，定理~\ref{thm:CartanMatrix.det_SymmMatrix_A_tilda}より
+  $k = n + 1$とすると，定理~\ref{thm:CartanMatrix.det_SymmMatrix_A_tilde}より
   \begin{equation}
     \det (S(\widetilde{A}_n))_{n+1}
     = \det S(\widetilde{A}_n)

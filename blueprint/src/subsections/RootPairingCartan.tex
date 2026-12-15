@@ -31,19 +31,9 @@
   また，$b$は$P$のbaseとする．
   $C \in \M_b(\Z)$を次のように定め，root pairing $P$から定まる\textbf{Cartan行列}という：
   \begin{equation}
-    C_{ij} = B(\alpha_i, \alpha^\vee_j).
+    C_{ij} = \inner{\alpha_i}{\alpha^\vee_j}.
   \end{equation}
 \end{definition}
-
-\begin{lemma}
-  \label{lem:RootPairing.Base.cartanMatrix_mem_of_ne}
-  \lean{RootPairing.Base.cartanMatrix_mem_of_ne}
-  \leanok
-  $P$はroot pairingでcrystallographicであるとする．
-  また，$b$は$P$のbaseとする．
-  $\iota$は有限で$R$は整域であるとする．
-  任意の$i, j \in \iota$に対し，$i \ne j$ならば$C_{ij} \in \{-3, -2, -1, 0\}$である．
-\end{lemma}
 
 \begin{lemma}
   \label{lem:RootPairing.Base.cartanMatrix_apply_eq_zero_iff_symm}
@@ -51,7 +41,80 @@
   \leanok
   \uses{}
   $P$はroot pairingでcrystallographicであるとする．
-  また，$b$は$P$のbaseとする．
+  また，$b$は$P$のbaseとし，$C$を$P$から定まるCartan行列とする．
   $R$は整域であるとする．
-  任意の$i, j \in \iota$に対し，$C_{ij} = 0$と$C_{ji} = 0$は同値である．
+  任意の$i, j \in b$に対し，$C_{ij} = 0$と$C_{ji} = 0$は同値である．
+\end{lemma}
+
+\begin{lemma}
+  \label{lem:RootPairing.Base.cartanMatrix_le_zero_of_ne}
+  \lean{RootPairing.Base.cartanMatrix_le_zero_of_ne}
+  \leanok
+  \uses{}
+  $P$はroot pairingでcrystallographicであるとする．
+  また，$b$は$P$のbaseとし，$C$を$P$から定まるCartan行列とする．
+  $\iota$は有限で$R$は整域であるとする．
+  任意の$i, j \in b$に対し，$i \ne j$ならば次が成り立つ：
+  \begin{equation}
+    C_{ij} \le 0.
+  \end{equation}
+\end{lemma}
+
+\begin{lemma}
+  \label{lem:RootPairing.Base.cartanMatrix_mem_of_ne}
+  \lean{RootPairing.Base.cartanMatrix_mem_of_ne}
+  \leanok
+  $P$はroot pairingでcrystallographicであるとする．
+  また，$b$は$P$のbaseとし，$C$を$P$から定まるCartan行列とする．
+  $\iota$は有限で$R$は整域であるとする．
+  任意の$i, j \in b$に対し，$i \ne j$ならば次が成り立つ：
+  \begin{equation}
+    C_{ij} \in \{-3, -2, -1, 0\}.
+  \end{equation}
+\end{lemma}
+
+\begin{lemma}
+  \label{lem:RootPairing.Base.pos_or_neg_of_sum_smul_root_mem}
+  \lean{RootPairing.Base.pos_or_neg_of_sum_smul_root_mem}
+  \leanok
+  \uses{}
+  $P$はroot pairingで，$b$は$P$のbaseとする．
+  $f : \map{\iota}{\Z}$とし，$\set{l}{f(l) \ne 0} \subseteq b$であるとする．
+  また，$\dsum_{j \in b} f(j) \alpha_j \in \Phi$であるとする．
+  このとき，$0 < f$または$f < 0$である．
+\end{lemma}
+
+\begin{lemma}
+  \label{lem:RootPairing.Base.induction_on_cartanMatrix}
+  \lean{RootPairing.Base.induction_on_cartanMatrix}
+  \leanok
+  root pairing $P$はreducedかつirreducibleであるとする．
+  $p(i)$を添字$i$に対する命題とする．
+  $i, j$を任意の添字とし，$p(i)$は真であるとする．
+  さらに，$p$はDynkin diagramにおいて隣接で閉じている，すなわち次が成り立つとする：
+  \begin{center}
+    ($\ast$)\quad $p(k)$が真，かつCartan matrixの$(l, k)$成分が$0$でないならば，$p(l)$も真である．
+  \end{center}
+  このとき，$p(j)$は真である．
+\end{lemma}
+
+\begin{remark}
+  補題~\ref{lem:RootPairing.Base.induction_on_cartanMatrix}は，root pairingの既約性の説明になっている．
+  詳しくは，\ref{sec:RootPairingConnected}節で述べる．
+\end{remark}
+
+\begin{lemma}
+  \label{lem:RootPairing.Base.induction_add}
+  \lean{RootPairing.Base.induction_add}
+  \leanok
+  \uses{}
+  $P$はroot pairingで，$b$は$P$のbaseとする．
+  $\iota$は有限，$R$は整域，$P$はirreducibleであるとする．
+  $p$を添字に対する命題とし，以下がすべて成り立つとする：
+  \begin{enumerate}[label=(\roman*)]
+    \item $s_i(\alpha_i) = \alpha_k$とする．任意の$i \in \iota$に対し，$p(i)$が真ならば$p(k)$も真である．\label{enum:RootPairing.Base.induction_add_1}
+    \item 任意の$i \in b$に対し，$p(i)$は真である．\label{enum:RootPairing.Base.induction_add_2}
+    \item 任意の$i, j, k \in \iota$に対し，$\alpha_k = \alpha_i + \alpha_j$と表せ，$p(i)$は真かつ$j \in b$ならば，$p(k)$は真である．\label{enum:RootPairing.Base.induction_add_3}
+  \end{enumerate}
+  このとき，任意の$i \in \iota$に対し，$p(i)$は真である．
 \end{lemma}

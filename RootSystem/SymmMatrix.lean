@@ -2,3 +2,5 @@ import RootSystem.SymmMatrix.Basic
 import RootSystem.SymmMatrix.Determinant
 import RootSystem.SymmMatrix.ExtendedDeterminant
 import RootSystem.SymmMatrix.PosDef
+import RootSystem.SymmMatrix.RootCartanPos
+import RootSystem.SymmMatrix.RootPairingPosDef

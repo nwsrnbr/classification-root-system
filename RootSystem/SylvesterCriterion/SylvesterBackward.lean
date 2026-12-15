@@ -41,3 +41,4 @@ theorem leading_minors_pos_implies_posDef
         rw [leadingSubmatrix_leadingSubmatrix]
         exact hminors k (le_trans hk (Nat.le_succ n)) hk0
     · convert hminors (n + 1) le_rfl (Nat.succ_pos _)
+      aesop

@@ -1,7 +1,34 @@
+/-
+Copyright (c) 2026 Noboru Nawashiro. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Noboru Nawashiro
+-/
+
 import Mathlib.Data.Matrix.Cartan
 import RootSystem.SylvesterCriterion.SylvesterForward
 import RootSystem.Cartan.Auxiliary
 
+
+/-!
+# Leading principal submatrices of Cartan matrices
+
+This file establishes how leading principal submatrices of Cartan matrices of
+types A, B, C, D, E, and F relate to Cartan matrices of smaller ranks.
+In particular, it shows that removing the last row and column of these matrices
+typically yields a Cartan matrix of the same or a related Dynkin type.
+
+## Main definitions / results:
+
+* `isTopLeftBlock`: The principal submatrix obtained by removing the last row
+  and column of a square matrix.
+* `isTopLeftBlock_eq`: Identifies `isTopLeftBlock` with `leadingSubmatrix`.
+* `A_isTopLeftBlock`, `B_isTopLeftBlock`, `D_rev_isTopLeftBlock`,
+  `E_isTopLeftBlock`: Describe the resulting matrices after removing the last
+  row and column of the corresponding Cartan matrices.
+* `F₄_isTopLeftBlock`: The leading principal submatrix of `F₄` is the Cartan
+  matrix of type B₃.
+
+-/
 namespace CartanMatrix
 
 open Matrix
@@ -12,7 +39,6 @@ lemma A_leadingSubmatrix : (A n).leadingSubmatrix k hk =
     A k := by
   ext i j
   simp [A, of_apply, leadingSubmatrix]
-  grind
 
 lemma B_leadingSubmatrix : (B n).leadingSubmatrix k hk =
     if k = n then B k
@@ -48,7 +74,6 @@ lemma D_rev_leadingSubmatrix : (D_rev n).leadingSubmatrix k hk =
     D_rev k := by
   ext i j
   simp [D_rev, of_apply, leadingSubmatrix]
-  grind
 
 lemma E_leadingSubmatrix (hn : n ≤ 8) : (E n).leadingSubmatrix k hk =
     E k := by

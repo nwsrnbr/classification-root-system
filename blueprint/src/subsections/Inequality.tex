@@ -1,11 +1,22 @@
 \subsection{枝の長さ2}
 
+\filebox{
+  RootSystem.Classification.Branch.Energy
+}
+
+$C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
+この節からは，再び隣接の定義を
+\begin{equation}
+  i \sim j \iff C_{ij} \ne 0\ \land\ i \ne j
+\end{equation}
+とする．
+
 \begin{definition}
   \label{def:adjExcl}
   \lean{adjExcl}
   \leanok
   \uses{}
-  $a, b, u \in V$とする．
+  $a, b, u \in I$とする．
   $u$を除いたグラフにおいて，$a$と$b$が隣接しているとき，$a \sim_u b$と書く：
   \begin{equation}
     a \sim_u b
@@ -18,16 +29,16 @@
   \lean{reachExcl}
   \leanok
   \uses{}
-  $u, v, w \in V$とする．
-  $u$を通らずに$v$から$w$まで到達可能なとき，$v \leadsto_u w$と書く．
+  $u, v, w \in I$とする．
+  $u$を通らずに$v$から$w$まで到達可能なとき，すなわち頂点列$v = v_0, v_1, \ldots, v_k = w$が存在して，$v_i \in S$かつ$v_i \sim_u v_{i+1}$を満たすとき，$v \leadsto_u w$と書く．
 \end{definition}
 
 \begin{definition}
   \label{def:branchSet}
   \lean{branchSet}
   \leanok
-  $u, v \in V$とする．
-  集合$B_u(v) \subseteq V$を以下で定める：
+  $u, v \in I$とする．
+  集合$B_u(v) \subseteq I$を以下で定める：
   \begin{equation}
     B_u(v) := \set{w}{v \leadsto_u w}.
   \end{equation}
@@ -39,7 +50,7 @@
   \lean{branchFinset_refl}
   \leanok
   \uses{}
-  $u, v \in V$とする．
+  $u, v \in I$とする．
   このとき，$v \in B_u(v)$が成り立つ．
 \end{lemma}
 
@@ -48,7 +59,7 @@
   \lean{branch_connected}
   \leanok
   \uses{}
-  $u, v \in V$とする．
+  $u, v \in I$とする．
   このとき，任意の$w \in B_u(v)$に対し，$B_u(v)$内のみを通って$v$から$w$まで到達可能である：
   \begin{equation}
     v \reach{B_u(v)} w.
@@ -72,11 +83,11 @@
   \lean{branch_marking}
   \leanok
   \uses{lem:branch_energy_strong, lem:branch_connected}
-  $C$はGCMとし，$u, v \in V$とする．
-  このとき，$y := \transpose{(y_1, \ldots, y_n)} \in \R^n$で以下を満たすものが存在する：
+  $C$はGCMとし，$u, v \in I$とする．
+  このとき，$y := \transpose{(y_0, \ldots, y_{n-1})} \in \R^n$で以下を満たすものが存在する：
   \begin{enumerate}[label = (y\arabic*)]
-    \item $\forall i \in V,\ 0 \le y_i$.
-    \item $\forall i \in V,\ i \notin B_u(v) \implies y_i = 0$.
+    \item $\forall i \in I,\ 0 \le y_i$.
+    \item $\forall i \in I,\ i \notin B_u(v) \implies y_i = 0$.
     \setcounter{enumi}{3}
     \item $\displaystyle \frac{\# B_u(v)}{\# B_u(v) + 1} \le 2 y_v - 2 \sum_{i \in B_u(v)} y_i ^ 2 + \sum_{i \in B_u(v)} \sum_{j \in B_u(v)} \bm{1}_{i \sim j}\ y_i y_j$.
   \end{enumerate}
@@ -93,7 +104,7 @@
   \lean{reachExcl_ne_u}
   \leanok
   \uses{}
-  $u, v, w \in V$とし，$v \leadsto_u w,\ v \ne u$とする．
+  $u, v, w \in I$とし，$v \leadsto_u w,\ v \ne u$とする．
   このとき，$w \ne u$である．
 \end{lemma}
 
@@ -111,7 +122,7 @@
   \lean{u_notMem_branch}
   \leanok
   \uses{lem:reachExcl_ne_u}
-  $u, v \in V$とし，$v \ne u$とする．
+  $u, v \in I$とし，$v \ne u$とする．
   このとき，$u \notin B_u(v)$である．
 \end{lemma}
 
@@ -125,7 +136,7 @@
   \lean{neighborSet_eq_triple}
   \leanok
   \uses{}
-  $u \in V,\ \deg(u) = 3$とし，$v_1, v_2, v_3 \in N(u)$は相異なるとする．
+  $u \in I,\ \deg(u) = 3$とし，$v_1, v_2, v_3 \in N(u)$は相異なるとする．
   このとき，以下が成り立つ：
   \begin{equation}
     N(u) = \{v_1, v_2, v_3\}.
@@ -144,7 +155,7 @@
   \leanok
   \uses{}
   $C$はGCMとする．
-  $x := \transpose{(x_1, \ldots, x_n)} \in \R^n$とし，任意の$i$に対し，$0 \le x_i$であるとする．
+  $x := \transpose{(x_0, \ldots, x_{n-1})} \in \R^n$とし，任意の$i$に対し，$0 \le x_i$であるとする．
   このとき，以下が成り立つ：
   \begin{equation}
     \transpose{x} S(C) x
@@ -171,9 +182,9 @@
   \lean{only_neighbor_in_branch}
   \leanok
   \uses{}
-  $u, v_1, v_2, v_3 \in V$とし，$N(u) = \{v_1, v_2, v_3\}$とする．
+  $u, v_1, v_2, v_3 \in I$とし，$N(u) = \{v_1, v_2, v_3\}$とする．
   $B_u(v_1) \cap B_u(v_2) = B_u(v_1) \cap B_u(v_3) = \emptyset$とする．
-  また，$i \in V$とし，$i \in B_u(v_1),\ u \sim i$とする．
+  また，$i \in I$とし，$i \in B_u(v_1),\ u \sim i$とする．
   このとき，$i = v_1$である．
 \end{lemma}
 
@@ -188,7 +199,7 @@
   \lean{branch_no_cross_edge}
   \leanok
   \uses{lem:reachExcl_ne_u}
-  $u, v, v' \in V$とし，$v \ne u,\ v' \ne u,\ B_u(v) \cap B_u(v') = \emptyset$であるとする．
+  $u, v, v' \in I$とし，$v \ne u,\ v' \ne u,\ B_u(v) \cap B_u(v') = \emptyset$であるとする．
   また，$i \in B_u(v),\ j \in B_u(v')$とする．
   このとき，$i \not \sim j$である．
 \end{lemma}
@@ -207,7 +218,7 @@
   \lean{assembly_sq}
   \leanok
   \uses{}
-  $u, v_1, v_2, v_3 \in V$とし，$u$は$B_u(v_1), B_u(v_2), B_u(v_3)$にいずれにも属さないとする．
+  $u, v_1, v_2, v_3 \in I$とし，$u$は$B_u(v_1), B_u(v_2), B_u(v_3)$にいずれにも属さないとする．
   また，$y_1, y_2, y_3 \in \R^n$とし，任意の$i \in I$に対し，$i \notin B_u(v_j)$ならば$(y_j)_i = 0$であるとする．
   さらに，$B_u(v_1), B_u(v_2), B_u(v_3)$は互いに交わらないとする．
   このとき，以下が成り立つ：
@@ -251,7 +262,7 @@
   \leanok
   \uses{lem:branchFinset_refl}
   $C$はGCMであるとする．
-  $u, v_1, v_2, v_3 \in V$とし，$u$は$B_u(v_1), B_u(v_2), B_u(v_3)$にいずれにも属さないとする．
+  $u, v_1, v_2, v_3 \in I$とし，$u$は$B_u(v_1), B_u(v_2), B_u(v_3)$にいずれにも属さないとする．
   また，$y_1, y_2, y_3 \in \R^n$とし，任意の$i \in I$に対し，$i \notin B_u(v_j)$ならば$(y_j)_i = 0$であるとする．
   さらに，$B_u(v_1), B_u(v_2), B_u(v_3)$は互いに交わらないとする．
   加えて，$N(u) = \{v_1, v_2, v_3\}$とする．
@@ -288,36 +299,36 @@
   よって，$g(i)$を展開した後これを適用すると
   \begin{alignat}{2}
     \sum_{i \in I} \sum_{j \in I} \bm{1}_{i \sim j}\ g(i) g(j)
-    & = &&\sum_{i \in V \setminus \{u\}} \sum_{j \in V \setminus \{u\}} \bm{1}_{i \sim j}\ [(y_1)_i + (y_2)_i + (y_3)_i] [(y_1)_j + (y_2)_j + (y_3)_j] \\
-      &&& +{} \sum_{i \in V \setminus \{u\}} \bm{1}_{u \sim i}\ [(y_1)_i + (y_2)_i + (y_3)_i]
-      + \sum_{j \in V \setminus \{u\}} \bm{1}_{j \sim u}\ [(y_1)_j + (y_2)_j + (y_3)_j] \\
-    & = &&\sum_{i \in V \setminus \{u\}} \sum_{j \in V \setminus \{u\}} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j \\
-      &&&+{} \sum_{i \in V \setminus \{u\}} \sum_{j \in V \setminus \{u\}} \bm{1}_{i \sim j}\ (y_2)_i (y_2)_j \\
-      &&&+{} \sum_{i \in V \setminus \{u\}} \sum_{j \in V \setminus \{u\}} \bm{1}_{i \sim j}\ (y_3)_i (y_3)_j \\
-      &&&+{} 2 \sum_{i \in V \setminus \{u\}} \bm{1}_{u \sim i}\ [(y_1)_i + (y_2)_i + (y_3)_i]
+    & = &&\sum_{i \in I \setminus \{u\}} \sum_{j \in I \setminus \{u\}} \bm{1}_{i \sim j}\ [(y_1)_i + (y_2)_i + (y_3)_i] [(y_1)_j + (y_2)_j + (y_3)_j] \\
+      &&& +{} \sum_{i \in I \setminus \{u\}} \bm{1}_{u \sim i}\ [(y_1)_i + (y_2)_i + (y_3)_i]
+      + \sum_{j \in I \setminus \{u\}} \bm{1}_{j \sim u}\ [(y_1)_j + (y_2)_j + (y_3)_j] \\
+    & = &&\sum_{i \in I \setminus \{u\}} \sum_{j \in I \setminus \{u\}} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j \\
+      &&&+{} \sum_{i \in I \setminus \{u\}} \sum_{j \in I \setminus \{u\}} \bm{1}_{i \sim j}\ (y_2)_i (y_2)_j \\
+      &&&+{} \sum_{i \in I \setminus \{u\}} \sum_{j \in I \setminus \{u\}} \bm{1}_{i \sim j}\ (y_3)_i (y_3)_j \\
+      &&&+{} 2 \sum_{i \in I \setminus \{u\}} \bm{1}_{u \sim i}\ [(y_1)_i + (y_2)_i + (y_3)_i]
   \end{alignat}
   となる．
   したがって，あとはこの式と補題の主張の各項が等しいことを示せばよい．
   \begin{equation}
-    \sum_{i \in V \setminus \{u\}} \sum_{j \in V \setminus \{u\}} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j
+    \sum_{i \in I \setminus \{u\}} \sum_{j \in I \setminus \{u\}} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j
     = \sum_{i \in B_u(v_1)} \sum_{j \in B_u(v_1)} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j
   \end{equation}
   を示す．
   $x \in B_u(v_1)$をとる．
   $x = u$と仮定すると，$x \in B_x(v_1)$であるが，補題の仮定より$x \notin B_x(v_1)$であるから矛盾する．
-  よって，$x \ne u$であるから$B_u(v_1) \subseteq V \setminus \{u\}$である．
+  よって，$x \ne u$であるから$B_u(v_1) \subseteq I \setminus \{u\}$である．
   したがって，以下の2つを示せばよい：
   \begin{gather}
-    \sum_{i \in B_u(v_1)} \sum_{j \in V \setminus \{u\}} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j
+    \sum_{i \in B_u(v_1)} \sum_{j \in I \setminus \{u\}} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j
     = \sum_{i \in B_u(v_1)} \sum_{j \in B_u(v_1)} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j, \\
-    \forall x \in V \setminus \{u\},\ x \notin B_u(v_1) \implies \sum_{j \in V \setminus \{u\}} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j = 0.
+    \forall x \in I \setminus \{u\},\ x \notin B_u(v_1) \implies \sum_{j \in I \setminus \{u\}} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j = 0.
   \end{gather}
-  前者に再び$B_u(v_1) \subseteq V \setminus \{u\}$を適用すれば，示すべきは以下の3つになる：
+  前者に再び$B_u(v_1) \subseteq I \setminus \{u\}$を適用すれば，示すべきは以下の3つになる：
   \begin{gather}
     \sum_{i \in B_u(v_1)} \sum_{j \in B_u(v_1)} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j
     = \sum_{i \in B_u(v_1)} \sum_{j \in B_u(v_1)} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j, \\
-    \forall x \in V \setminus \{u\},\ x \notin B_u(v_1) \implies \sum_{j \in V \setminus \{u\}} \bm{1}_{x \sim j}\ (y_1)_x (y_1)_j = 0, \\
-    \forall x \in V \setminus \{u\},\ x \notin B_u(v_1) \implies \bm{1}_{i \sim x}\ (y_1)_i (y_1)_x = 0.
+    \forall x \in I \setminus \{u\},\ x \notin B_u(v_1) \implies \sum_{j \in I \setminus \{u\}} \bm{1}_{x \sim j}\ (y_1)_x (y_1)_j = 0, \\
+    \forall x \in I \setminus \{u\},\ x \notin B_u(v_1) \implies \bm{1}_{i \sim x}\ (y_1)_i (y_1)_x = 0.
   \end{gather}
   1つ目は明らかである．
   2, 3つ目は，補題の仮定より$x \notin B_u(v_1)$のとき，$(y_1)_x = 0$であるから成り立つ．
@@ -326,15 +337,15 @@
 
   最後に，
   \begin{equation}
-    2 \sum_{i \in V \setminus \{u\}} \bm{1}_{u \sim i}\ [(y_1)_i + (y_2)_i + (y_3)_i]
+    2 \sum_{i \in I \setminus \{u\}} \bm{1}_{u \sim i}\ [(y_1)_i + (y_2)_i + (y_3)_i]
     = 2 [(y_1)_{v_1} + (y_2)_{v_2} + (y_3)_{v_3}]
   \end{equation}
   を示す．
-  $\{v_1, v_2, v_3\} \subseteq V \setminus \{u\}$であるから，以下の2つを示せば良い：
+  $\{v_1, v_2, v_3\} \subseteq I \setminus \{u\}$であるから，以下の2つを示せば良い：
   \begin{gather}
     \sum_{i \in \{v_1, v_2, v_3\}} \bm{1}_{u \sim i}\ [(y_1)_i + (y_2)_i + (y_3)_i]
     = [(y_1)_{v_1} + (y_2)_{v_2} + (y_3)_{v_3}], \\
-    \forall x \in V \setminus \{u\},\ x \notin \{v_1, v_2, v_3\} \implies \bm{1}_{u \sim x}\ [(y_1)_x + (y_2)_x + (y_3)_x] = 0.
+    \forall x \in I \setminus \{u\},\ x \notin \{v_1, v_2, v_3\} \implies \bm{1}_{u \sim x}\ [(y_1)_x + (y_2)_x + (y_3)_x] = 0.
   \end{gather}
   前者の等式を示す．
   補題~\ref{lem:branchFinset_refl}と$B_u(v_1), B_u(v_2), B_u(v_3)$は互いに交わらないことより，$i \ne j$に関して以下がすべて成り立つ：
@@ -349,9 +360,9 @@
   \label{lem:no_posDef_of_branch_path}
   \lean{no_posDef_of_branch_path}
   \leanok
-  \uses{lem:no_cycle}
+  \uses{thm:no_cycle}
   $C$はGCMであるとする．
-  $u, v, v' \in V$とし，$v \ne v',\ u \sim v,\ u \sim v',\ v \leadsto_u v'$であるとする．
+  $u, v, v' \in I$とし，$v \ne v',\ u \sim v,\ u \sim v',\ v \leadsto_u v'$であるとする．
   このとき，$S(C)$は正定値でない．
 \end{lemma}
 
@@ -383,7 +394,7 @@
   \leanok
   \uses{lem:no_posDef_of_branch_path}
   $C$はGCMで，$S(C)$は正定値であるとする．
-  $u, v, v' \in V$とし，$v \ne v'$で$v, v' \in N(u)$とする．
+  $u, v, v' \in I$とし，$v \ne v'$で$v, v' \in N(u)$とする．
   このとき，$B_u(v) \cap B_u(v') = \emptyset$である．
 \end{lemma}
 
@@ -399,7 +410,7 @@
   \leanok
   \uses{lem:neighborSet_eq_triple, lem:branch_marking, lem:u_notMem_branch, lem:branches_disjoint, lem:form_le_Gadj, lem:assembly_sq, lem:assembly_cross}
   $C$はGCMで，$S(C)$は正定値であるとする．
-  $u \in V$とし，$\deg(u) = 3$とする．
+  $u \in I$とし，$\deg(u) = 3$とする．
   $v_1, v_2, v_3 \in N(u)$は相異なるとする．
   このとき，次の不等式が成り立つ：
   \begin{equation}
@@ -418,8 +429,8 @@
 
   補題~\ref{lem:branch_marking}より，$y_k \in \R^n$で以下を満たすものがとれる($k = 1, 2, 3$)：
   \begin{enumerate}[label = (y\arabic*)]
-    \item $\forall i \in V,\ 0 \le (y_k)_i$.
-    \item $\forall i \in V,\ i \notin B_u(v_k) \implies (y_k)_i = 0$.
+    \item $\forall i \in I,\ 0 \le (y_k)_i$.
+    \item $\forall i \in I,\ i \notin B_u(v_k) \implies (y_k)_i = 0$.
     \setcounter{enumi}{3}
     \item $\displaystyle \frac{\# B_u(v_k)}{\# B_u(v_k) + 1} \le 2 (y_k)_{v_k} - 2 \sum_{i \in B_u(v_k)} (y_k)_i ^ 2 + \sum_{i \in B_u(v_k)} \sum_{j \in B_u(v_k)} \bm{1}_{i \sim j}\ (y_k)_i (y_k)_j$. \label{enum:y4'}
   \end{enumerate}
@@ -491,7 +502,7 @@
   \leanok
   \uses{lem:schur_ineq}
   $C$はGCMで，$S(C)$は正定値であるとする．
-  $u \in V$とし，$\deg(u) = 3$とする．
+  $u \in I$とし，$\deg(u) = 3$とする．
   $v_1, v_2, v_3 \in N(u)$は相異なるとする．
   このとき，次の不等式が成り立つ：
   \begin{equation}
@@ -527,7 +538,7 @@
   \leanok
   \uses{thm:branchSize_inequality, lem:branchFinset_refl, lem:reciprocal_sum_gt_one_bounds}
   $C$はGCMで，$S(C)$は正定値であるとする．
-  $u \in V$とし，$\deg(u) = 3$とする．
+  $u \in I$とし，$\deg(u) = 3$とする．
   $v_1, v_2, v_3 \in N(u)$は相異なるとする．
   また，$\# B_u(v_1) \le \# B_u(v_2) \le \# B_u(v_3)$とする．
   このとき，$\# B_u(v_1) = 1$であり，$\# B_u(v_2) = 1$または$\# B_u(v_2) = 2$かつ$\# B_u(v_3) \le 4$である．

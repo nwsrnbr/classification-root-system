@@ -26,7 +26,7 @@ lemma D_rev_eq (n : ℕ) : D_rev n = rev (D n) := by
 
 variable (n : ℕ)
 
-def A_tilda : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
+def A_tilde : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
   Matrix.of fun i j : Fin (n + 1) ↦
     if h : i < n ∧ j < n then (A n) (i.castLT h.1) (j.castLT h.2)
     else if i = j then 2
@@ -34,7 +34,7 @@ def A_tilda : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
             (i.val = n - 1 ∧ j.val = n) ∨ (j.val = n - 1 ∧ i.val = n) then -1
     else 0
 
-def B_tilda : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
+def B_tilde : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
   Matrix.of fun i j : Fin (n + 1) ↦
     if h : i < n ∧ j < n then (D_rev n) (i.castLT h.1) (j.castLT h.2)
     else if i = j then 2
@@ -42,7 +42,7 @@ def B_tilda : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
     else if (i : ℕ) + 1 = j then -2
     else 0
 
-def C_tilda : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
+def C_tilde : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
   Matrix.of fun i j : Fin (n + 1) ↦
     if h : i < n ∧ j < n then (rev (C n)) (i.castLT h.1) (j.castLT h.2)
     else if i = j then 2
@@ -50,7 +50,7 @@ def C_tilda : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
     else if (i : ℕ) + 1 = j then -1
     else 0
 
-def D_tilda : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
+def D_tilde : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
   Matrix.of fun i j : Fin (n + 1) ↦
     if h : i < n - 2 ∧ j < n - 2 then (D_rev n) (i.castLT (by omega)) (j.castLT (by omega))
     else if i = j then 2
@@ -58,7 +58,7 @@ def D_tilda : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
     else if j.val + 1 = n ∧ (i.val + 3 = n ∨ i.val + 2 = n ∨ i.val = n) then -1
     else 0
 
-def E_tilda₆ : Matrix (Fin 7) (Fin 7) ℤ :=
+def E_tilde₆ : Matrix (Fin 7) (Fin 7) ℤ :=
   !![2, -1, 0, 0, 0, 0, 0;
     -1, 2, 0, 0, -1, 0, 0;
     0, 0, 2, -1, 0, 0, 0;
@@ -67,7 +67,7 @@ def E_tilda₆ : Matrix (Fin 7) (Fin 7) ℤ :=
     0, 0, 0, 0, -1, 2, -1;
     0, 0, 0, 0, 0, -1, 2]
 
-def E_tilda₇ : Matrix (Fin 8) (Fin 8) ℤ :=
+def E_tilde₇ : Matrix (Fin 8) (Fin 8) ℤ :=
   !![2, -1, 0, 0, 0, 0, 0, 0;
     -1, 2, -1, 0, 0, 0, 0, 0;
     0, -1, 2, -1, 0, 0, 0, 0;
@@ -77,7 +77,7 @@ def E_tilda₇ : Matrix (Fin 8) (Fin 8) ℤ :=
     0, 0, 0, 0, -1, 0, 2, -1;
     0, 0, 0, 0, 0, 0, -1, 2]
 
-def E_tilda₈ : Matrix (Fin 9) (Fin 9) ℤ :=
+def E_tilde₈ : Matrix (Fin 9) (Fin 9) ℤ :=
   !![ 2,  0, -1,  0,  0,  0,  0,  0,  0;
       0,  2,  0, -1,  0,  0,  0,  0,  0;
      -1,  0,  2, -1,  0,  0,  0,  0,  0;
@@ -88,14 +88,14 @@ def E_tilda₈ : Matrix (Fin 9) (Fin 9) ℤ :=
       0,  0,  0,  0,  0,  0, -1,  2, -1;
       0,  0,  0,  0,  0,  0,  0, -1,  2]
 
-def F_tilda₄ : Matrix (Fin 5) (Fin 5) ℤ :=
+def F_tilde₄ : Matrix (Fin 5) (Fin 5) ℤ :=
   !![2, -1, 0, 0, 0;
     -1, 2, -2, 0, 0;
     0, -1, 2, -1, 0;
     0, 0, -1, 2, -1;
     0, 0, 0, -1, 2]
 
-def G_tilda₂ : Matrix (Fin 3) (Fin 3) ℤ :=
+def G_tilde₂ : Matrix (Fin 3) (Fin 3) ℤ :=
   !![2, -3, 0;
     -1, 2, -1;
     0, -1, 2]
@@ -121,14 +121,14 @@ theorem E₈_isPosDef : (SymmMatrix E₈).PosDef := by sorry
 theorem F₄_isPosDef : (SymmMatrix F₄).PosDef := by sorry
 theorem G₂_isPosDef : (SymmMatrix G₂).PosDef := by sorry
 
-theorem B_tilda_isNotPosDef (n : ℕ) (hn : 3 ≤ n) : ¬(SymmMatrix (B_tilda n)).PosDef := by sorry
-theorem C_tilda_isNotPosDef (n : ℕ) (hn : 2 ≤ n) : ¬(SymmMatrix (C_tilda n)).PosDef := by sorry
-theorem D_tilda_isNotPosDef (n : ℕ) (hn : 5 ≤ n) : ¬(SymmMatrix (D_tilda n)).PosDef := by sorry
-theorem E_tilda₆_isNotPosDef : ¬(SymmMatrix E_tilda₆).PosDef := by sorry
-theorem E_tilda₇_isNotPosDef : ¬(SymmMatrix E_tilda₇).PosDef := by sorry
-theorem E_tilda₈_isNotPosDef : ¬(SymmMatrix E_tilda₈).PosDef := by sorry
-theorem F_tilda₄_isNotPosDef : ¬(SymmMatrix F_tilda₄).PosDef := by sorry
-theorem G_tilda₂_isNotPosDef : ¬(SymmMatrix G_tilda₂).PosDef := by sorry
+theorem B_tilde_isNotPosDef (n : ℕ) (hn : 3 ≤ n) : ¬(SymmMatrix (B_tilde n)).PosDef := by sorry
+theorem C_tilde_isNotPosDef (n : ℕ) (hn : 2 ≤ n) : ¬(SymmMatrix (C_tilde n)).PosDef := by sorry
+theorem D_tilde_isNotPosDef (n : ℕ) (hn : 5 ≤ n) : ¬(SymmMatrix (D_tilde n)).PosDef := by sorry
+theorem E_tilde₆_isNotPosDef : ¬(SymmMatrix E_tilde₆).PosDef := by sorry
+theorem E_tilde₇_isNotPosDef : ¬(SymmMatrix E_tilde₇).PosDef := by sorry
+theorem E_tilde₈_isNotPosDef : ¬(SymmMatrix E_tilde₈).PosDef := by sorry
+theorem F_tilde₄_isNotPosDef : ¬(SymmMatrix F_tilde₄).PosDef := by sorry
+theorem G_tilde₂_isNotPosDef : ¬(SymmMatrix G_tilde₂).PosDef := by sorry
 
 
 

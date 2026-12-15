@@ -1,5 +1,9 @@
 \subsection{Sylvesterの判定法1}
 
+\filebox{
+  RootSystem.SylvesterCriterion.SylvesterForward
+}
+
 \begin{definition}
   \label{def:Matrix.leadingSubmatrix}
   \lean{Matrix.leadingSubmatrix}
@@ -10,7 +14,7 @@
 $X$を任意の添字集合で$|X| = m$，$e : \map{X}{I}$を写像とする．
 行列$M_{e, e} \in \M_m(\R)$を
 \begin{equation}
-  (M_{e, e})_{ij} := M_{e(i),\ e(j)}
+  (M_{e, e})_{ij} := M_{e(i), e(j)}
 \end{equation}
 となるように定める．
 
@@ -34,14 +38,14 @@ $X$を任意の添字集合で$|X| = m$，$e : \map{X}{I}$を写像とする．
 \begin{proof}
   部分行列がエルミートであることは上の補題~\ref{lem:IsHermitian.submatrix_injective}から従う．
 
-  $ 0 \ne x := \transpose{(x_1, \ldots, x_m)} \in \R^m$とする．
+  $ 0 \ne x := \transpose{(x_0, \ldots, x_{m-1})} \in \R^m$とする．
   \begin{equation}
     y_i = \begin{cases}
       x_j, & e(j) = i,\\
       0, & \mathrm{otherwise}
     \end{cases}
   \end{equation}
-  とし，ベクトル$y \in \R^n$を$y := \transpose{(y_1, \ldots, y_n)}$と定める．
+  とし，ベクトル$y \in \R^n$を$y := \transpose{(y_0, \ldots, y_{n-1})}$と定める．
   すると，それぞれの二次形式は一致する：
   \begin{equation}
     x^* M_{e, e} x = y^* M y. \label{eq:quad_form_xy}

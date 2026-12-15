@@ -26,6 +26,8 @@
 
 \newcommand{\st}{\ \text{s.t.}\ }
 \newcommand{\map}[2]{#1 \rightarrow #2}
+\newcommand{\mapinj}[2]{#1 \hookrightarrow #2}
+\newcommand{\mapsurj}[2]{#1 \twoheadrightarrow #2}
 \newcommand{\set}[2]{\left\lbrace #1 \mathrel{} \middle| \mathrel{} #2 \right\rbrace}
 \newcommand{\ddv}[2]{\dfrac{d #1}{d #2}}
 \newcommand{\dpdv}[2]{\dfrac{\partial #1}{\partial #2}}
@@ -57,10 +59,43 @@
 \newcommand{\Fix}{\operatorname{Fix}}
 \newcommand{\ind}{M_{\operatorname{ind}}}
 \newcommand{\rev}{\operatorname{rev}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Model}{\operatorname{Model}}
 \newcommand{\reach}[1]{\mathrel{\xlongleftrightarrow{#1}}}
 
 \renewcommand{\Re}{\operatorname{Re}}
 \renewcommand{\Im}{\operatorname{Im}}
+
+\newcommand{\graybox}[1]{%
+  \colorbox{gray!12}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-10pt\relax}{#1}%
+  }%
+}
+
+
+
+\ExplSyntaxOn
+
+\NewDocumentCommand{\filebox}{m}
+ {
+  \par\noindent
+  \colorbox{gray!12}
+   {
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}
+     {
+      \noindent 対応するファイル：
+      \begin{itemize}
+       \clist_map_inline:nn { #1 }
+        {
+         \item \texttt{##1}
+        }
+      \end{itemize}
+     }
+   }
+  \par
+ }
+
+\ExplSyntaxOff
 
 % 数式番号を参照されたもののみ表示
 \mathtoolsset{showonlyrefs=true}

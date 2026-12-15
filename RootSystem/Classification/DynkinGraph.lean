@@ -1,8 +1,38 @@
+/-
+Copyright (c) 2026 Noboru Nawashiro. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Noboru Nawashiro
+-/
+
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import RootSystem.Classification.GCM
-import RootSystem.SymmMatrix.Basic
+
+/-!
+# Dynkin graphs associated with generalized Cartan matrices
+
+This file defines the Dynkin graph associated with a generalized Cartan
+matrix and establishes the connection between indecomposability of the
+matrix and connectedness of its graph.
+
+It also introduces basic notions for studying the branching structure
+of Dynkin graphs, including the neighbors and degree of a vertex,
+branch vertices, and the number of branch vertices.
+
+## Main definitions / results:
+
+* `dynkinGraph`: The simple graph associated with a generalized Cartan
+  matrix, with an edge between distinct vertices whenever the
+  corresponding matrix entry is nonzero.
+* `dynkinGraph_preconnected`: Shows that the Dynkin graph of an
+  indecomposable generalized Cartan matrix is preconnected.
+* `neighborSet`, `degree`: The set of neighbors and the degree of
+  a vertex in the Dynkin graph.
+* `IsBranch`, `numOfBranch`: Defines branch vertices, whose degree
+  is at least three, and counts the number of such vertices.
+
+-/
 
 variable {n : ℕ}
 
@@ -11,7 +41,11 @@ variable {n : ℕ}
 def dynkinGraph (C : Matrix (Fin n) (Fin n) ℤ)
     (hGCM : IsGeneralizedCartanMatrix C) : SimpleGraph (Fin n) where
   Adj i j := C i j ≠ 0 ∧ i ≠ j
-  symm i j h := ⟨fun h_eq => h.1 ((hGCM.vanish_symm j i).mp h_eq), h.2.symm⟩
+  -- symm i j h := ⟨fun h_eq => h.1 ((hGCM.vanish_symm j i).mp h_eq), h.2.symm⟩
+  symm := by
+    refine { symm := ?_ }
+    intro i j h
+    exact ⟨fun h_eq => h.1 ((hGCM.vanish_symm j i).mp h_eq), h.2.symm⟩
   loopless := ⟨fun _ h => h.2 rfl⟩
 
 /-

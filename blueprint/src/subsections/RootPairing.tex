@@ -5,31 +5,82 @@
   \lean{RootPairing}
   \leanok
   $M, N$は$R$上のperfect pairingとする．
-  すなわち，bilinear map $B : \map{M \times N}{R}$が与えられていて，片方の変数を固定して単にlinear mapと見たとき，それぞれがbijectiveであるとする．
+  すなわち，bilinear map $\inner{\cdot}{\cdot} : \map{M \times N}{R}$が与えられていて，片方の変数を固定して単にlinear mapと見たとき，それぞれがbijectiveであるとする．
   このとき，$\Phi := \set{\alpha_i \in M}{i \in \iota},\ \Phi^\vee := \set{\alpha^\vee_i \in N}{i \in \iota}$が次を満たすとき，$P := (\Phi, \Phi^\vee)$を\textbf{root pairing}という：
   \begin{enumerate}[label=(\roman*)]
-    \item 任意の$i$に対し，$\ B(\alpha_i, \alpha^\vee_i) = 2$である． \label{def:RootPairing_EqTwo}
-    \item 任意の$i, j$に対し，$\alpha_j - B(\alpha_j, \alpha^\vee_i) \alpha_i = \alpha_k$を満たす$k$が存在する．
-    \item 任意の$i, j$に対し，$\alpha^\vee_j - B(\alpha_i, \alpha^\vee_j) \alpha^\vee_i = \alpha^\vee_k$を満たす$k$が存在する．
+    \item 任意の$i$に対し，$\ \inner{\alpha_i}{\alpha^\vee_i} = 2$である． \label{def:RootPairing_EqTwo}
+    \item 任意の$i, j$に対し，$\alpha_j - \inner{\alpha_j}{\alpha^\vee_i} \alpha_i = \alpha_k$を満たす$k$が存在する．
+    \item 任意の$i, j$に対し，$\alpha^\vee_j - \inner{\alpha_i}{\alpha^\vee_j} \alpha^\vee_i = \alpha^\vee_k$を満たす$k$が存在する．
   \end{enumerate}
 \end{definition}
 
 \begin{remark}
-  慣れ親しんだ実ベクトル空間でのルート系の定義における標準内積$\inner{\cdot}{\cdot}$は，root pairingの定義における$B(\cdot, \cdot)$に相当する．
+  慣れ親しんだ実ベクトル空間でのルート系の定義における標準内積$\inner{\cdot}{\cdot}$は，root pairingの定義における$\inner{\cdot}{\cdot}$に相当する．
   \begin{equation}
   \inner{\alpha_j}{\alpha_i^\vee} = 2 \frac{\inner{\alpha_i}{\alpha_j}}{\inner{\alpha_i}{\alpha_i}},\qquad
   s_{\alpha_i}(\alpha_j) = \alpha_j - \inner{\alpha_j}{\alpha_i^\vee} \alpha_i
   \end{equation}
   であったから，確かに定義\ref{def:RootPairing}の条件はルート系の定義を一般化したものになっている．
-  
 \end{remark}
+
+\begin{definition}
+  \label{def:RootPairing.RootForm}
+  \lean{RootPairing.RootForm}
+  \leanok
+  \uses{}
+  $P$をroot pairingとし，$\iota$は有限であるとする．
+  以下の双線型写像$Q : \map{M \times M}{R}$を$P$の\textbf{root form}という：
+  \begin{equation}
+    Q(x, y) := \sum_{i \in \iota} \inner{x}{\alpha^\vee_i} \inner{y}{\alpha^\vee_i}.
+  \end{equation}
+\end{definition}
+
+\begin{lemma}
+  \label{lem:RootPairing.rootForm_pos_of_ne_zero}
+  \lean{RootPairing.rootForm_pos_of_ne_zero}
+  \leanok
+  \uses{}
+  $P$をroot pairingとし，$\iota$は有限であるとする．
+  また，$R$には順序があるとする．
+  このとき，$x \in \operatorname{span}_R(\Phi),\ x \ne 0$に対し，以下が成り立つ：
+  \begin{equation}
+    0 < Q(x, x).
+  \end{equation}
+\end{lemma}
+
+\begin{definition}
+  \label{def:RootPairing.InvariantForm}
+  \lean{RootPairing.InvariantForm}
+  \leanok
+  \uses{}
+  $P$をroot pairingとする．
+  $B : \map{M \times M}{R}$が以下の3条件を満たすとき，$B$を$P$の\textbf{invariant form}という：
+  \begin{enumerate}[label=(\roman*)]
+    \item $B$は対称である．
+    \item 任意の$i \in \iota$に対し，$B(\alpha_i, \alpha_i) \ne 0$である．
+    \item 任意の$i \in \iota$に対し，$\alpha_i$に関する鏡映$s_i$が$B$に関して直交変換である．
+  \end{enumerate}
+\end{definition}
+
+\begin{lemma}
+  \label{lem:RootPairing.InvariantForm.two_mul_apply_root_root}
+  \lean{RootPairing.InvariantForm.two_mul_apply_root_root}
+  \leanok
+  \uses{}
+  $P$をroot pairingとする．
+  このとき，任意の$i, j \in \iota$に対し，以下が成り立つ：
+  \begin{equation}
+    2 B(\alpha_i, \alpha_j)
+    = \inner{\alpha_i}{\alpha^\vee_j} B(\alpha_j, \alpha_j).
+  \end{equation}
+\end{lemma}
 
 \begin{definition}
   \label{def:RootPairing.IsCrystallographic}
   \lean{RootPairing.IsCrystallographic}
   \leanok
   $P$はroot pairingとする．
-  任意の$i, j$に対し，$B(\alpha_i, \alpha^\vee_j) \in \Z$であるとき，$P$は\textbf{crystallographic}であるという．
+  任意の$i, j$に対し，$\inner{\alpha_i}{\alpha^\vee_j} \in \Z$であるとき，$P$は\textbf{crystallographic}であるという．
 \end{definition}
 
 \begin{definition}
@@ -43,4 +94,14 @@
     \item $M$の部分加群$q$が，任意のreflectionで不変(i.e., $s_i(q) \subseteq q$)で，$q \ne 0$であれば，$q = M$である．
     \item $N$の部分加群$q$が，任意のcoreflectionで不変で，$q \ne 0$であれば，$q = N$である．
   \end{enumerate}
+\end{definition}
+
+\begin{definition}
+  \label{def:RootPairing.IsReduced}
+  \lean{RootPairing.IsReduced}
+  \leanok
+  \uses{}
+  $P$をroot pairingとする．
+  $i, j \in \iota$を任意にとる．
+  $R$上線型従属な$\alpha_i, \alpha_j \in \Phi$に対し，$\alpha_i = \alpha_j$または$\alpha_i = -\alpha_j$であるとき，$P$は\textbf{reduced}であるという．
 \end{definition}

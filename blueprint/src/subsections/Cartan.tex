@@ -1,5 +1,10 @@
 \subsection{Cartan行列}
 
+\filebox{
+  Mathlib.LinearAlgebra.Matrix.Cartan.Basic,
+  RootSystem.Cartan.Determinant
+}
+
 Cartan行列$A_n, B_n, \ldots, G_2$の行列式を求める．
 これらの定義はMathlibに存在する：
 
@@ -16,19 +21,12 @@ Cartan行列$A_n, B_n, \ldots, G_2$の行列式を求める．
       \vdots & \vdots & \vdots & \vdots & \ddots & \vdots \\
       0  & 0  & 0  & 0  & \cdots & 2
     \end{pmatrix}
+    \in \M_n(\Z).
   \end{equation}
 \end{definition}
 
-なお，各定義からCoxeter-Dynkin図形を描くと図~\ref{fig:positive_definite_graph}のようになる．
+なお，各$A_n, \ldots, G_2$の定義と，それらから定まるCoxeter-Dynkin図形は付録にまとめてある．
 特に，$E_8$の$6, 7$次主小行列はそれぞれ$E_6, E_7$と一致する．
-より一般に，$E_n$を定義しておく：
-
-\begin{definition}
-  \label{def:CartanMatrix.E}
-  \lean{CartanMatrix.E}
-  \leanok
-  $E_n$と書き，$E_8$の$n$次主小行列を表す．
-\end{definition}
 
 \begin{theorem}
   \label{thm:CartanMatrix.det_A}

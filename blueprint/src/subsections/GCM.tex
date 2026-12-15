@@ -1,5 +1,9 @@
 \subsection{一般Cartan行列(GCM)}
 
+\filebox{
+  RootSystem.Classification.GCM
+}
+
 $I, J$を添字集合とし，$C \in \M_I(\Z),\ C' \in \M_J(\Z)$とする(行と列がそれぞれ$I, J$で番号づけられている正方行列)．
 
 \begin{definition}
@@ -73,6 +77,33 @@ $I, J$を添字集合とし，$C \in \M_I(\Z),\ C' \in \M_J(\Z)$とする(行と
   したがって，$\sigma(i) \in S,\ \sigma(j) \notin S$であり，$C'_{\sigma(i), \sigma(j)} = C_{ij} \ne 0$である．
 \end{proof}
 
+\begin{lemma}
+  \label{lem:symm_ne_zero}
+  \lean{symm_ne_zero}
+  \leanok
+  \uses{}
+  $C \in \M_n(\Z)$はGCMであるとする．
+  また，$C_{ij} \ne 0$となるよう$i, j$をとる．
+  このとき，$C_{ji} \ne 0$である．
+\end{lemma}
+
+\begin{proof}
+  $C_{ij} \ne 0$であるから，GCMの定義より$C_{ji} \ne 0$である．
+\end{proof}
+
+\begin{lemma}
+  \label{lem:edge_product_ge_zero}
+  \lean{edge_product_ge_zero}
+  \leanok
+  \uses{}
+  $C \in \M_n(\Z)$はGCMであるとする．
+  このとき，任意の$i, j$に対し，$0 \le C_{ij} C_{ji}$である．
+\end{lemma}
+
+\begin{proof}
+  $i = j$のとき，$C_{ij} C_{ji} = 2 \cdot 2 = 4$であるからよい．
+  $i \ne j$のとき，$C_{ij} \le 0$かつ$C_{ji} \le 0$であるからよい．
+\end{proof}
 
 \begin{lemma}
   \label{lem:edge_product_ge_one}

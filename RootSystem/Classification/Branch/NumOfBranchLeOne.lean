@@ -1,4 +1,39 @@
+/-
+Copyright (c) 2026 Noboru Nawashiro. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Noboru Nawashiro
+-/
+
 import RootSystem.Classification.BoundLemma
+
+/-!
+# Bounding the number of branch vertices in Dynkin graphs
+
+This file proves that the Dynkin graph of an indecomposable
+generalized Cartan matrix with positive definite symmetrization
+has at most one branch vertex.
+
+The main argument shows that two distinct branch vertices would
+yield a nonzero nonnegative vector for which the associated
+quadratic form is nonpositive. The vector is constructed using
+a path between the two branch vertices: it takes the value two
+on the path and the value one at two additional neighbors of
+each endpoint. The quadratic form estimate from `BoundLemma`
+then gives a contradiction to positive definiteness.
+
+## Main definitions / results:
+
+* `exist_two_extra_neighbors`: If a vertex has degree at least
+  three, then, for any specified neighbor, it has two distinct
+  additional neighbors different from that neighbor.
+* `not_posDef_of_two_branches`: Shows that an indecomposable
+  generalized Cartan matrix with two distinct branch vertices
+  cannot have positive definite symmetrization.
+* `pos_numOfBranch_le_one`: The number of branch vertices in the
+  Dynkin graph of an indecomposable generalized Cartan matrix
+  with positive definite symmetrization is at most one.
+
+-/
 
 variable {n : ℕ}
 
@@ -44,7 +79,7 @@ lemma not_posDef_of_two_branches (C : Matrix (Fin n) (Fin n) ℤ)
     by_contra h
     push Not at h
     have h0 : path.val.length = 0 := Nat.lt_one_iff.mp h
-    exact huv (SimpleGraph.Walk.Nil.eq (SimpleGraph.Walk.nil_iff_length_eq.mpr h0))
+    exact huv (SimpleGraph.Walk.Nil.eq ((SimpleGraph.Walk.length_eq_zero_iff).1 h0))
   -- Step 2: Get the second vertex of the path and extra neighbors of u
   let w₁ := path.val.getVert 1
   have hadj_u_w1 : (dynkinGraph C hGCM).Adj u w₁ := by
@@ -68,7 +103,8 @@ lemma not_posDef_of_two_branches (C : Matrix (Fin n) (Fin n) ℤ)
   -- Step 5: x ≠ 0 and x ≥ 0
   have hx_ne : x ≠ 0 := by
     intro h
-    have hu_in : u ∈ pathVerts := List.mem_toFinset.mpr (SimpleGraph.Walk.start_mem_support path.val)
+    have hu_in : u ∈ pathVerts :=
+      List.mem_toFinset.mpr (SimpleGraph.Walk.start_mem_support path.val)
     have : x u = 0 := congr_fun h u
     simp only [x, hu_in, ite_true] at this; norm_num at this
   have hx_nn : ∀ i, (0 : ℝ) ≤ x i := by intro i; simp only [x]; split_ifs <;> norm_num
@@ -84,7 +120,8 @@ lemma not_posDef_of_two_branches (C : Matrix (Fin n) (Fin n) ℤ)
     · -- i is on the path: x i = 2, need ∑ neighbors ≥ 4
       by_cases hi : i = u ∨ i = v
       · rcases hi with ( rfl | rfl )
-        <;> simp_all
+        <;> simp_all only [ne_eq, Finset.mem_filter, Finset.mem_univ, true_and, Nat.ofNat_pos,
+          SimpleGraph.Path.isPath, ↓reduceIte]
         · refine' le_trans _ ( Finset.sum_le_sum_of_subset_of_nonneg _ _ )
           any_goals exact { w₁, a₁, a₂ }
           · rw [Finset.sum_insert, Finset.sum_insert]
@@ -110,7 +147,10 @@ lemma not_posDef_of_two_branches (C : Matrix (Fin n) (Fin n) ℤ)
               · simp +zetaDelta at *
             · exact ⟨Ne.symm hb1_ne_w2, Ne.symm hb2_ne_w2⟩
           · simp_all +decide [Finset.subset_iff, dynkinGraph]
-            grind
+            split_ands
+            · simp [hGCM.vanish_symm i w₂]
+              apply hadj_w2_v.1
+            · simpa [eq_comm] using hadj_w2_v.2
           · exact fun _ _ _ => hx_nn _
       · -- Since $i$ is not $u$ or $v$, it must be an interior vertex of the path.
         obtain ⟨k, hk₁, hk₂, hk₃⟩ : ∃ k : ℕ, 0 < k ∧ k < path.val.length ∧ path.val.getVert k = i := by
@@ -165,7 +205,7 @@ lemma not_posDef_of_two_branches (C : Matrix (Fin n) (Fin n) ℤ)
         <;> simp_all +decide [ dynkinGraph ];
         · simp +zetaDelta at *;
         · split_ifs <;> norm_num;
-        · grind +revert;
+        · simpa [hGCM.vanish_symm, eq_comm] using hCa1
       · refine' le_trans _ ( Finset.single_le_sum ( fun x _ => _ ) ( show u ∈ _ from _ ) )
         <;> simp_all +decide [ dynkinGraph ];
         · exact if_pos ( by exact List.mem_toFinset.mpr <| by simp ) |> fun h => h.symm ▸ by norm_num;
@@ -204,4 +244,5 @@ theorem pos_numOfBranch_le_one (C : Matrix (Fin n) (Fin n) ℤ)
     numOfBranch C ≤ 1 := by
   contrapose! hP;
   obtain ⟨ u, hu, v, hv, huv ⟩ := Finset.one_lt_card.mp hP;
-  exact not_posDef_of_two_branches C hGCM hI u v huv ( by simpa using hu ) ( by simpa using hv )
+  simp_all only [IsBranch]
+  exact not_posDef_of_two_branches C hGCM hI u v huv (by grind) (by grind)

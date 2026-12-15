@@ -2,7 +2,6 @@ import Mathlib.Analysis.InnerProductSpace.Defs
 import Mathlib.Analysis.Normed.Group.Defs
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
-
 import Mathlib.Data.Matrix.Cartan
 
 variable {ι E F : Type*} [DecidableEq ι]
@@ -21,10 +20,11 @@ namespace RootCartan
 
 /-- The symmetrised matrix of any integer matrix is symmetric, hence Hermitian over `ℝ`. -/
 lemma symmMatrix_isHermitian (C : Matrix ι ι ℤ) : (SymmMatrix C).IsHermitian := by
-  ext i j
-  by_cases h : i = j
-  · subst h; simp
-  · simp [SymmMatrix, h, Ne.symm h, mul_comm]
+  -- ext i j
+  -- by_cases h : i = j
+  -- · subst h; simp
+  -- · simp [SymmMatrix, h, Ne.symm h, mul_comm]
+  rw [Matrix.isHermitian_iff_isSymmetric]
 
 section Finite
 
@@ -146,20 +146,6 @@ lemma root_cartan_pos_aux : (SymmMatrix b.cartanMatrix).PosDef := by
 end Finite
 
 end RootCartan
-
-/-
-The statement below is the one that was originally posed.  As stated it is **false**: nothing in
-the hypotheses forces the index type `ι` (i.e. the set of roots) to be finite, and for infinite
-crystallographic root pairings the symmetrised Cartan matrix of a base need not be positive
-definite.  For instance the affine root pairing of type `A₁⁽¹⁾` (realised in a three-dimensional
-space, with roots `±α + nδ`, `n ∈ ℤ`) has a base `{α, δ - α}` whose Cartan matrix is
-`!![2, -2; -2, 2]`; the corresponding symmetrised matrix `!![2, -2; -2, 2]` kills the vector
-`(1, 1)` and hence is only positive *semi*definite.  This counterexample is constructed and
-verified in `Counterexample.lean`, see `AffineA1.symmMatrix_cartanMatrix_not_posDef`.
-
--- lemma root_cartan_pos : (SymmMatrix b.cartanMatrix).PosDef := by
---   sorry
--/
 
 /-- **Positive definiteness of the symmetrised Cartan matrix.**
 

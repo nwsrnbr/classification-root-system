@@ -21,8 +21,8 @@ CartanMatrix.A_leadingSubmatrix
 CartanMatrix.A
 CartanMatrix.E
 CartanMatrix.det_A
-CartanMatrix.A_tilda
-CartanMatrix.det_A_tilda
+CartanMatrix.A_tilde
+CartanMatrix.det_A_tilde
 SymmMatrix
 SymmMatrix_isSymm
 symmMatrix_off_diag_nonpos
@@ -32,9 +32,9 @@ det_SymmMatrix_eq_rfl
 SymmMatrix_leadingSubmatrix_comm
 CartanMatrix.SymmMatrix_A_isTopLeftBlock
 CartanMatrix.det_SymmMatrix_A
-CartanMatrix.det_SymmMatrix_A_tilda
+CartanMatrix.det_SymmMatrix_A_tilde
 CartanMatrix.A_isPosDef
-CartanMatrix.A_tilda_isNotPosDef
+CartanMatrix.A_tilde_isNotPosDef
 CartanMatrix.LowerLabel
 CartanMatrix.sub_of_pos_def
 CartanMatrix.sub_of_pos_def'

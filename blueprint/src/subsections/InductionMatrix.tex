@@ -1,12 +1,32 @@
 \subsection{帰納法の準備}
 
+\filebox{
+  RootSystem.Cartan.Auxiliary,
+  RootSystem.Cartan.Determinant,
+  RootSystem.Cartan.LeadingSubmatrix
+}
+
 $R$は可換環とする．
 
 \begin{definition}
   \label{def:CartanMatrix.rev}
   \lean{CartanMatrix.rev}
   \leanok
-  $X \in \M_n(R)$に対し，$\rev X$で$X$の$(i, j)$成分と$(n - i + 1, n - j + 1)$成分を入れ替えた行列を表す．
+  $X \in \M_n(R)$に対し，$\rev X$で$X$の$(i, j)$成分と$(n - i - 1, n - j - 1)$成分を入れ替えた行列を表す：
+  \begin{equation}
+    X = \begin{pmatrix}
+      x_{00} & x_{01} & \cdots & x_{0, n-1} \\
+      x_{10} & x_{11} & \cdots & x_{1, n-1} \\
+      \vdots & \vdots & \ddots & \vdots \\
+      x_{n-1, 0} & x_{n-1, 1} & \cdots & x_{n-1, n-1}
+    \end{pmatrix},\quad
+    \rev X = \begin{pmatrix}
+      x_{n-1, n-1} & x_{n-1, n-2} & \cdots & x_{n-1, 0} \\
+      x_{n-2, n-1} & x_{n-2, n-2} & \cdots & x_{n-2, 0} \\
+      \vdots & \vdots & \ddots & \vdots \\
+      x_{0, n-1} & x_{0, n-2} & \cdots & x_{0, 0}
+    \end{pmatrix}.
+  \end{equation}
 \end{definition}
 
 \begin{definition}

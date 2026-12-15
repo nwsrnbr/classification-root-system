@@ -279,7 +279,7 @@ The corresponding Coxeter-Dynkin diagram is:
     o                       o
 ```
 -/
-def D_tilda (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
+def D_tilde (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
   Matrix.of fun i j : Fin (n + 1) ↦
     if h : i < n - 2 ∧ j < n - 2 then (D_rev n) (i.castLT (by omega)) (j.castLT (by omega))
     else if i = j then 2
@@ -287,7 +287,7 @@ def D_tilda (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
     else if j.val + 1 = n ∧ (i.val + 3 = n ∨ i.val + 2 = n ∨ i.val = n) then -1
     else 0
 
-theorem D_tilda_isNotPosDef (n : ℕ) (hn : 5 ≤ n) : ¬(SymmMatrix' (D_tilda n)).PosDef := by
+theorem D_tilde_isNotPosDef (n : ℕ) (hn : 5 ≤ n) : ¬(SymmMatrix' (D_tilde n)).PosDef := by
   sorry
 
 variable {n : ℕ} {R : Type*} [CommRing R]

@@ -1,11 +1,26 @@
 \subsection{枝の長さ1}
 
+\filebox{
+  RootSystem.Classification.Branch.Energy
+}
+
+$I = \{0, 1, \ldots, n-1\}$とする．
+今まで，隣接の定義を
+\begin{equation}
+  i \sim j \iff C_{ij} \ne 0\ \land\ i \ne j
+\end{equation}
+としていたが(定義~\ref{def:neighborSet})，この節ではより一般に，任意の$i, j \in I$に関する命題$P(i, j)$に対し，
+\begin{equation}
+  i \sim j :\!\iff P(i, j)
+\end{equation}
+とする．
+
 \begin{definition}
   \label{def:reachIn}
   \lean{reachIn}
   \leanok
-  $S \subseteq V,\ w, z \in V$とする．
-  $w$から$z$へ$S$内のみを通って到達可能なとき，以下のように書く：
+  $S \subseteq I,\ w, z \in I$とする．
+  $w$から$z$へ$S$内のみを通って到達可能なとき，すなわち頂点列$w = v_0, v_1, \ldots, v_k = z$が存在して，$v_i \in S$かつ$v_i \sim v_{i+1}$を満たすとき，以下のように書く：
   \begin{equation}
     w \reach{S} z.
   \end{equation}
@@ -15,7 +30,7 @@
   \label{def:compIn}
   \lean{compIn}
   \leanok
-  $S \subseteq V,\ w \in V$とする．
+  $S \subseteq I,\ w \in I$とする．
   集合$C_S(w)$で，$S$内での$w$の連結成分を表す：
   \begin{equation}
     C_S(w) := \set{z \in S}{w \reach{S} z}.
@@ -27,7 +42,7 @@
   \lean{reachIn_refl}
   \leanok
   \uses{}
-  $S \subseteq V,\ w \in S$とする．
+  $S \subseteq I,\ w \in S$とする．
   このとき，以下が成り立つ：
   \begin{equation}
     w \reach{S} w.
@@ -39,7 +54,8 @@
   \lean{reachIn_symm}
   \leanok
   \uses{}
-  $S \subseteq V,\ w, z \in S$とする．
+  任意の$i, j \in I$に対し，$i \sim j$ならば$j \sim i$であるとする．
+  また，$S \subseteq I,\ w, z \in S$とする．
   $w \reach{S} z$であるとき，以下が成り立つ：
   \begin{equation}
     z \reach{S} w.
@@ -51,7 +67,7 @@
   \lean{reachIn_trans}
   \leanok
   \uses{}
-  $S \subseteq V,\ a, b, c \in S$とする．
+  $S \subseteq I,\ a, b, c \in S$とする．
   $a \reach{S} b$かつ$b \reach{S} c$であるとき，以下が成り立つ：
   \begin{equation}
     a \reach{S} c.
@@ -63,15 +79,16 @@
   \lean{exists_components}
   \leanok
   \uses{lem:reachIn_refl, lem:reachIn_symm, lem:reachIn_trans}
+  任意の$i, j \in I$に対し，$i \sim j$ならば$j \sim i$であるとする．
   有限グラフは連結成分に一意に分解される：
-  $S \subseteq V$とする．
-  このとき，$P \subseteq 2^V$で以下すべてを満たすものが存在する：
+  $S \subseteq I$とする．
+  このとき，$P \subseteq 2^I$で以下すべてを満たすものが存在する：
   \begin{enumerate}[label = (\arabic*)]
     \item $\forall C \in P,\ C \subseteq S$.
     \item $\forall C \in P,\ C \ne \emptyset$.
     \item $S = \displaystyle \bigcup_{C \in P} C$.
     \item $\forall C \in P,\ \forall D \in P,\ C \ne D \implies C \cap D = \emptyset$.
-    \item $\forall C \in P,\ \forall w \in C,\ \forall z \in V,\ z \in C \iff (z \in S \land w \reach{S} z)$.
+    \item $\forall C \in P,\ \forall w \in C,\ \forall z \in I,\ z \in C \iff (z \in S \land w \reach{S} z)$.
     \item $\forall C \in P,\ \forall w \in C,\ \forall z \in S,\ w \sim z \implies z \in C$.
   \end{enumerate}
 \end{lemma}
@@ -82,7 +99,7 @@
     P = \set{C_S(w)}{w \in S}.
   \end{equation}
   \begin{enumerate}[label = (\arabic*)]
-    \item $\forall w \in S,\ \forall c \in V$に対し，$c \in C_S(w) \implies c \in S$を示せばよい．
+    \item $\forall w \in S,\ \forall c \in I$に対し，$c \in C_S(w) \implies c \in S$を示せばよい．
     $C_S(w)$の定義より，$c \in S$であるから従う．
     
     \item $\forall w \in S,\ C_S(w) \ne \emptyset$を示せばよい．
@@ -97,7 +114,7 @@
     すると，$a \reach{S} c,\ b \reach{S} c$であり，補題~\ref{lem:reachIn_symm}, \ref{lem:reachIn_trans}より$a \reach{S} b$である．
     よって，任意の$x \in S$に対し，$a \reach{S} x \iff b \reach{S} x$が成り立ち，これは$C_S(a) = C_S(b)$を意味するので矛盾する．
 
-    \item $a \in S,\ w \in C_S(a),\ z \in V$のとき，$z \in C_S(a) \iff (z \in S \land w \reach{S} z)$を示せばよい．
+    \item $a \in S,\ w \in C_S(a),\ z \in I$のとき，$z \in C_S(a) \iff (z \in S \land w \reach{S} z)$を示せばよい．
     $C_S(a)$の定義より，$w \in S,\ a \reach{S} w$が成り立ち，示すべきことは$a \reach{S} z \iff w \reach{S} z$となる．
     これは補題~\ref{lem:reachIn_symm}, \ref{lem:reachIn_trans}より成り立つ．
 
@@ -113,7 +130,7 @@
   \lean{reachIn_confine}
   \leanok
   \uses{}
-  $S \subseteq V,\ w, z \in V$とし，$w \reach{S} z$とする．
+  $S \subseteq I,\ w, z \in I$とし，$w \reach{S} z$とする．
   このとき，以下が成り立つ：
   \begin{equation}
     w \reach{C_S(w)} z.
@@ -140,8 +157,8 @@
   \lean{exists_first_neighbor}
   \leanok
   \uses{}
-  $K \subset V,\ r, w \in V,\ w \ne r$とし，$r \reach{K} w$とする．
-  このとき，$z \in V$で以下をすべて満たすものが存在する：
+  $K \subset I,\ r, w \in I,\ w \ne r$とし，$r \reach{K} w$とする．
+  このとき，$z \in I$で以下をすべて満たすものが存在する：
   \begin{equation}
     r \sim z,\quad z \in K \setminus\{r\},\quad z \reach{K \setminus \{r\}} w.
   \end{equation}
@@ -154,7 +171,7 @@
 
   $w = b$までは正しいとする．
   $r \reach{K} b,\ b, c \in K,\ b \sim c$とする．
-  $b \ne r$ならば，以下を満たす$z \in V$が存在するとする：
+  $b \ne r$ならば，以下を満たす$z \in I$が存在するとする：
   \begin{equation}
     r \sim z,\quad z \in K \setminus\{r\},\quad z \reach{K \setminus \{r\}} b.
   \end{equation}
@@ -175,9 +192,9 @@
   \lean{combined_sq_sum}
   \leanok
   \uses{}
-  $P \subseteq 2 ^ V,\ S \subseteq V$とし，$S = \displaystyle \bigsqcup_{C \in P} C$であるとする．
-  また，$r \in V \setminus S,\ K := \{r\} \cup S = \{r\} \sqcup S$とする．
-  さらに，$a \in \R,\ f_C : \map{V}{\R}$とし，$g : \map{V}{\R}$を以下で定める：
+  $P \subseteq 2 ^ I,\ S \subseteq I$とし，$S = \displaystyle \bigsqcup_{C \in P} C$であるとする．
+  また，$r \in I \setminus S,\ K := \{r\} \cup S = \{r\} \sqcup S$とする．
+  さらに，$a \in \R,\ f_C : \map{I}{\R}$とし，$g : \map{I}{\R}$を以下で定める：
   \begin{equation}
     g(i) = \begin{cases}
       a, & i = r,\\
@@ -219,9 +236,10 @@
   \lean{combined_cross_sum}
   \leanok
   \uses{}
-  $P \subseteq 2 ^ V,\ S \subseteq V$とし，$S = \displaystyle \bigsqcup_{C \in P} C$であるとする．
-  また，$r \in V \setminus S,\ K := \{r\} \cup S = \{r\} \sqcup S$とする．
-  さらに，$a \in \R,\ f_C : \map{V}{\R}$とし，$g : \map{V}{\R}$を以下で定める：
+  任意の$i, j \in I$に対し，$i \sim j$ならば$j \sim i$，かつ$i \not\sim i$であるとする．
+  $P \subseteq 2 ^ I,\ S \subseteq I$とし，$S = \displaystyle \bigsqcup_{C \in P} C$であるとする．
+  また，$r \in I \setminus S,\ K := \{r\} \cup S = \{r\} \sqcup S$とする．
+  さらに，$a \in \R,\ f_C : \map{I}{\R}$とし，$g : \map{I}{\R}$を以下で定める：
   \begin{equation}
     g(i) = \begin{cases}
       a, & i = r,\\
@@ -231,7 +249,7 @@
   ただし，$\bm{1}_{P}$は命題$P$が正のとき1，そうでないとき0である．
   加えて，以下を仮定する：
   \begin{enumerate}[label = (\roman*)]
-    \item $\forall C \in P,\ \forall i \in V,\ i \notin C \implies f_C(i) = 0$.
+    \item $\forall C \in P,\ \forall i \in I,\ i \notin C \implies f_C(i) = 0$.
     \item $\forall C \in P,\ \forall i \in C,\ \forall j \in S,\ i \sim j \implies j \in C$.
   \end{enumerate}
   このとき，以下が成り立つ：
@@ -323,7 +341,7 @@
   \lean{energy_scalar}
   \leanok
   \uses{}
-  $N$を自然数とし，$2 \le N$とする．
+  $N \in \N$とし，$2 \le N$とする．
   また，$I$を添字集合，$P \subseteq I,\ t : \map{I}{\N},\ Sq, Ad, R : \map{I}{\R}$とする．
   さらに，以下が成り立つとする：
   \begin{enumerate}[label = (\roman*)]
@@ -372,12 +390,13 @@
   \lean{branch_energy_strong}
   \leanok
   \uses{lem:exists_components, lem:exists_first_neighbor, lem:energy_scalar, lem:combined_sq_sum, lem:combined_cross_sum}
-  $K \subseteq V,\ r \in K$とする．
+  任意の$i, j \in I$に対し，$i \sim j$ならば$j \sim i$，かつ$i \not\sim i$であるとする．
+  $K \subseteq I,\ r \in K$とする．
   また，任意の$w \in K$に対し，$r \reach{K} w$とする．
-  このとき，$y := \transpose{(y_1, \ldots, y_n)} \in \R^n$で以下を満たすものが存在する：
+  このとき，$y := \transpose{(y_0, \ldots, y_{n-1})} \in \R^n$で以下を満たすものが存在する：
   \begin{enumerate}[label = (y\arabic*)]
-    \item $\forall i \in V,\ 0 \le y_i$. \label{enum:y1}
-    \item $\forall i \in V,\ i \notin K \implies y_i = 0$. \label{enum:y2}
+    \item $\forall i \in I,\ 0 \le y_i$. \label{enum:y1}
+    \item $\forall i \in I,\ i \notin K \implies y_i = 0$. \label{enum:y2}
     \item $y_r = \dfrac{\# K}{\# K + 1}$. \label{enum:y3}
     \item $\displaystyle \frac{\# K}{\# K + 1} \le 2 y_r - 2 \sum_{i \in K} y_i ^ 2 + \sum_{i \in K} \sum_{j \in K} \bm{1}_{i \sim j}\ y_i y_j$. \label{enum:y4}
   \end{enumerate}
@@ -398,25 +417,25 @@
   とおくと，条件を満たす．
 
   $N - 1$までは正しいとする．
-  補題~\ref{lem:exists_components}より，$K \setminus \{r\}$は以下を満たす連結成分$P \subseteq 2 ^ V$に分解される：
+  補題~\ref{lem:exists_components}より，$K \setminus \{r\}$は以下を満たす連結成分$P \subseteq 2 ^ I$に分解される：
   \begin{enumerate}[label = (p\arabic*)]
     \item $\forall C \in P,\ C \subseteq K \setminus \{r\}$. \label{enum:p1}
     \item $\forall C \in P,\ C \ne \emptyset$. \label{enum:p2}
     \item $K \setminus \{r\} = \displaystyle \bigcup_{C \in P} C$. \label{enum:p3}
     \item $\forall C \in P,\ \forall D \in P,\ C \ne D \implies C \cap D = \emptyset$. \label{enum:p4}
-    \item $\forall C \in P,\ \forall w \in C,\ \forall z \in V,\ z \in C \iff (z \in K \setminus \{r\} \land w \reach{K \setminus \{r\}} z)$. \label{enum:p5}
+    \item $\forall C \in P,\ \forall w \in C,\ \forall z \in I,\ z \in C \iff (z \in K \setminus \{r\} \land w \reach{K \setminus \{r\}} z)$. \label{enum:p5}
     \item $\forall C \in P,\ \forall w \in C,\ \forall z \in K \setminus \{r\},\ w \sim z \implies z \in C$. \label{enum:p6}
   \end{enumerate}
   
   各連結成分$C \in P$に対し，$r_C \in C$で$r \sim r_C$となるものが取れる．
   なぜなら，\ref{enum:p2}, \ref{enum:p1}より，$w \in C \subseteq K$が取れるから，補題の仮定より$r \reach{K} w$である．
-  ここで，補題~\ref{lem:exists_first_neighbor}より，$z \in V$で$r \sim z,\ z \in K \setminus \{r\},\ z \reach{K \setminus \{r\}} w$を満たすものが存在する．
+  ここで，補題~\ref{lem:exists_first_neighbor}より，$z \in I$で$r \sim z,\ z \in K \setminus \{r\},\ z \reach{K \setminus \{r\}} w$を満たすものが存在する．
   よって，\ref{enum:p5}より$z \in C$であるから，$r_C := z$とおくとよい．
 
   $\# C < N$であるから，帰納法の仮定より，各連結成分$C \in P$に対し，$y_C \in \R^n$で次を満たすものが存在する：
   \begin{enumerate}[label = (i\arabic*)]
-    \item $\forall i \in V,\ 0 \le (y_C)_i$. \label{enum:i1}
-    \item $\forall i \in V,\ i \notin C \implies (y_C)_i = 0$. \label{enum:i2}
+    \item $\forall i \in I,\ 0 \le (y_C)_i$. \label{enum:i1}
+    \item $\forall i \in I,\ i \notin C \implies (y_C)_i = 0$. \label{enum:i2}
     \item $(y_C)_{r_C} = \dfrac{\# C}{\# C + 1}$. \label{enum:i3}
     \item $\displaystyle \frac{\# C}{\# C + 1} \le 2 (y_C)_{r_C} - 2 \sum_{i \in C} (y_C)_i ^ 2 + \sum_{i \in C} \sum_{j \in C} \bm{1}_{i \sim j}\ (y_C)_i (y_C)_j$. \label{enum:i4}
   \end{enumerate}
@@ -481,7 +500,7 @@
   である．
   これは，$Sq(C)$を代入すればわかる．
   補題~\ref{lem:combined_sq_sum}の前提条件を確かめる．
-  $r \in V \setminus S$は明らかである．
+  $r \in I \setminus S$は明らかである．
   $K = \{r\} \cup S$も明らかである．
   $S = \displaystyle \bigsqcup_{C \in P} C$は\ref{enum:p3}, \ref{enum:p4}からわかる．
 
@@ -506,8 +525,8 @@
   \end{equation}
   この式は，式~\eqref{eq:y4_ETS'}を表していることがわかる．
   補題~\ref{lem:combined_cross_sum}の前提条件を確かめる．
-  先ほどと同様に，$r \in V \setminus S,\ K = \{r\} \cup S,\ S = \displaystyle \bigsqcup_{C \in P} C$がわかる．
-  $\forall C \in P,\ \forall i \in V,\ i \notin C \implies f_C(i) = 0$は，\ref{enum:i2}からわかる．
+  先ほどと同様に，$r \in I \setminus S,\ K = \{r\} \cup S,\ S = \displaystyle \bigsqcup_{C \in P} C$がわかる．
+  $\forall C \in P,\ \forall i \in I,\ i \notin C \implies f_C(i) = 0$は，\ref{enum:i2}からわかる．
   $\forall C \in P,\ \forall i \in C,\ \forall j \in S,\ i \sim j \implies j \in C$は，\ref{enum:p6}からわかる．
 
   以上より，式~\eqref{eq:y4_ETS}が示せた．
