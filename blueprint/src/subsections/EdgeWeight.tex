@@ -1,20 +1,20 @@
-\subsection{多重辺}
+\subsection{Multiple Edges}
 
 \filebox{
   RootSystem.Classification.Branch.EdgeWeight
 }
 
-$m \in \N$とする．
-また，$[k] := \{0, 1, \ldots, k-1\}$のように書く．
+Let $m \in \N$.
+We also use the notation $[k] := \{0, 1, \ldots, k-1\}$.
 
 \begin{lemma}
   \label{lem:DynkinAux.sum_push}
   \lean{DynkinAux.sum_push}
   \leanok
   \uses{}
-  $k \in \N$とし，$f : \map{[k]}{[m]}$とする．
-  また，$a_i, f_j \in \R\ (i \in [k],\ j \in [m])$とする．
-  このとき，以下が成り立つ：
+  Let $k \in \N$ and $f : \map{[k]}{[m]}$.
+  Also, let $a_i, g_j \in \R\ (i \in [k],\ j \in [m])$.
+  Then, the following holds:
   \begin{equation}
     \sum_{v \in [m]} \left( \sum_{\substack{i \in [k] \\ f(i) = v}} a_i \right) g_v
     = \sum_{i \in [k]} a_i g_{f(i)}.
@@ -26,28 +26,29 @@ $m \in \N$とする．
   \lean{DynkinAux.posDef_of_le_prod}
   \leanok
   \uses{lem:DynkinAux.sum_push}
-  $k \in \N$とし，$f : \map{[k]}{[m]}$で$f$は単射であるとする．
-  また，$C \in \M_m(\Z)$とし，$S(C)$は正定値であるとする．
-  $X \in \M_k(\Z)$とし，任意の$i, j \in [k]$に対し，以下が成り立つとする：
+  Let $k \in \N$ and let $f : \map{[k]}{[m]}$ be injective.
+  Also, let $C \in \M_m(\Z)$, and suppose that $S(C)$ is positive definite.
+  Let $X \in \M_k(\Z)$, and assume that, for all $i, j \in [k]$, the following holds:
   \begin{equation}
     i \ne j
     \implies X_{ij} X_{ji}
     \le C_{f(i), f(j)} C_{f(j) f(i)}.
   \end{equation}
-  このとき，$S(X)$は正定値である．
-  すなわち，正定値性は部分グラフに遺伝する．
+  Then, $S(X)$ is positive definite.
+  In other words, positive definiteness is inherited by subgraphs.
 \end{theorem}
 
 \begin{proof}
-  $x \in \R^k$とする．
-  $0 < \transpose{x} S(X) x$を示せば良い．
-  $y_v \in \R$を以下で定める：
+  Let $x \in \R^k$.
+  It suffices to show that $0 < \transpose{x} S(X) x$.
+  Define $y_v \in \R$ by
   \begin{equation}
     y_v := \sum_{\substack{i \in [k] \\ f(i) = v}} |x_i| \quad (v \in [m]).
   \end{equation}
-  $f$の単射性から，任意の$i \in [k]$に対し，$y_{f(i)} = |x_i|$となる．
-  また，$x \ne 0$であるから$x_i \ne 0$となる$i$があり，このとき$y_{f(i)} \ne 0$であるから$y \ne 0$である．
-  よって，$C$の正定値性と補題~\ref{lem:DynkinAux.sum_push}より
+  Since $f$ is injective, we have $y_{f(i)} = |x_i|$ for every $i \in [k]$.
+  Also, since $x \ne 0$, there exists some $i$ such that $x_i \ne 0$.
+  For this $i$, we have $y_{f(i)} \ne 0$, and hence $y \ne 0$.
+  Therefore, by the positive definiteness of $C$ and Lemma~\ref{lem:DynkinAux.sum_push}, we obtain
   \begin{align}
     0 
     &< \transpose{y} S(C) y \\
@@ -58,26 +59,24 @@ $m \in \N$とする．
     &= \sum_{i \in [k]} |x_i| \sum_{j \in [k]} |x_j| S(C)_{f(i), f(j)} \\
     &= \sum_{i \in [k]} \sum_{j \in [k]} |x_i| |x_j| S(C)_{f(i), f(j)}
   \end{align}
-  となる．
-  二次形式を展開すると
+  On the other hand, expanding the quadratic form gives
   \begin{equation}
     \transpose{x} S(X) x
-    = \sum_{i \in [k]} \sum_{j \in [k]} x_i x_j S(X)_{ij}
+    = \sum_{i \in [k]} \sum_{j \in [k]} x_i x_j S(X)_{ij}.
   \end{equation}
-  であるから，$i, j \in [m]$を固定して
+  Thus, it suffices to fix $i, j \in [k]$ and show that
   \begin{equation}
     |x_i| |x_j| S(C)_{f(i), f(j)}
-    \le x_i x_j S(X)_{ij}
+    \le x_i x_j S(X)_{ij}.
   \end{equation}
-  を示せばよい．
 
-  $i = j$のとき，$S(C)_{f(i), f(j)} = S(X)_{ij} = 2$であるからよい．
-  $i \ne j$のとき，
+  When $i = j$, we have $S(C)_{f(i), f(j)} = S(X)_{ij} = 2$, and the inequality follows.
+  When $i \ne j$, we have
   \begin{equation}
     S(C)_{f(i), f(j)} = -\sqrt{C_{f(i), f(j)} C_{f(j), f(i)}}, \qquad
-    S(X)_{ij} = -\sqrt{X_{ij} X_{ji}}
+    S(X)_{ij} = -\sqrt{X_{ij} X_{ji}}.
   \end{equation}
-  であるから，定理の仮定より従う．
+  Hence, the inequality follows from the assumption of the theorem.
 \end{proof}
 
 \begin{lemma}
@@ -85,8 +84,8 @@ $m \in \N$とする．
   \lean{DynkinAux.C_tilde_prod_le}
   \leanok
   \uses{}
-  $n \in \N$とし，$i, j \in [n + 1],\ i \ne j$とする．
-  このとき，以下が成り立つ：
+  Let $n \in \N$ and $i, j \in [n + 1]$ with $i \ne j$.
+  Then, the following holds:
   \begin{equation}
     (\widetilde{C}_n)_{ij} (\widetilde{C}_n)_{ji}
     \le \begin{cases}
@@ -98,8 +97,8 @@ $m \in \N$とする．
 \end{lemma}
 
 \begin{proof}
-  $\widetilde{C}_n$を定義通り展開すればわかる．
-  人間が確認するには，$\widetilde{C}_n$のCoxeter-Dynkin図形を見ればよい．
+  This follows by expanding $\widetilde{C}_n$ from its definition.
+  To verify this by hand, it suffices to look at the Coxeter-Dynkin diagram of $\widetilde{C}_n$.
 \end{proof}
 
 \begin{lemma}
@@ -107,8 +106,8 @@ $m \in \N$とする．
   \lean{DynkinAux.B_tilde_prod_le}
   \leanok
   \uses{}
-  $n \in \N,\ 3 \le n$とし，$i, j \in [n + 1],\ i \ne j$とする．
-  このとき，以下が成り立つ：
+  Let $n \in \N$ with $3 \le n$, and let $i, j \in [n + 1]$ with $i \ne j$.
+  Then, the following holds:
   \begin{equation}
     (\widetilde{B}_n)_{ij} (\widetilde{B}_n)_{ji}
     \le \begin{cases}
@@ -120,8 +119,8 @@ $m \in \N$とする．
 \end{lemma}
 
 \begin{proof}
-  $\widetilde{B}_n$を定義通り展開し，場合分けすればわかる．
-  人間が確認するには，$\widetilde{B}_n$のCoxeter-Dynkin図形を見ればよい．
+  This follows by expanding $\widetilde{B}_n$ from its definition and performing a case analysis.
+  To verify this by hand, it suffices to look at the Coxeter-Dynkin diagram of $\widetilde{B}_n$.
 \end{proof}
 
 \begin{lemma}
@@ -129,15 +128,16 @@ $m \in \N$とする．
   \lean{DynkinAux.not_posDef_two}
   \leanok
   \uses{}
+  Let
   $X := \begin{pmatrix}
     2  & -2 \\
     -2 & 2
-  \end{pmatrix}$とする．
-  $S(X)$は正定値でない．
+  \end{pmatrix}$.
+  Then, $S(X)$ is not positive definite.
 \end{lemma}
 
 \begin{proof}
-  $x := \transpose{(1, 1)}$に対し，$\transpose{x} X x$を計算すると，これは非正になる．
+  Evaluating $\transpose{x} X x$ for $x := \transpose{(1, 1)}$ gives a nonpositive value.
 \end{proof}
 
 \begin{lemma}
@@ -145,18 +145,20 @@ $m \in \N$とする．
   \lean{DynkinAux.prod_lt_four}
   \leanok
   \uses{thm:DynkinAux.posDef_of_le_prod, lem:DynkinAux.not_posDef_two}
-  $C \in \M_m(\Z)$とし，$S(C)$は正定値であるとする．
-  このとき，$i, j \in [m], i \ne j$に対し，$C_{ij} C_{ji} < 4$である．
-  すなわち，正定値グラフの任意の辺は3重辺以下である．
+  Let $C \in \M_m(\Z)$, and suppose that $S(C)$ is positive definite.
+  Then, for any $i, j \in [m]$ with $i \ne j$, we have $C_{ij} C_{ji} < 4$.
+  In other words, every edge in a positive-definite graph has multiplicity at most three.
 \end{lemma}
 
 \begin{proof}
-  $C_{ij} C_{ji} \ge 4$と仮定して矛盾を導く．
+  We derive a contradiction by assuming that $C_{ij} C_{ji} \ge 4$.
+  If we embed
   $X := \begin{pmatrix}
     2  & -2 \\
     -2 & 2
-  \end{pmatrix}$を$C$に埋め込むと，定理~\ref{thm:DynkinAux.posDef_of_le_prod}より，$S(X)$も正定値でなければならない．
-  しかし，これは補題~\ref{lem:DynkinAux.not_posDef_two}に矛盾する．
+  \end{pmatrix}$
+  into $C$, then Theorem~\ref{thm:DynkinAux.posDef_of_le_prod} implies that $S(X)$ must also be positive definite.
+  However, this contradicts Lemma~\ref{lem:DynkinAux.not_posDef_two}.
 \end{proof}
 
 \begin{lemma}
@@ -164,51 +166,51 @@ $m \in \N$とする．
   \lean{DynkinAux.edge_values}
   \leanok
   \uses{lem:symm_ne_zero, lem:DynkinAux.prod_lt_four}
-  $C \in \M_m(\Z)$はGCMとし，$S(C)$は正定値であるとする．
-  また，$i, j \in [m],\ i \ne j$で，$C_{ij} \ne 0$とする．
-  このとき，以下が成り立つ：
+  Let $C \in \M_m(\Z)$ be a GCM, and suppose that $S(C)$ is positive definite.
+  Also, let $i, j \in [m]$ with $i \ne j$, and suppose that $C_{ij} \ne 0$.
+  Then, the following holds:
   \begin{equation}
     (C_{ij}, C_{ji}) \in \{(-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)\}.
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  GCMの定義より，$C_{ij}, C_{ji} \le 0$である．
-  補題~\ref{lem:symm_ne_zero}より，$C_{ji} \ne 0$である．
-  補題~\ref{lem:DynkinAux.prod_lt_four}より，$C_{ij} C_{ji} < 4$である．
-  よって，$-3 \le C_{ij}, C_{ji} \le -1$である．
-  これを満たす整数の組は，主張の通りである．
+  By the definition of a GCM, we have $C_{ij}, C_{ji} \le 0$.
+  By Lemma~\ref{lem:symm_ne_zero}, we have $C_{ji} \ne 0$.
+  By Lemma~\ref{lem:DynkinAux.prod_lt_four}, we have $C_{ij} C_{ji} < 4$.
+  Therefore, $-3 \le C_{ij}, C_{ji} \le -1$.
+  The integer pairs satisfying these conditions are precisely those listed in the statement.
 \end{proof}
 
 \begin{lemma}
   \label{lem:DynkinAux.no_G2tilde}
   \lean{DynkinAux.no_G2tilde}
   \leanok
-  \uses{lem:edge_product_ge_one, lem:edge_product_ge_zero, thm:DynkinAux.posDef_of_le_prod, thm:CCartanMatrix.A_tilde_isNotPosDef}
-  $C \in \M_m(\Z)$とし，$C$はGCM，$S(C)$は正定値であるとする．
-  また，$a, b, c \in [m]$は相異なるとし，$C_{ab} \ne 0,\ 3 \le C_{bc} C_{cb}$とする．
-  このとき，矛盾が起こる．
-  すなわち，正定値グラフの部分グラフに$\widetilde{G}_2$はありえない．
+  \uses{lem:edge_product_ge_one, lem:edge_product_ge_zero, thm:DynkinAux.posDef_of_le_prod, thm:CartanMatrix.A_tilde_isNotPosDef}
+  Let $C \in \M_m(\Z)$, and suppose that $C$ is a GCM and $S(C)$ is positive definite.
+  Also, let $a, b, c \in [m]$ be pairwise distinct, and suppose that $C_{ab} \ne 0,\ 3 \le C_{bc} C_{cb}$.
+  Then, a contradiction follows.
+  In other words, $\widetilde{G}_2$ cannot occur as a subgraph of a positive-definite graph.
 \end{lemma}
 
 \begin{proof}
-  補題~\ref{lem:edge_product_ge_one}と補題~\ref{lem:edge_product_ge_zero}より以下が成り立つ：
+  By Lemmas~\ref{lem:edge_product_ge_one} and \ref{lem:edge_product_ge_zero}, we have
   \begin{equation}
     1 \le C_{ab} C_{ba},\qquad
     0 \le C_{ac} C_{ca}.
   \end{equation}
-  これらから，$f : \map{[3]}{[m]},\ f(0) = a,\ f(1) = b,\ f(2) = c$とすると，定理~\ref{thm:DynkinAux.posDef_of_le_prod}の前提条件を満たすことがわかる．
-  よって，$\widetilde{G}_2$を$C$に埋め込むと，定理~\ref{thm:DynkinAux.posDef_of_le_prod}より，$S(\widetilde{G}_2)$も正定値でなければならない．
-  しかし，これは定理~\ref{thm:CCartanMatrix.A_tilde_isNotPosDef}に矛盾する．
+  It follows that, by taking $f : \map{[3]}{[m]}$ with $f(0) = a,\ f(1) = b,\ f(2) = c$, the assumptions of Theorem~\ref{thm:DynkinAux.posDef_of_le_prod} are satisfied.
+  Hence, embedding $\widetilde{G}_2$ into $C$, Theorem~\ref{thm:DynkinAux.posDef_of_le_prod} implies that $S(\widetilde{G}_2)$ must also be positive definite.
+  However, this contradicts Theorem~\ref{thm:CartanMatrix.A_tilde_isNotPosDef}.
 \end{proof}
 
 \begin{lemma}
   \label{lem:DynkinAux.no_F4tilde}
   \lean{DynkinAux.no_F4tilde}
   \leanok
-  \uses{lem:edge_product_ge_one, lem:edge_product_ge_zero, thm:DynkinAux.posDef_of_le_prod, thm:CCartanMatrix.A_tilde_isNotPosDef}
-  $C \in \M_m(\Z)$とし，$C$はGCM，$S(C)$は正定値であるとする．
-  また，$p : \map{\N}{[m]}$とし，以下をすべて満たすとする：
+  \uses{lem:edge_product_ge_one, lem:edge_product_ge_zero, thm:DynkinAux.posDef_of_le_prod, thm:CartanMatrix.A_tilde_isNotPosDef}
+  Let $C \in \M_m(\Z)$, and suppose that $C$ is a GCM and $S(C)$ is positive definite.
+  Also, let $p : \map{\N}{[m]}$, and assume that all of the following conditions hold:
   \begin{gather}
     \forall a, b,\ (a < 5\ \land\ b < 5) \implies (p(a) = p(b) \implies a = b),\\
     C_{p(0), p(1)} \ne 0,\quad
@@ -216,87 +218,87 @@ $m \in \N$とする．
     2 \le C_{p(2), p(3)} C_{p(3), p(2)},\quad
     C_{p(3), p(4)} \ne 0.
   \end{gather}
-  このとき，矛盾が起こる．
-  すなわち，正定値グラフの部分グラフに$\widetilde{F}_4$はありえない．
+  Then, a contradiction follows.
+  In other words, $\widetilde{F}_4$ cannot occur as a subgraph of a positive-definite graph.
 \end{lemma}
 
 \begin{proof}
-  $p|_{[5]}$は単射である．
-  よって，補題~\ref{lem:edge_product_ge_one}と補題~\ref{lem:edge_product_ge_zero}より以下が成り立つ：
+  The restriction $p|_{[5]}$ is injective.
+  Therefore, by Lemmas~\ref{lem:edge_product_ge_one} and \ref{lem:edge_product_ge_zero}, we have
   \begin{equation}
     1 \le C_{p(0), p(1)} C_{p(1), p(0)},\quad
     1 \le C_{p(1), p(2)} C_{p(2), p(1)},\quad
     1 \le C_{p(2), p(3)} C_{p(3), p(2)},\quad
     \forall i, j \in [m],\ 0 \le C_{ij} C_{ji}.
   \end{equation}
-  これらから，$f : \map{[5]}{[m]},\ f(i) = p(4 - i)$とすると，定理~\ref{thm:DynkinAux.posDef_of_le_prod}の前提条件を満たすことがわかる．
-  よって，$\widetilde{F}_2$を$C$に埋め込むと，定理~\ref{thm:DynkinAux.posDef_of_le_prod}より，$S(\widetilde{F}_2)$も正定値でなければならない．
-  しかし，これは定理~\ref{thm:CCartanMatrix.A_tilde_isNotPosDef}に矛盾する．
+  It follows that, by taking $f : \map{[5]}{[m]}$ with $f(i) = p(4 - i)$, the assumptions of Theorem~\ref{thm:DynkinAux.posDef_of_le_prod} are satisfied.
+  Hence, embedding $\widetilde{F}_4$ into $C$, Theorem~\ref{thm:DynkinAux.posDef_of_le_prod} implies that $S(\widetilde{F}_4)$ must also be positive definite.
+  However, this contradicts Theorem~\ref{thm:CartanMatrix.A_tilde_isNotPosDef}.
 \end{proof}
 
 \begin{lemma}
   \label{lem:DynkinAux.no_Ctilde}
   \lean{DynkinAux.no_Ctilde}
   \leanok
-  \uses{thm:DynkinAux.posDef_of_le_prod, lem:DynkinAux.C_tilde_prod_le, thm:CCartanMatrix.A_tilde_isNotPosDef}
-  $C \in \M_m(\Z)$とし，$C$はGCM，$S(C)$は正定値であるとする．
-  また，$k \in \Z_{\ge1},\ p : \map{\N}{[m]}$とし，以下をすべて満たすとする：
+  \uses{thm:DynkinAux.posDef_of_le_prod, lem:DynkinAux.C_tilde_prod_le, thm:CartanMatrix.A_tilde_isNotPosDef}
+  Let $C \in \M_m(\Z)$, and suppose that $C$ is a GCM and $S(C)$ is positive definite.
+  Also, let $k \in \Z_{\ge1},\ p : \map{\N}{[m]}$, and assume that all of the following conditions hold:
   \begin{gather}
     \forall a, b,\ (a < k + 3\ \land\ b < k + 3) \implies (p(a) = p(b) \implies a = b),\\
     \forall a,\ a + 1 < k + 3 \implies C_{p(a), p(a+1)} \ne 0,\\
     2 \le C_{p(0), p(1)} C_{p(1), p(0)},\quad
     2 \le C_{p(k+1), p(k+2)} C_{p(k+2), p(k+1)}.
   \end{gather}
-  このとき，矛盾が起こる．
-  すなわち，正定値グラフの部分グラフに$\widetilde{C}_n$はありえない．
+  Then, a contradiction follows.
+  In other words, $\widetilde{C}_n$ cannot occur as a subgraph of a positive-definite graph.
 \end{lemma}
 
 \begin{proof}
-  $f := p|_{[k+3]}$は単射である．
-  あとは，$x, y \in [k+3],\ x \ne y$に対し，
+  The restriction $f := p|_{[k+3]}$ is injective.
+  It remains to show that, for $x, y \in [k+3]$ with $x \ne y$,
   \begin{equation}
     (\widetilde{C}_{k+2})_{xy} (\widetilde{C}_{k+2})_{yx}
-    \le C_{p(x), p(y)} C_{p(y), p(x)}
+    \le C_{p(x), p(y)} C_{p(y), p(x)}.
   \end{equation}
-  が言えれば，定理~\ref{thm:DynkinAux.posDef_of_le_prod}の前提条件を満たすことがわかる．
-  これは，補題~\ref{lem:DynkinAux.C_tilde_prod_le}を用いて場合分けすれば示せる．
-  よって，$\widetilde{C}_{k+2}$を$C$に埋め込むと，定理~\ref{thm:DynkinAux.posDef_of_le_prod}より，$S(\widetilde{C}_{k+2})$も正定値でなければならない．
-  しかし，これは定理~\ref{thm:CCartanMatrix.A_tilde_isNotPosDef}に矛盾する．
+  This can be shown by a case analysis using Lemma~\ref{lem:DynkinAux.C_tilde_prod_le}.
+  Hence, the assumptions of Theorem~\ref{thm:DynkinAux.posDef_of_le_prod} are satisfied.
+  Therefore, embedding $\widetilde{C}_{k+2}$ into $C$, Theorem~\ref{thm:DynkinAux.posDef_of_le_prod} implies that $S(\widetilde{C}_{k+2})$ must also be positive definite.
+  However, this contradicts Theorem~\ref{thm:CartanMatrix.A_tilde_isNotPosDef}.
 \end{proof}
 
 \begin{lemma}
   \label{lem:DynkinAux.no_Btilde}
   \lean{DynkinAux.no_Btilde}
   \leanok
-  \uses{thm:DynkinAux.posDef_of_le_prod, thm:CCartanMatrix.A_tilde_isNotPosDef}
-  $C \in \M_m(\Z)$とし，$C$はGCM，$S(C)$は正定値であるとする．
-  また，$k \in \Z_{\ge1},\ p : \map{\N}{[m]}$とし，以下をすべて満たすとする：
+  \uses{thm:DynkinAux.posDef_of_le_prod, thm:CartanMatrix.A_tilde_isNotPosDef}
+  Let $C \in \M_m(\Z)$, and suppose that $C$ is a GCM and $S(C)$ is positive definite.
+  Also, let $k \in \Z_{\ge1},\ p : \map{\N}{[m]}$, and assume that all of the following conditions hold:
   \begin{gather}
     \forall a, b,\ (a < k + 4\ \land\ b < k + 4) \implies (p(a) = p(b) \implies a = b),\\
     \forall a,\ a + 1 < k + 3 \implies C_{p(a), p(a+1)} \ne 0,\\
-    C_{p(1), p(k+3) \ne 0},\quad
+    C_{p(1), p(k+3)} \ne 0,\quad
     2 \le C_{p(k+1), p(k+2)} C_{p(k+2), p(k+1)}.
   \end{gather}
-  このとき，矛盾が起こる．
-  すなわち，正定値グラフの部分グラフに$\widetilde{B}_n$はありえない．
+  Then, a contradiction follows.
+  In other words, $\widetilde{B}_n$ cannot occur as a subgraph of a positive-definite graph.
 \end{lemma}
 
 \begin{proof}
-  $q : \map{\N}{[m]}$を以下で定める：
+  Define $q : \map{\N}{[m]}$ as follows:
   \begin{equation}
     q(a) := \begin{cases}
       p(k + 4), & a = 1,\\
       p(a - 1), & \textrm{otherwise}.
     \end{cases}
   \end{equation}
-  すると，$f := q|_{[k+4]}$は単射である．
-  あとは，$x, y \in [k+4],\ x \ne y$に対し，
+  Then, the restriction $f := q|_{[k+4]}$ is injective.
+  It remains to show that, for $x, y \in [k+4]$ with $x \ne y$,
   \begin{equation}
     (\widetilde{B}_{k+3})_{xy} (\widetilde{B}_{k+3})_{yx}
-    \le C_{q(x), q(y)} C_{q(y), q(x)}
+    \le C_{q(x), q(y)} C_{q(y), q(x)}.
   \end{equation}
-  が言えれば，定理~\ref{thm:DynkinAux.posDef_of_le_prod}の前提条件を満たすことがわかる．
-  これは，補題~\ref{lem:DynkinAux.B_tilde_prod_le}を用いて場合分けすれば示せる．
-  よって，$\widetilde{B}_{k+3}$を$C$に埋め込むと，定理~\ref{thm:DynkinAux.posDef_of_le_prod}より，$S(\widetilde{B}_{k+3})$も正定値でなければならない．
-  しかし，これは定理~\ref{thm:CCartanMatrix.A_tilde_isNotPosDef}に矛盾する．
+  This can be shown by a case analysis using Lemma~\ref{lem:DynkinAux.B_tilde_prod_le}.
+  Hence, the assumptions of Theorem~\ref{thm:DynkinAux.posDef_of_le_prod} are satisfied.
+  Therefore, embedding $\widetilde{B}_{k+3}$ into $C$, Theorem~\ref{thm:DynkinAux.posDef_of_le_prod} implies that $S(\widetilde{B}_{k+3})$ must also be positive definite.
+  However, this contradicts Theorem~\ref{thm:CartanMatrix.A_tilde_isNotPosDef}.
 \end{proof}

@@ -1,18 +1,18 @@
-\subsection{Cartan行列}
+\subsection{Cartan Matrices}
 
 \filebox{
   Mathlib.LinearAlgebra.Matrix.Cartan.Basic,
   RootSystem.Cartan.Determinant
 }
 
-Cartan行列$A_n, B_n, \ldots, G_2$の行列式を求める．
-これらの定義はMathlibに存在する：
+We compute the determinants of the Cartan matrices $A_n, B_n, \ldots, G_2$.
+Their definitions are available in Mathlib:
 
 \begin{definition}
   \label{def:CartanMatrix.A}
   \lean{CartanMatrix.A}
   \leanok
-  Cartan行列$A_n \in \M_n(\Z)$を次のように定義する(例えば$A_n$)：
+  The Cartan matrix $A_n \in \M_n(\Z)$ is defined as follows (for example, $A_n$):
   \begin{equation}
     A_n = \begin{pmatrix}
       2  & -1 & 0  & 0  & \cdots & 0 \\
@@ -25,20 +25,23 @@ Cartan行列$A_n, B_n, \ldots, G_2$の行列式を求める．
   \end{equation}
 \end{definition}
 
-なお，各$A_n, \ldots, G_2$の定義と，それらから定まるCoxeter-Dynkin図形は付録にまとめてある．
-特に，$E_8$の$6, 7$次主小行列はそれぞれ$E_6, E_7$と一致する．
+The definitions of $A_n, \ldots, G_2$ and their corresponding Coxeter-Dynkin
+diagrams are collected in the appendix.
+In particular, the $6$-th and $7$-th leading principal submatrices of $E_8$
+coincide with $E_6$ and $E_7$, respectively.
 
 \begin{theorem}
   \label{thm:CartanMatrix.det_A}
   \lean{CartanMatrix.det_A}
   \leanok
   \uses{lem:CartanMatrix.ind_det, lem:CartanMatrix.A_leadingSubmatrix}
-  各Cartan行列$X_n\ (n \ne 0)$に対し，行列式は表~\ref{table:CartanMatrix.det_A}のようになる：
+  For each Cartan matrix $X_n$ with $n \ne 0$, its determinant is given in
+  Table~\ref{table:CartanMatrix.det_A}:
   \begin{table}[htbp]
     \centering
-    \caption{Cartan行列の行列式}
+    \caption{Determinants of Cartan matrices}
     \label{table:CartanMatrix.det_A}
-    \begin{tabular}{c|ccccccccc}
+    \begin{tabular}{c|ccccccc}
       $X_n$ & $A_n$ & $B_n$ & $C_n$ & $D_{n \ge 2}$ & $E_{n \ge 3}$ & $F_4$ & $G_2$ \\ \hline
       $\det X_n$ & $n+1$ & $2$ & $2$ & $4$ & $9-n$ & $1$ & $1$
     \end{tabular}
@@ -46,15 +49,21 @@ Cartan行列$A_n, B_n, \ldots, G_2$の行列式を求める．
 \end{theorem}
 
 \begin{proof}
-  図~\ref{fig:positive_definite_graph}を見ると，$X_n \in \{A_n, B_n, C_n, \rev D_n, E_5, \ldots, E_8, F_4, G_2\}$の頂点$n$は頂点$n-1$以外と繋がっていないことがわかる．
-  すなわち，$X_n = \ind((X_n)_{n-1}, a, b)$という形をしているから補題~\ref{lem:CartanMatrix.ind_det}が使える．
-  例として，$\det A_n$を求める．
+  From Figure~\ref{fig:positive_definite_graph}, we can see that the vertex $n$
+  of each $X_n \in \{A_n, B_n, C_n, \rev D_n, E_5, \ldots, E_8, F_4, G_2\}$
+  is connected only to the vertex $n-1$.
+  In other words, $X_n$ has the form
+  $X_n = \ind((X_n)_{n-1}, a, b)$, so Lemma~\ref{lem:CartanMatrix.ind_det}
+  can be applied.
+  As an example, we compute $\det A_n$.
 
-  $A_n$の$n-1, n-2$次主小行列はそれぞれ$A_{n-1}, A_{n-2}$であるから，$X = A_n,\ Y = A_{n-1},\ Z = A_{n-2},\ a = b = -1$とすれば補題~\ref{lem:CartanMatrix.ind_det}の仮定を満たす．
-  よって，
+  Since the $(n-1)$-st and $(n-2)$-nd leading principal submatrices of $A_n$
+  are $A_{n-1}$ and $A_{n-2}$, respectively, setting
+  $X = A_n,\ Y = A_{n-1},\ Z = A_{n-2},\ a = b = -1$
+  satisfies the assumptions of Lemma~\ref{lem:CartanMatrix.ind_det}.
+  Therefore,
   \begin{equation}
     \det A_n = 2 \det A_{n-1} - (-1) (-1) \det A_{n-2}
   \end{equation}
-  である．
-  これを解くと，$\det A_n = n - 1$が得られる．
+  Solving this recurrence relation gives $\det A_n = n + 1$.
 \end{proof}

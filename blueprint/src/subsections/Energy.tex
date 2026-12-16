@@ -1,26 +1,26 @@
-\subsection{枝の長さ1}
+\subsection{Branches of Length (I)}
 
 \filebox{
   RootSystem.Classification.Branch.Energy
 }
 
-$I = \{0, 1, \ldots, n-1\}$とする．
-今まで，隣接の定義を
+Let $I = \{0, 1, \ldots, n-1\}$.
+So far, we have defined adjacency by
 \begin{equation}
   i \sim j \iff C_{ij} \ne 0\ \land\ i \ne j
 \end{equation}
-としていたが(定義~\ref{def:neighborSet})，この節ではより一般に，任意の$i, j \in I$に関する命題$P(i, j)$に対し，
+(Definition~\ref{def:neighborSet}).
+In this section, however, we use a more general definition: for any proposition $P(i, j)$ concerning $i, j \in I$, we write
 \begin{equation}
-  i \sim j :\!\iff P(i, j)
+  i \sim j :\!\iff P(i, j).
 \end{equation}
-とする．
 
 \begin{definition}
   \label{def:reachIn}
   \lean{reachIn}
   \leanok
-  $S \subseteq I,\ w, z \in I$とする．
-  $w$から$z$へ$S$内のみを通って到達可能なとき，すなわち頂点列$w = v_0, v_1, \ldots, v_k = z$が存在して，$v_i \in S$かつ$v_i \sim v_{i+1}$を満たすとき，以下のように書く：
+  Let $S \subseteq I,\ w, z \in I$.
+  We say that $z$ is reachable from $w$ using only vertices in $S$, that is, if there exists a sequence of vertices $w = v_0, v_1, \ldots, v_k = z$ such that $v_i \in S$ and $v_i \sim v_{i+1}$, and denote this by
   \begin{equation}
     w \reach{S} z.
   \end{equation}
@@ -30,8 +30,8 @@ $I = \{0, 1, \ldots, n-1\}$とする．
   \label{def:compIn}
   \lean{compIn}
   \leanok
-  $S \subseteq I,\ w \in I$とする．
-  集合$C_S(w)$で，$S$内での$w$の連結成分を表す：
+  Let $S \subseteq I,\ w \in I$.
+  We denote the connected component of $w$ within $S$ by $C_S(w)$:
   \begin{equation}
     C_S(w) := \set{z \in S}{w \reach{S} z}.
   \end{equation}
@@ -42,8 +42,8 @@ $I = \{0, 1, \ldots, n-1\}$とする．
   \lean{reachIn_refl}
   \leanok
   \uses{}
-  $S \subseteq I,\ w \in S$とする．
-  このとき，以下が成り立つ：
+  Let $S \subseteq I,\ w \in S$.
+  Then, the following holds:
   \begin{equation}
     w \reach{S} w.
   \end{equation}
@@ -54,9 +54,9 @@ $I = \{0, 1, \ldots, n-1\}$とする．
   \lean{reachIn_symm}
   \leanok
   \uses{}
-  任意の$i, j \in I$に対し，$i \sim j$ならば$j \sim i$であるとする．
-  また，$S \subseteq I,\ w, z \in S$とする．
-  $w \reach{S} z$であるとき，以下が成り立つ：
+  Assume that, for any $i, j \in I$, if $i \sim j$, then $j \sim i$.
+  Also, let $S \subseteq I,\ w, z \in S$.
+  If $w \reach{S} z$, then the following holds:
   \begin{equation}
     z \reach{S} w.
   \end{equation}
@@ -67,8 +67,8 @@ $I = \{0, 1, \ldots, n-1\}$とする．
   \lean{reachIn_trans}
   \leanok
   \uses{}
-  $S \subseteq I,\ a, b, c \in S$とする．
-  $a \reach{S} b$かつ$b \reach{S} c$であるとき，以下が成り立つ：
+  Let $S \subseteq I,\ a, b, c \in S$.
+  If $a \reach{S} b$ and $b \reach{S} c$, then the following holds:
   \begin{equation}
     a \reach{S} c.
   \end{equation}
@@ -79,10 +79,10 @@ $I = \{0, 1, \ldots, n-1\}$とする．
   \lean{exists_components}
   \leanok
   \uses{lem:reachIn_refl, lem:reachIn_symm, lem:reachIn_trans}
-  任意の$i, j \in I$に対し，$i \sim j$ならば$j \sim i$であるとする．
-  有限グラフは連結成分に一意に分解される：
-  $S \subseteq I$とする．
-  このとき，$P \subseteq 2^I$で以下すべてを満たすものが存在する：
+  Assume that, for any $i, j \in I$, if $i \sim j$, then $j \sim i$.
+  The induced subgraph on $S$ has a unique decomposition into connected components.
+  Let $S \subseteq I$.
+  Then, there exists $P \subseteq 2^I$ satisfying all of the following conditions:
   \begin{enumerate}[label = (\arabic*)]
     \item $\forall C \in P,\ C \subseteq S$.
     \item $\forall C \in P,\ C \ne \emptyset$.
@@ -94,34 +94,41 @@ $I = \{0, 1, \ldots, n-1\}$とする．
 \end{lemma}
 
 \begin{proof}
-  以下の$P$が各条件を満たすことを示す：
+  We show that the following $P$ satisfies all the conditions:
   \begin{equation}
     P = \set{C_S(w)}{w \in S}.
   \end{equation}
   \begin{enumerate}[label = (\arabic*)]
-    \item $\forall w \in S,\ \forall c \in I$に対し，$c \in C_S(w) \implies c \in S$を示せばよい．
-    $C_S(w)$の定義より，$c \in S$であるから従う．
-    
-    \item $\forall w \in S,\ C_S(w) \ne \emptyset$を示せばよい．
-    $w \in S$であり，補題~\ref{lem:reachIn_refl}より$w \reach{S} w$であるから，$w \in C_S(w)$である．
-    よって，$C_S(w)$は空でない．
+    \item It suffices to show that, for all $w \in S$ and $c \in I$, $c \in C_S(w) \implies c \in S$.
+    This follows from the definition of $C_S(w)$, which gives $c \in S$.
 
-    \item $w \in S \iff w \in \displaystyle \bigcup_{C \in P} C \iff \exists a \in S \st w \in S \land a \reach{S} w$を示せばよい．
-    $a = w$とすれば，補題~\ref{lem:reachIn_refl}より従う．
+    \item It suffices to show that $C_S(w) \ne \emptyset$ for all $w \in S$.
+    Since $w \in S$, Lemma~\ref{lem:reachIn_refl} gives $w \reach{S} w$, and hence $w \in C_S(w)$.
+    Therefore, $C_S(w)$ is nonempty.
 
-    \item $a, b \in S,\ C_S(a) \ne C_S(b)$として$C_S(a) \cap C_S(b) = \emptyset$を示せばよい．
-    $c \in C_S(a) \cap C_S(b)$を満たす$c$があると仮定する．
-    すると，$a \reach{S} c,\ b \reach{S} c$であり，補題~\ref{lem:reachIn_symm}, \ref{lem:reachIn_trans}より$a \reach{S} b$である．
-    よって，任意の$x \in S$に対し，$a \reach{S} x \iff b \reach{S} x$が成り立ち，これは$C_S(a) = C_S(b)$を意味するので矛盾する．
+    \item It suffices to show that
+    $w \in S \iff w \in \displaystyle \bigcup_{C \in P} C \iff \exists a \in S \st w \in S \land a \reach{S} w$.
+    This follows from Lemma~\ref{lem:reachIn_refl} by taking $a = w$.
 
-    \item $a \in S,\ w \in C_S(a),\ z \in I$のとき，$z \in C_S(a) \iff (z \in S \land w \reach{S} z)$を示せばよい．
-    $C_S(a)$の定義より，$w \in S,\ a \reach{S} w$が成り立ち，示すべきことは$a \reach{S} z \iff w \reach{S} z$となる．
-    これは補題~\ref{lem:reachIn_symm}, \ref{lem:reachIn_trans}より成り立つ．
+    \item It suffices to show that $C_S(a) \cap C_S(b) = \emptyset$ whenever $a, b \in S$ and $C_S(a) \ne C_S(b)$.
+    Suppose that there exists $c$ such that $c \in C_S(a) \cap C_S(b)$.
+    Then, we have $a \reach{S} c$ and $b \reach{S} c$.
+    By Lemmas~\ref{lem:reachIn_symm} and \ref{lem:reachIn_trans}, it follows that $a \reach{S} b$.
+    Hence, for every $x \in S$, we have $a \reach{S} x \iff b \reach{S} x$.
+    This implies that $C_S(a) = C_S(b)$, which is a contradiction.
 
-    \item $a \in S,\ w \in C_S(a),\ z \in S$のとき，$w \sim z \implies z \in C_S(a)$を示せばよい．
-    $C_S(a)$の定義より，$w \in S,\ a \reach{S} w$が成り立ち，示すべきことは$w \sim z \implies (z \in S \land a \reach{S} z)$となる．
-    $w$と$z$は$S$内で隣接しているから，$w \reach{S} z$である．
-    よって，補題~\ref{lem:reachIn_trans}より成り立つ．
+    \item Let $a \in S,\ w \in C_S(a),\ z \in I$.
+    It suffices to show that $z \in C_S(a) \iff (z \in S \land w \reach{S} z)$.
+    By the definition of $C_S(a)$, we have $w \in S$ and $a \reach{S} w$.
+    Thus, it suffices to show that $a \reach{S} z \iff w \reach{S} z$.
+    This follows from Lemmas~\ref{lem:reachIn_symm} and \ref{lem:reachIn_trans}.
+
+    \item Let $a \in S,\ w \in C_S(a),\ z \in S$.
+    It suffices to show that $w \sim z \implies z \in C_S(a)$.
+    By the definition of $C_S(a)$, we have $w \in S$ and $a \reach{S} w$.
+    Thus, it suffices to show that $w \sim z \implies (z \in S \land a \reach{S} z)$.
+    Since $w$ and $z$ are adjacent within $S$, we have $w \reach{S} z$.
+    Hence, the desired result follows from Lemma~\ref{lem:reachIn_trans}.
   \end{enumerate}
 \end{proof}
 
@@ -130,26 +137,26 @@ $I = \{0, 1, \ldots, n-1\}$とする．
   \lean{reachIn_confine}
   \leanok
   \uses{}
-  $S \subseteq I,\ w, z \in I$とし，$w \reach{S} z$とする．
-  このとき，以下が成り立つ：
+  Let $S \subseteq I,\ w, z \in I$, and suppose that $w \reach{S} z$.
+  Then, the following holds:
   \begin{equation}
     w \reach{C_S(w)} z.
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  $w$から$z$への道の長さに関する帰納法による．
+  We use induction on the length of a path from $w$ to $z$.
 
-  $z = w$のとき，$w \reach{C_S(w)} w$はよい．
+  The case $z = w$ is immediate, since $w \reach{C_S(w)} w$.
 
-  $z = b$までは正しいとする．
-  $w \reach{S} b,\ b, c \in S,\ b \sim c$とする．
-  $w \reach{C_S(w)} b$のとき，$w \reach{C_S(w)} c$を示せばよい．
-  $b \in S,\ w \reach{S} b$であるから$b \in C_S(w)$である．
-  また，$b$と$c$は$S$内で隣接しているから$b \reach{S} c$である．
-  よって，$w \reach{S} c$であるから，$c \in S$と合わせて$c \in C_S(w)$がわかる．
-  したがって，$b$と$c$は$C_S(w)$内で隣接しているから$b \reach{C_S(w)} c$である．
-  帰納法の仮定と合わせれば，$w \reach{C_S(w)} c$が得られる．
+  Suppose that the claim holds up to $z = b$.
+  Let $w \reach{S} b,\ b, c \in S,\ b \sim c$.
+  It suffices to show that $w \reach{C_S(w)} c$ assuming $w \reach{C_S(w)} b$.
+  Since $b \in S$ and $w \reach{S} b$, we have $b \in C_S(w)$.
+  Moreover, since $b$ and $c$ are adjacent within $S$, we have $b \reach{S} c$.
+  Thus, $w \reach{S} c$, and together with $c \in S$, this gives $c \in C_S(w)$.
+  Therefore, since $b$ and $c$ are adjacent within $C_S(w)$, we have $b \reach{C_S(w)} c$.
+  Combining this with the induction hypothesis gives $w \reach{C_S(w)} c$.
 \end{proof}
 
 \begin{lemma}
@@ -157,34 +164,34 @@ $I = \{0, 1, \ldots, n-1\}$とする．
   \lean{exists_first_neighbor}
   \leanok
   \uses{}
-  $K \subset I,\ r, w \in I,\ w \ne r$とし，$r \reach{K} w$とする．
-  このとき，$z \in I$で以下をすべて満たすものが存在する：
+  Let $K \subset I,\ r, w \in I,\ w \ne r$, and suppose that $r \reach{K} w$.
+  Then, there exists $z \in I$ satisfying all of the following:
   \begin{equation}
     r \sim z,\quad z \in K \setminus\{r\},\quad z \reach{K \setminus \{r\}} w.
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  $r$から$w$への道の長さに関する帰納法による．
+  We use induction on the length of a path from $r$ to $w$.
 
-  $w = r$のとき，$r \ne r$となり矛盾するから起こり得ない．
+  The case $w = r$ cannot occur, since it would contradict $w \ne r$.
 
-  $w = b$までは正しいとする．
-  $r \reach{K} b,\ b, c \in K,\ b \sim c$とする．
-  $b \ne r$ならば，以下を満たす$z \in I$が存在するとする：
+  Suppose that the claim holds up to $w = b$.
+  Let $r \reach{K} b,\ b, c \in K,\ b \sim c$.
+  If $b \ne r$, suppose that there exists $z \in I$ satisfying
   \begin{equation}
     r \sim z,\quad z \in K \setminus\{r\},\quad z \reach{K \setminus \{r\}} b.
   \end{equation}
-  このとき，$c \ne r$ならば，以下を満たす$z'$が存在することを示せばよい：
+  Then, if $c \ne r$, it suffices to show that there exists $z'$ satisfying
   \begin{equation}
     r \sim z',\quad z' \in K \setminus\{r\},\quad z' \reach{K \setminus \{r\}} c.
   \end{equation}
-  
-  $b = r$のとき，$z' = c$とすればよい．
-  
-  $b \ne r$のとき，$z' = z$とすればよい．
-  $b, c \in K \setminus \{r\}$であるから，$b$と$c$は$K \setminus \{r\}$内で隣接している．
-  よって，$b \reach{K \setminus \{r\}} c$であるから$z \reach{K \setminus \{r\}} c$がわかる．
+
+  If $b = r$, we can take $z' = c$.
+
+  If $b \ne r$, we can take $z' = z$.
+  Since $b, c \in K \setminus \{r\}$, the vertices $b$ and $c$ are adjacent within $K \setminus \{r\}$.
+  Hence, $b \reach{K \setminus \{r\}} c$, and it follows that $z \reach{K \setminus \{r\}} c$.
 \end{proof}
 
 \begin{lemma}
@@ -192,17 +199,18 @@ $I = \{0, 1, \ldots, n-1\}$とする．
   \lean{combined_sq_sum}
   \leanok
   \uses{}
-  $P \subseteq 2 ^ I,\ S \subseteq I$とし，$S = \displaystyle \bigsqcup_{C \in P} C$であるとする．
-  また，$r \in I \setminus S,\ K := \{r\} \cup S = \{r\} \sqcup S$とする．
-  さらに，$a \in \R,\ f_C : \map{I}{\R}$とし，$g : \map{I}{\R}$を以下で定める：
+  Let $P \subseteq 2 ^ I,\ S \subseteq I$, and suppose that
+  $S = \displaystyle \bigsqcup_{C \in P} C$.
+  Also, let $r \in I \setminus S,\ K := \{r\} \cup S = \{r\} \sqcup S$.
+  Furthermore, let $a \in \R,\ f_C : \map{I}{\R}$, and define $g : \map{I}{\R}$ by
   \begin{equation}
     g(i) = \begin{cases}
       a, & i = r,\\
       \displaystyle \sum_{C \in P} \bm{1}_{i \in C}\ f_C(i), & \text{otherwise}.
     \end{cases}
   \end{equation}
-  ただし，$\bm{1}_{P}$は命題$P$が正のとき1，そうでないとき0である．
-  このとき，以下が成り立つ：
+  Here, $\bm{1}_{P}$ is $1$ when the proposition $P$ is true, and $0$ otherwise.
+  Then, the following holds:
   \begin{equation}
     \sum_{i \in K} g(i) ^ 2
     = a ^ 2 + \sum_{C \in P} \sum_{i \in C} f_C(i) ^ 2.
@@ -210,7 +218,7 @@ $I = \{0, 1, \ldots, n-1\}$とする．
 \end{lemma}
 
 \begin{proof}
-  $\sum$を分解する：
+  Decompose the sum:
   \begin{align}
     \sum_{i \in K} g(i) ^ 2
     &= \sum_{i \in \{r\} \sqcup \left( \bigsqcup_{C \in P} C \right)} g(i) ^ 2 \\
@@ -218,17 +226,16 @@ $I = \{0, 1, \ldots, n-1\}$とする．
     &= a ^ 2 + \sum_{i \in \bigsqcup_{C \in P} C} g(i) ^ 2 \\
     &= a ^ 2 + \sum_{C \in P} \sum_{i \in C} g(i) ^ 2.
   \end{align}
-  よって，$C \in P,\ i \in C$を固定して，$g(i) = f_C(i)$を示せばよい．
-  $i \in C \subseteq S$より$i \ne r$である．
-  したがって，
+  Thus, fixing $C \in P,\ i \in C$, it suffices to show that $g(i) = f_C(i)$.
+  Since $i \in C \subseteq S$, we have $i \ne r$.
+  Therefore, it suffices to show that
   \begin{equation}
     g(i)
     = \displaystyle \sum_{C \in P} \bm{1}_{i \in C}\ f_C(i)
-    = f_C(i)
+    = f_C(i).
   \end{equation}
-  を示せばよい．
-  今，$P$の元たちは互いに素であるから，$i \in C$を満たす$C \in P$は1つしかない．
-  よって，$g(i) = f_C(i)$が成り立つ．
+  Since the elements of $P$ are pairwise disjoint, there is at most one $C \in P$ such that $i \in C$.
+  Hence, $g(i) = f_C(i)$ holds.
 \end{proof}
 
 \begin{lemma}
@@ -236,23 +243,24 @@ $I = \{0, 1, \ldots, n-1\}$とする．
   \lean{combined_cross_sum}
   \leanok
   \uses{}
-  任意の$i, j \in I$に対し，$i \sim j$ならば$j \sim i$，かつ$i \not\sim i$であるとする．
-  $P \subseteq 2 ^ I,\ S \subseteq I$とし，$S = \displaystyle \bigsqcup_{C \in P} C$であるとする．
-  また，$r \in I \setminus S,\ K := \{r\} \cup S = \{r\} \sqcup S$とする．
-  さらに，$a \in \R,\ f_C : \map{I}{\R}$とし，$g : \map{I}{\R}$を以下で定める：
+  Assume that, for any $i, j \in I$, if $i \sim j$, then $j \sim i$, and that $i \not\sim i$.
+  Let $P \subseteq 2 ^ I,\ S \subseteq I$, and suppose that
+  $S = \displaystyle \bigsqcup_{C \in P} C$.
+  Also, let $r \in I \setminus S,\ K := \{r\} \cup S = \{r\} \sqcup S$.
+  Furthermore, let $a \in \R,\ f_C : \map{I}{\R}$, and define $g : \map{I}{\R}$ by
   \begin{equation}
     g(i) = \begin{cases}
       a, & i = r,\\
       \displaystyle \sum_{C \in P} \bm{1}_{i \in C}\ f_C(i), & \text{otherwise}.
     \end{cases}
   \end{equation}
-  ただし，$\bm{1}_{P}$は命題$P$が正のとき1，そうでないとき0である．
-  加えて，以下を仮定する：
+  Here, $\bm{1}_{P}$ is $1$ when the proposition $P$ is true, and $0$ otherwise.
+  In addition, assume the following:
   \begin{enumerate}[label = (\roman*)]
     \item $\forall C \in P,\ \forall i \in I,\ i \notin C \implies f_C(i) = 0$.
     \item $\forall C \in P,\ \forall i \in C,\ \forall j \in S,\ i \sim j \implies j \in C$.
   \end{enumerate}
-  このとき，以下が成り立つ：
+  Then, the following holds:
   \begin{equation} \label{eq:combined_cross_sum_statement}
     \sum_{i \in K} \sum_{j \in K} \bm{1}_{i \sim j}\ g(i) g(j)
     = \sum_{C \in P} \sum_{i \in C} \sum_{j \in C} \bm{1}_{i \sim j}\ f_C(i) f_C(j)
@@ -261,7 +269,7 @@ $I = \{0, 1, \ldots, n-1\}$とする．
 \end{lemma}
 
 \begin{proof}
-  まず，以下を示す：
+  First, we show the following:
   \begin{equation} \label{eq:combined_cross_sum_expanded}
     \begin{split}
       \sum_{i \in K} \sum_{j \in K} \bm{1}_{i \sim j}\ g(i) g(j)
@@ -269,71 +277,72 @@ $I = \{0, 1, \ldots, n-1\}$とする．
         &+ 2 a \sum_{i \in S} \bm{1}_{r \sim i} \left( \sum_{C \in P} \bm{1}_{i \in C}\ f_C(i) \right).
     \end{split}
   \end{equation}
-  $K = \{r\} \sqcup S$より
+  Since $K = \{r\} \sqcup S$, we have
   \begin{equation}
     \sum_{i \in K} \sum_{j \in K}
-    = \sum_{i \in S} \sum_{j \in S} + \sum_{i = r} \sum_{j \in S} + \sum_{i \in S} \sum_{j = r} + \sum_{i = r} \sum_{j = r}
+    = \sum_{i \in S} \sum_{j \in S} + \sum_{i = r} \sum_{j \in S} + \sum_{i \in S} \sum_{j = r} + \sum_{i = r} \sum_{j = r}.
   \end{equation}
-  となる．
-  しかし，$r \not\sim r$であるから，最後の$\sum_{i = r} \sum_{j = r}$は$0$である($\bm{1}_{r \sim r} = 0$)．
-  よって，$\sum_{i = r} \sum_{j \in S}$と$\sum_{i \in S} \sum_{j = r}$をまとめれば成り立つ．
+  However, since $r \not\sim r$, the last term $\sum_{i = r} \sum_{j = r}$ is $0$ ($\bm{1}_{r \sim r} = 0$).
+  Therefore, combining $\sum_{i = r} \sum_{j \in S}$ and $\sum_{i \in S} \sum_{j = r}$ gives the desired equality.
 
-  式\eqref{eq:combined_cross_sum_statement}と式\eqref{eq:combined_cross_sum_expanded}の右辺の各項が等しいことを示す．
+  We show that the corresponding terms on the right-hand sides of
+  Equation~\eqref{eq:combined_cross_sum_statement} and
+  Equation~\eqref{eq:combined_cross_sum_expanded} are equal.
 
-  1項目たちが等しいことを示す．
-  まず，以下を示す：
+  First, we show that the first terms are equal.
+  To this end, we first show the following:
   \begin{equation}
     \sum_{i \in S} \sum_{j \in S} \bm{1}_{i \sim j} \left( \sum_{C \in P} \bm{1}_{i \in C}\ f_C(i) \sum_{D \in P} \bm{1}_{j \in D}\ f_D(j) \right)
     = \sum_{C \in P} \sum_{i \in C} \sum_{j \in C} \bm{1}_{i \sim j} \left( \sum_{D \in P} \bm{1}_{i \in D}\ f_D(i) \sum_{E \in P} \bm{1}_{j \in E}\ f_E(j) \right).
   \end{equation}
-  $S = \displaystyle \bigsqcup_{C \in P} C$より
+  Since $S = \displaystyle \bigsqcup_{C \in P} C$, we have
   \begin{equation}
     \sum_{i \in S} \sum_{j \in S}
     = \sum_{i \in \bigsqcup_{C \in P} C} \sum_{j \in S}
-    = \sum_{C \in P} \sum_{i \in C} \sum_{j \in S}
+    = \sum_{C \in P} \sum_{i \in C} \sum_{j \in S}.
   \end{equation}
-  であるから，$C \in P,\ i \in C$を固定して，
+  Hence, fixing $C \in P,\ i \in C$, it suffices to show that
   \begin{equation}
     \sum_{j \in S} \bm{1}_{i \sim j} \left( \sum_{C \in P} \bm{1}_{i \in C}\ f_C(i) \sum_{D \in P} \bm{1}_{j \in D}\ f_D(j) \right)
-    = \sum_{j \in C} \bm{1}_{i \sim j} \left( \sum_{D \in P} \bm{1}_{i \in D}\ f_D(i) \sum_{E \in P} \bm{1}_{j \in E}\ f_E(j) \right)
+    = \sum_{j \in C} \bm{1}_{i \sim j} \left( \sum_{D \in P} \bm{1}_{i \in D}\ f_D(i) \sum_{E \in P} \bm{1}_{j \in E}\ f_E(j) \right).
   \end{equation}
-  を示せばよい．
-  $C \subseteq S$であり，$k \in S \setminus C$に対しては，補題の仮定より$f_C(k) = 0$であるので，$\sum_{j \in S}$の中身は$0$である．
-  よって，$\sum_{j \in S} = \sum_{j \in C}$が成り立つ．
-  したがって，あと示すべきは以下である：
+  Since $C \subseteq S$, and by the assumption of the lemma, $f_C(k) = 0$ for every $k \in S \setminus C$, the summand on the left-hand side is $0$ for such $k$.
+  Hence, the sums over $j \in S$ and $j \in C$ have the same value.
+  Thus, it remains to show the following:
   \begin{equation}
     \sum_{C \in P} \sum_{i \in C} \sum_{j \in C} \bm{1}_{i \sim j}\ f_C(i) f_C(j)
     = \sum_{C \in P} \sum_{i \in C} \sum_{j \in C} \bm{1}_{i \sim j} \left( \sum_{D \in P} \bm{1}_{i \in D}\ f_D(i) \sum_{E \in P} \bm{1}_{j \in E}\ f_E(j) \right).
   \end{equation}
-  中身が等しいことを示せばよい．
-  そのためには，
+  It suffices to show that the summands are equal.
+  For this, it suffices to show that
   \begin{equation}
     f_C(i)
     = \sum_{D \in P} \bm{1}_{i \in D}\ f_D(i)
   \end{equation}
-  を示せばよい($E$についても同様)．
+  (and similarly for $E$).
+  We decompose the sum as follows:
   \begin{equation}
     \sum_{D \in P} \bm{1}_{i \in D}\ f_D(i)
-    = \bm{1}_{i \in C}\ f_C(i) + \sum_{D \in P \setminus \{C\}} \bm{1}_{i \in D}\ f_D(i)
+    = \bm{1}_{i \in C}\ f_C(i) + \sum_{D \in P \setminus \{C\}} \bm{1}_{i \in D}\ f_D(i).
   \end{equation}
-  と分ける．
-  今，$i \in C$であるから，右辺の2項目は消えて成り立つ．
+  Since $i \in C$, the second term on the right-hand side vanishes, and the desired equality follows.
 
-  式\eqref{eq:combined_cross_sum_statement}と式\eqref{eq:combined_cross_sum_expanded}の右辺の2項目たちが等しいことを示す．
+  Next, we show that the second terms on the right-hand sides of
+  Equation~\eqref{eq:combined_cross_sum_statement} and
+  Equation~\eqref{eq:combined_cross_sum_expanded} are equal.
+  It suffices to show that
   \begin{equation}
     \sum_{C \in P} \sum_{i \in C} \bm{1}_{r \sim i}\ f_C(i)
-    = \sum_{i \in S} \bm{1}_{r \sim i} \left( \sum_{C \in P} \bm{1}_{i \in C}\ f_C(i) \right)
+    = \sum_{i \in S} \bm{1}_{r \sim i} \left( \sum_{C \in P} \bm{1}_{i \in C}\ f_C(i) \right).
   \end{equation}
-  を示せばよい．
-  本質は$\sum_{C \in P}$と$\sum_{i \in C}$の順序を入れ替えることである．
-  Leanでは，
+  The essential step is to interchange the order of $\sum_{C \in P}$ and $\sum_{i \in C}$.
+  In Lean, this is done by first rewriting the sums as sums over pairs and then interchanging their order, as follows:
   \begin{equation}
     \sum_{C \in P} \sum_{i \in C}
     = \sum_{\substack{(C, i) \\ i \in C}}
     = \sum_{\substack{(i, C) \\ i \in C}}
-    = \sum_{i \in S} \sum_{\substack{C \in P \\ i \in C}}
+    = \sum_{i \in S} \sum_{\substack{C \in P \\ i \in C}}.
   \end{equation}
-  のように，組み合わせに変換してから順序を入れ替えることで，$\sum_{C \in P}$と$\sum_{i \in C}$の順序を入れ替えている．
 \end{proof}
 
 \begin{lemma}
@@ -341,15 +350,15 @@ $I = \{0, 1, \ldots, n-1\}$とする．
   \lean{energy_scalar}
   \leanok
   \uses{}
-  $N \in \N$とし，$2 \le N$とする．
-  また，$I$を添字集合，$P \subseteq I,\ t : \map{I}{\N},\ Sq, Ad, R : \map{I}{\R}$とする．
-  さらに，以下が成り立つとする：
+  Let $N \in \N$ and assume that $2 \le N$.
+  Also, let $I$ be an index set, $P \subseteq I,\ t : \map{I}{\N},\ Sq, Ad, R : \map{I}{\R}$.
+  Furthermore, assume the following:
   \begin{enumerate}[label = (\roman*)]
     \item $\displaystyle \sum_{C \in P} t(C) = N - 1.$
     \item $\forall C \in P,\ -\left(\dfrac{t(C)}{t(C) + 1}\right) \le Ad(C) - 2 Sq(C).$
     \item $\forall C \in P,\ \dfrac{t(C)}{t(C) + 1} \le R(C).$
   \end{enumerate}
-  このとき，以下が成り立つ：
+  Then, the following holds:
   \begin{equation}
     \begin{split}
       \frac{N}{N + 1}
@@ -361,7 +370,7 @@ $I = \{0, 1, \ldots, n-1\}$とする．
 \end{lemma}
 
 \begin{proof}
-  仮定から次が成り立つ：
+  The assumptions give the following inequality:
   \begin{equation}
     \begin{split}
       &\sum_{C \in P} \left( \frac{t(C) + 1}{N + 1} \right) ^ 2 (Ad(C) - 2 Sq(C))
@@ -370,19 +379,17 @@ $I = \{0, 1, \ldots, n-1\}$とする．
       + 2 \frac{N}{N + 1} \sum_{C \in P} \frac{t(C) + 1}{N + 1} \frac{t(C)}{t(C) + 1}.
     \end{split}
   \end{equation}
-  この不等式の右辺を整理すると，
+  Simplifying the right-hand side of this inequality gives
   \begin{equation}
-    \frac{2 N \sum_{C \in P} t(C) - \sum_{C \in P} t(C) ^ 2 - \sum_{C \in P} t(C)}{(N + 1) ^ 2}
+    \frac{2 N \sum_{C \in P} t(C) - \sum_{C \in P} t(C) ^ 2 - \sum_{C \in P} t(C)}{(N + 1) ^ 2}.
   \end{equation}
-  となる．
-  また，任意の$i$に対し，$0 \le t(i)$であるから，
+  Also, since $0 \le t(i)$ for every $i \in P$, we have
   \begin{align}
     t(i) &\le \sum_{C \in P} t(C) \\
     t(i) ^ 2&\le t(i) \sum_{C \in P} t(C) \\
-    \sum_{C \in P} t(C) ^ 2 &\le \left( \sum_{C \in P} t(C) \right) ^ 2
+    \sum_{C \in P} t(C) ^ 2 &\le \left( \sum_{C \in P} t(C) \right) ^ 2.
   \end{align}
-  である．
-  あとは，この不等式を用いて$\sum_{C \in P} t(C) ^ 2$を消して，$\sum_{C \in P} t(C) = N - 1$を代入すればよい．
+  It remains to use this inequality to eliminate $\sum_{C \in P} t(C) ^ 2$ and substitute $\sum_{C \in P} t(C) = N - 1$.
 \end{proof}
 
 \begin{lemma}
@@ -390,10 +397,10 @@ $I = \{0, 1, \ldots, n-1\}$とする．
   \lean{branch_energy_strong}
   \leanok
   \uses{lem:exists_components, lem:exists_first_neighbor, lem:energy_scalar, lem:combined_sq_sum, lem:combined_cross_sum}
-  任意の$i, j \in I$に対し，$i \sim j$ならば$j \sim i$，かつ$i \not\sim i$であるとする．
-  $K \subseteq I,\ r \in K$とする．
-  また，任意の$w \in K$に対し，$r \reach{K} w$とする．
-  このとき，$y := \transpose{(y_0, \ldots, y_{n-1})} \in \R^n$で以下を満たすものが存在する：
+  Assume that, for any $i, j \in I$, if $i \sim j$, then $j \sim i$, and that $i \not\sim i$.
+  Let $K \subseteq I,\ r \in K$.
+  Also, assume that $r \reach{K} w$ for every $w \in K$.
+  Then, there exists $y := \transpose{(y_0, \ldots, y_{n-1})} \in \R^n$ satisfying all of the following:
   \begin{enumerate}[label = (y\arabic*)]
     \item $\forall i \in I,\ 0 \le y_i$. \label{enum:y1}
     \item $\forall i \in I,\ i \notin K \implies y_i = 0$. \label{enum:y2}
@@ -403,21 +410,21 @@ $I = \{0, 1, \ldots, n-1\}$とする．
 \end{lemma}
 
 \begin{proof}
-  $N := \# K$に関する帰納法で示す．
+  We prove the claim by induction on $N := \# K$.
   
-  $N = 0$のとき，$r \in K$に矛盾するから良い．
+  If $N = 0$, this contradicts $r \in K$, so the claim holds.
 
-  $N = 1$のとき，
+  If $N = 1$, define
   \begin{equation}
     y_i = \begin{cases}
       \dfrac{1}{2}, & i = r,\\
       0, & \text{otherwise}.
     \end{cases}
   \end{equation}
-  とおくと，条件を満たす．
+  Then, all the conditions are satisfied.
 
-  $N - 1$までは正しいとする．
-  補題~\ref{lem:exists_components}より，$K \setminus \{r\}$は以下を満たす連結成分$P \subseteq 2 ^ I$に分解される：
+  Suppose that the claim holds up to $N - 1$.
+  By Lemma~\ref{lem:exists_components}, the set $K \setminus \{r\}$ can be decomposed into connected components $P \subseteq 2 ^ I$ satisfying the following:
   \begin{enumerate}[label = (p\arabic*)]
     \item $\forall C \in P,\ C \subseteq K \setminus \{r\}$. \label{enum:p1}
     \item $\forall C \in P,\ C \ne \emptyset$. \label{enum:p2}
@@ -427,12 +434,15 @@ $I = \{0, 1, \ldots, n-1\}$とする．
     \item $\forall C \in P,\ \forall w \in C,\ \forall z \in K \setminus \{r\},\ w \sim z \implies z \in C$. \label{enum:p6}
   \end{enumerate}
   
-  各連結成分$C \in P$に対し，$r_C \in C$で$r \sim r_C$となるものが取れる．
-  なぜなら，\ref{enum:p2}, \ref{enum:p1}より，$w \in C \subseteq K$が取れるから，補題の仮定より$r \reach{K} w$である．
-  ここで，補題~\ref{lem:exists_first_neighbor}より，$z \in I$で$r \sim z,\ z \in K \setminus \{r\},\ z \reach{K \setminus \{r\}} w$を満たすものが存在する．
-  よって，\ref{enum:p5}より$z \in C$であるから，$r_C := z$とおくとよい．
+  For each connected component $C \in P$, we can choose $r_C \in C$ such that $r \sim r_C$.
+  Indeed, by \ref{enum:p2} and \ref{enum:p1}, we can choose $w \in C \subseteq K$.
+  By the assumption of the lemma, we have $r \reach{K} w$.
+  By Lemma~\ref{lem:exists_first_neighbor}, there exists $z \in I$ such that
+  $r \sim z,\ z \in K \setminus \{r\},\ z \reach{K \setminus \{r\}} w$.
+  Hence, by \ref{enum:p5}, we have $z \in C$.
+  Thus, we can take $r_C := z$.
 
-  $\# C < N$であるから，帰納法の仮定より，各連結成分$C \in P$に対し，$y_C \in \R^n$で次を満たすものが存在する：
+  Since $\# C < N$, the induction hypothesis gives, for each connected component $C \in P$, an element $y_C \in \R^n$ satisfying the following:
   \begin{enumerate}[label = (i\arabic*)]
     \item $\forall i \in I,\ 0 \le (y_C)_i$. \label{enum:i1}
     \item $\forall i \in I,\ i \notin C \implies (y_C)_i = 0$. \label{enum:i2}
@@ -440,32 +450,33 @@ $I = \{0, 1, \ldots, n-1\}$とする．
     \item $\displaystyle \frac{\# C}{\# C + 1} \le 2 (y_C)_{r_C} - 2 \sum_{i \in C} (y_C)_i ^ 2 + \sum_{i \in C} \sum_{j \in C} \bm{1}_{i \sim j}\ (y_C)_i (y_C)_j$. \label{enum:i4}
   \end{enumerate}
 
+  Define
   \begin{equation}
     y_i = \begin{cases}
       \dfrac{N}{N + 1}, & i = r,\\
       \displaystyle \sum_{C \in P} \bm{1}_{i \in C} \frac{\# C + 1}{N + 1} (y_C)_i, & \text{otherwise}.
     \end{cases}
   \end{equation}
-  とする．
-  この$y$が\ref{enum:y1}から\ref{enum:y4}を満たすことを示す．
+  We show that this $y$ satisfies \ref{enum:y1} through \ref{enum:y4}.
 
-  \ref{enum:y1} $i = r$の場合はよい．
-  そうでない場合も，$\sum$の中身は非負であるから，$0 \le y_i$である．
+  \ref{enum:y1} The case $i = r$ is immediate.
+  Otherwise, every summand is nonnegative, and hence $0 \le y_i$.
 
-  \ref{enum:y2} $i \notin K$とする．
-  $i = r$のとき，$r \in K$に矛盾するから，$i \ne r$である．
-  \ref{enum:p1}より，$i \notin C$であるから，$\sum$の中身はすべて$0$である．
-  よって，$y_i = 0$である．
+  \ref{enum:y2} Let $i \notin K$.
+  If $i = r$, this contradicts $r \in K$, so $i \ne r$.
+  By \ref{enum:p1}, we have $i \notin C$.
+  Hence, every summand in the sum is $0$.
+  Therefore, $y_i = 0$.
 
-  \ref{enum:y3} 定義より明らかである．
+  \ref{enum:y3} This follows immediately from the definition.
 
-  \ref{enum:y4} 補題~\ref{lem:energy_scalar}を
+  \ref{enum:y4} Apply Lemma~\ref{lem:energy_scalar} with
   \begin{alignat}{2}
     t(C) &:= \# C, & Sq(C) &:= \sum_{i \in C} (y_C)_i ^ 2, \\
     Ad(C) &:= \sum_{i \in C} \sum_{j \in C} \bm{1}_{i \sim j}\ (y_C)_i (y_C)_j,\qquad & R(C) &:= \sum_{i \in C} \bm{1}_{r \sim i}\ (y_C)_i
   \end{alignat}
-  として適用する(前提条件は後で確かめる)．
-  すると，以下を示せば十分である：
+  (we will verify its assumptions later).
+  Then, it suffices to show the following:
   \begin{equation} \label{eq:y4_ETS}
     \begin{split}
       & 2 y_r - 2 \sum_{i \in K} y_i ^ 2 \\
@@ -476,46 +487,45 @@ $I = \{0, 1, \ldots, n-1\}$とする．
     \end{split}
   \end{equation}
   
-  式~\eqref{eq:y4_ETS}の両辺の前2項同士が等しいこと，すなわち次を示す：
+  We show that the first two terms on each side of Equation~\eqref{eq:y4_ETS} are equal, that is, we show the following:
   \begin{equation}
     2 y_r - 2 \sum_{i \in K} y_i ^ 2
     = 2 \frac{N}{N + 1} - 2 \left[ \left( \frac{N}{N + 1} \right) ^ 2 + \sum_{C \in P} \left( \frac{t(C) + 1}{N + 1} \right) ^ 2 Sq(C) \right].
   \end{equation}
-  補題~\ref{lem:combined_sq_sum}を
+  Apply Lemma~\ref{lem:combined_sq_sum} with
   \begin{gather}
     P := P,\quad S := K \setminus \{r\},\quad K := K,\quad r := r,\quad a = \frac{N}{N + 1}, \\
     f_C(i) := \frac{\# C + 1}{N + 1} (y_C)_i
   \end{gather}
-  として適用する(前提条件は後で確かめる)．
-  すると，$g(i) = y_i$であり，次を得る：
+  (we will verify its assumptions later).
+  Then, since $g(i) = y_i$, we obtain
   \begin{equation}
     \sum_{i \in K} y_i ^ 2
     = \left( \frac{N}{N + 1} \right) ^ 2 + \sum_{C \in P} \sum_{i \in C} \left( \frac{\# C + 1}{N + 1} (y_C)_i \right) ^ 2.
   \end{equation}
-  よって，あと示すべきは
+  Thus, it remains to show that
   \begin{equation}
     \sum_{C \in P} \left( \frac{t(C) + 1}{N + 1} \right) ^ 2 Sq(C)
-    = \sum_{C \in P} \sum_{i \in C} \left( \frac{\# C + 1}{N + 1} (y_C)_i \right) ^ 2
+    = \sum_{C \in P} \sum_{i \in C} \left( \frac{\# C + 1}{N + 1} (y_C)_i \right) ^ 2.
   \end{equation}
-  である．
-  これは，$Sq(C)$を代入すればわかる．
-  補題~\ref{lem:combined_sq_sum}の前提条件を確かめる．
-  $r \in I \setminus S$は明らかである．
-  $K = \{r\} \cup S$も明らかである．
-  $S = \displaystyle \bigsqcup_{C \in P} C$は\ref{enum:p3}, \ref{enum:p4}からわかる．
+  This follows by substituting the definition of $Sq(C)$.
+  We now verify the assumptions of Lemma~\ref{lem:combined_sq_sum}.
+  The condition $r \in I \setminus S$ is immediate.
+  The equality $K = \{r\} \cup S$ is also immediate.
+  The equality $S = \displaystyle \bigsqcup_{C \in P} C$ follows from \ref{enum:p3} and \ref{enum:p4}.
 
-  式~\eqref{eq:y4_ETS}の左辺の3項目と右辺の(3項目 + 4項目)が等しいこと，すなわち以下を示す：
+  Next, we show that the third term on the left-hand side of Equation~\eqref{eq:y4_ETS} equals the sum of the third and fourth terms on its right-hand side, that is, we show the following:
   \begin{equation} \label{eq:y4_ETS'}
     \sum_{i \in K} \sum_{j \in K} \bm{1}_{i \sim j}\ y_i y_j
     = \sum_{C \in P} \left( \frac{t(C) + 1}{N + 1} \right) ^ 2 Ad(C) + 2 \frac{N}{N + 1} \sum_{C \in P} \frac{t(C) + 1}{N + 1} R(C).
   \end{equation}
-  補題~\ref{lem:combined_cross_sum}を，先ほどと同様に
+  Apply Lemma~\ref{lem:combined_cross_sum} in the same way as before, with
   \begin{gather}
     P := P,\quad S := K \setminus \{r\},\quad K := K,\quad r := r,\quad a = \frac{N}{N + 1}, \\
     f_C(i) := \frac{\# C + 1}{N + 1} (y_C)_i
   \end{gather}
-  として適用する(前提条件は後で確かめる)．
-  すると，$g(i) = y_i$であり，次を得る：
+  (we will verify its assumptions later).
+  Then, since $g(i) = y_i$, we obtain
   \begin{equation}
     \begin{split}
       \sum_{i \in K} \sum_{j \in K} \bm{1}_{i \sim j}\ y_i y_j
@@ -523,28 +533,26 @@ $I = \{0, 1, \ldots, n-1\}$とする．
     & + 2 \frac{N}{N + 1} \sum_{C \in P} \sum_{i \in C} \bm{1}_{r \sim i}\ \left( \frac{\# C + 1}{N + 1} (y_C)_i \right).
     \end{split}
   \end{equation}
-  この式は，式~\eqref{eq:y4_ETS'}を表していることがわかる．
-  補題~\ref{lem:combined_cross_sum}の前提条件を確かめる．
-  先ほどと同様に，$r \in I \setminus S,\ K = \{r\} \cup S,\ S = \displaystyle \bigsqcup_{C \in P} C$がわかる．
-  $\forall C \in P,\ \forall i \in I,\ i \notin C \implies f_C(i) = 0$は，\ref{enum:i2}からわかる．
-  $\forall C \in P,\ \forall i \in C,\ \forall j \in S,\ i \sim j \implies j \in C$は，\ref{enum:p6}からわかる．
+  This is precisely Equation~\eqref{eq:y4_ETS'}.
+  We now verify the assumptions of Lemma~\ref{lem:combined_cross_sum}.
+  As before, we have $r \in I \setminus S,\ K = \{r\} \cup S,\ S = \displaystyle \bigsqcup_{C \in P} C$.
+  The condition $\forall C \in P,\ \forall i \in I,\ i \notin C \implies f_C(i) = 0$ follows from \ref{enum:i2}.
+  The condition $\forall C \in P,\ \forall i \in C,\ \forall j \in S,\ i \sim j \implies j \in C$ follows from \ref{enum:p6}.
 
-  以上より，式~\eqref{eq:y4_ETS}が示せた．
-  最後に補題~\ref{lem:energy_scalar}の前提条件を確かめる．
-  $K \setminus \{r\} = S = \displaystyle \bigsqcup_{C \in P} C$であるから
+  Thus, Equation~\eqref{eq:y4_ETS} has been established.
+  Finally, we verify the assumptions of Lemma~\ref{lem:energy_scalar}.
+  Since $K \setminus \{r\} = S = \displaystyle \bigsqcup_{C \in P} C$, we have
   \begin{equation}
     \sum_{C \in P} t(C)
     = \sum_{C \in P} \# C
     = \# (K \setminus \{r\})
     = N - 1
   \end{equation}
-  が成り立つ．
-  \ref{enum:i4}より
+  By \ref{enum:i4}, we have
   \begin{equation}
-    \left(\dfrac{t(C)}{t(C) + 1}\right) \le Ad(C) - 2 Sq(C)
+    -\left(\dfrac{t(C)}{t(C) + 1}\right) \le Ad(C) - 2 Sq(C)
   \end{equation}
-  が成り立つ．
-  \ref{enum:i3}, \ref{enum:i1}より
+  By \ref{enum:i3} and \ref{enum:i1}, we have
   \begin{equation}
     \frac{t(C)}{t(C) + 1}
     = (y_C)_{r_C}
@@ -552,6 +560,5 @@ $I = \{0, 1, \ldots, n-1\}$とする．
     \le \sum_{i \in C} \bm{1}_{r \sim i}\ (y_C)_i
     = R(C)
   \end{equation}
-  が成り立つ．
-  以上より，補題~\ref{lem:energy_scalar}の前提条件がすべて成り立つことが確かめられた．
+  Therefore, all the assumptions of Lemma~\ref{lem:energy_scalar} are satisfied.
 \end{proof}

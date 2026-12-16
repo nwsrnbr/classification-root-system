@@ -1,4 +1,5 @@
-\subsection{主定理}
+
+\subsection{Main Theorems}
 
 \filebox{
   RootSystem.Classification.Main
@@ -9,28 +10,34 @@
   \lean{DynkinAux.classify}
   \leanok
   \uses{lem:DynkinAux.exists_pathOrder, thm:DynkinAux.classify_path, thm:pos_degree_le_three, thm:pos_numOfBranch_le_one, lem:DynkinAux.exists_branchOrder, thm:DynkinAux.classify_of_branchOrder}
-  $m \in \N$とし，$C \in \M_m(\Z)$とする．
-  $C$はGCMかつindecomposableで，$S(C)$が正定値であるとする．
-  このとき，$C$はCartan行列$A_n, B_n, C_n, D_n, E_6, E_7, E_8, F_4, G_2$のいずれかとCartan同値である．
+  Let $m \in \N$ and $C \in \M_m(\Z)$.
+  Suppose that $C$ is a GCM and is indecomposable, and that $S(C)$ is
+  positive definite.
+  Then $C$ is Cartan-equivalent to one of the Cartan matrices
+  $A_n, B_n, C_n, D_n, E_6, E_7, E_8, F_4, G_2$.
 \end{theorem}
 
 \begin{proof}
-  $m = 0$のときは明らかである．
-  $m > 0$とする．
+  The case $m = 0$ is immediate.
+  Suppose that $m > 0$.
 
-  任意の$i \in [m]$に対し，$\deg(i) \le 2$のとき，補題~\ref{lem:DynkinAux.exists_pathOrder}より，path order $g$が存在する．
-  よって，定理~\ref{thm:DynkinAux.classify_path}より従う．
+  First, suppose that $\deg(i) \le 2$ for every $i \in [m]$.
+  Then, by Lemma~\ref{lem:DynkinAux.exists_pathOrder}, there exists a path
+  order $g$.
+  The claim therefore follows from Theorem~\ref{thm:DynkinAux.classify_path}.
 
-  $\deg(u) > 2$となる$u \in [m]$が存在するとする．
-  定理~\ref{thm:pos_degree_le_three}より，$\deg(u) = 3$である．
-  任意に$v \in [m]$をとる．
-  $v \ne u$ならば，$\deg(v) \le 2$であることを背理法により示す．
-  $\deg(v) \not\le 2$と仮定する．
-  すると，$\{u, v\} \subseteq \set{i}{3 \le \deg(i)}$であるから，$2 \le \#\set{i}{3 \le \deg(i)}$である．
-  しかし，これは定理~\ref{thm:pos_numOfBranch_le_one}に矛盾する．
+  Now suppose that there exists $u \in [m]$ such that $\deg(u) > 2$.
+  By Theorem~\ref{thm:pos_degree_le_three}, we have $\deg(u) = 3$.
+  Let $v \in [m]$ be arbitrary.
+  We show by contradiction that $\deg(v) \le 2$ whenever $v \ne u$.
+  Suppose that $\deg(v) \not\le 2$.
+  Then $\{u, v\} \subseteq \set{i}{3 \le \deg(i)}$, and hence
+  $2 \le \#\set{i}{3 \le \deg(i)}$.
+  However, this contradicts Theorem~\ref{thm:pos_numOfBranch_le_one}.
 
-  よって，補題~\ref{lem:DynkinAux.exists_branchOrder}より，branch order $g$が存在する．
-  したがって，定理~\ref{thm:DynkinAux.classify_of_branchOrder}より従う．
+  Therefore, by Lemma~\ref{lem:DynkinAux.exists_branchOrder},
+  there exists a branch order $g$.
+  The claim now follows from Theorem~\ref{thm:DynkinAux.classify_of_branchOrder}.
 \end{proof}
 
 \begin{lemma}
@@ -38,19 +45,22 @@
   \lean{DynkinAux.posDef_submatrix_equiv}
   \leanok
   \uses{}
-  $\alpha, \beta$を有限集合とする．
-  $M \in \M_{\alpha}(\R)$は正定値であるとする．
-  また，$e : \beta \simeq \alpha$とする．
-  このとき，$M$の添え字を$e$によって付け替えた行列$M' := (M_{e(i), e(j)})_{i, j \in \beta}$も正定値である．
+  Let $\alpha, \beta$ be finite sets.
+  Suppose that $M \in \M_{\alpha}(\R)$ is positive definite.
+  Also, let $e : \beta \simeq \alpha$.
+  Then the matrix $M' := (M_{e(i), e(j)})_{i, j \in \beta}$,
+  obtained by reindexing the indices of $M$ via $e$, is also positive definite.
 \end{lemma}
 
 \begin{proof}
-  $x \in \R^{\beta},\ x \ne 0$とする．
-  $0 < \transpose{x} M' x$を示す．
-  $x' \in \R^{\alpha}$を$x'_{i} = x_{e^{-1}(i)}$で定める．
-  すると，$x' \ne 0$である．
-  $M$の正定値性より，$0 < \transpose{x'} M x'$である．
-  展開して計算すると，$\transpose{x'} M x' = \transpose{x} M' x$である．
+  Let $x \in \R^{\beta}$ satisfy $x \ne 0$.
+  We show that $0 < \transpose{x} M' x$.
+  Define $x' \in \R^{\alpha}$ by $x'_{i} = x_{e^{-1}(i)}$.
+  Then $x' \ne 0$.
+  Since $M$ is positive definite, we have
+  $0 < \transpose{x'} M x'$.
+  Expanding and calculating, we obtain
+  $\transpose{x'} M x' = \transpose{x} M' x$.
 \end{proof}
 
 \begin{theorem}
@@ -58,35 +68,48 @@
   \lean{classification_root_corrected}
   \leanok
   \uses{lem:RootPairing.Base.cartanMatrix_le_zero_of_ne, lem:RootPairing.Base.cartanMatrix_apply_eq_zero_iff_symm, thm:DynkinAux.exists_cartanMatrix_ne_zero, lem:DynkinAux.posDef_submatrix_equiv}
-  $\iota$を添字集合とし，$E, F$は$\R$-内積空間とする．
-  $P$は$E, F$に関するroot pairingでcrystallographicかつirreducibleであるとする．
-  また，$\iota$は有限であるとする．
-  $b$を$P$のbaseとする．
-  このとき，$P$から定まるCartan行列$M$は，$A_n, B_n, C_n, D_n, E_6, E_7, E_8, F_4, G_2$のいずれかとCartan同値である．
+  Let $\iota$ be an index set, and let $E, F$ be real inner product spaces.
+  Suppose that $P$ is a root pairing with respect to $E$ and $F$,
+  and that it is crystallographic and irreducible.
+  Also, suppose that $\iota$ is finite.
+  Let $b$ be a base of $P$.
+  Then the Cartan matrix $M$ associated with $P$ is Cartan-equivalent
+  to one of $A_n, B_n, C_n, D_n, E_6, E_7, E_8, F_4, G_2$.
 \end{theorem}
 
 \begin{proof}
-  $m = \#b,\ e : b \simeq [m],\ C = (M_{e^{-1}(i), e^{-1}(j)})_{i, j \in [m]}$とする．
+  Let $m = \#b,\ e : b \simeq [m]$, and
+  $C = (M_{e^{-1}(i), e^{-1}(j)})_{i, j \in [m]}$.
 
-  $C$はGCMであることを示す．
-  対角成分がすべて$2$であることはよい．
-  補題~\ref{lem:RootPairing.Base.cartanMatrix_le_zero_of_ne}より，非対角成分はすべて$0$以下である．
-  補題~\ref{lem:RootPairing.Base.cartanMatrix_apply_eq_zero_iff_symm}より，非対角成分の$0$である成分は対称である．
+  We show that $C$ is a GCM.
+  The fact that all diagonal entries are equal to $2$ is immediate.
+  By Lemma~\ref{lem:RootPairing.Base.cartanMatrix_le_zero_of_ne},
+  all off-diagonal entries are nonpositive.
+  By Lemma~\ref{lem:RootPairing.Base.cartanMatrix_apply_eq_zero_iff_symm},
+  the zero entries among the off-diagonal entries are symmetric.
 
-  $C$はindecoposableであることを示す．
-  空でも全体でもない$S \subseteq [m]$をとる．
-  すると，$e^{-1}(S)$も空でも全体でもない．
-  定理~\ref{thm:DynkinAux.exists_cartanMatrix_ne_zero}より，$i \in e^{-1}(S),\ j \notin e^{-1}(S)$で，$M_{ij} \ne 0$となるような$i, j$が存在する．
-  したがって，$C_{e(i), e(j)} = M_{ij} \ne 0$である．
+  We show that $C$ is indecomposable.
+  Let $S \subseteq [m]$ be neither empty nor the whole set.
+  Then $e^{-1}(S)$ is also neither empty nor the whole set.
+  By Theorem~\ref{thm:DynkinAux.exists_cartanMatrix_ne_zero},
+  there exist $i \in e^{-1}(S)$ and $j \notin e^{-1}(S)$ such that
+  $M_{ij} \ne 0$.
+  Consequently, $C_{e(i), e(j)} = M_{ij} \ne 0$.
 
-  $S(C)$は正定値であることを示す．
-  $S(C) = (S(M)_{e^{-1}(i), e^{-1}(j)})_{i, j \in [m]}$である．
-  補題~\ref{lem:DynkinAux.posDef_submatrix_equiv}より，これは正定値である．
+  We show that $S(C)$ is positive definite.
+  We have
+  $S(C) = (S(M)_{e^{-1}(i), e^{-1}(j)})_{i, j \in [m]}$.
+  By Lemma~\ref{lem:DynkinAux.posDef_submatrix_equiv}, this matrix
+  is positive definite.
 
-  $k \in \N,\ X \in \M_k(\Z)$とする．
-  $X$と$C$がCartan同値のとき，$X$と$M$もCartan同値であることを示す．
-  $X$と$C$がCartan同値であるとき，$C = (X_{\sigma(i), \sigma(j)})_{i, j \in [k]}$となるような$\sigma : [k] \simeq [m]$が存在する．
-  よって，$M = (X_{\sigma^{-1}(e(i)), \sigma^{-1}(e(j))})_{i, j \in [b]}$である．
+  Let $k \in \N$ and $X \in \M_k(\Z)$.
+  We show that if $X$ and $C$ are Cartan-equivalent, then
+  $X$ and $M$ are also Cartan-equivalent.
+  If $X$ and $C$ are Cartan-equivalent, then there exists
+  $\sigma : [k] \simeq [m]$ such that
+  $C = (X_{\sigma(i), \sigma(j)})_{i, j \in [k]}$.
+  Hence,
+  $M = (X_{\sigma^{-1}(e(i)), \sigma^{-1}(e(j))})_{i, j \in b}$.
 
-  以上より，定理~\ref{thm:DynkinAux.classify}より従う．
+  The desired result now follows from Theorem~\ref{thm:DynkinAux.classify}.
 \end{proof}

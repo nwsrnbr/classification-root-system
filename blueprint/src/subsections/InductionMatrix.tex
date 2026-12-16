@@ -1,4 +1,5 @@
-\subsection{帰納法の準備}
+
+\subsection{Preparation for Induction}
 
 \filebox{
   RootSystem.Cartan.Auxiliary,
@@ -6,13 +7,14 @@
   RootSystem.Cartan.LeadingSubmatrix
 }
 
-$R$は可換環とする．
+Let $R$ be a commutative ring.
 
 \begin{definition}
   \label{def:CartanMatrix.rev}
   \lean{CartanMatrix.rev}
   \leanok
-  $X \in \M_n(R)$に対し，$\rev X$で$X$の$(i, j)$成分と$(n - i - 1, n - j - 1)$成分を入れ替えた行列を表す：
+  For $X \in \M_n(R)$, we write $\rev X$ for the matrix obtained by exchanging
+  the $(i, j)$-th entry of $X$ with its $(n - i - 1, n - j - 1)$-th entry:
   \begin{equation}
     X = \begin{pmatrix}
       x_{00} & x_{01} & \cdots & x_{0, n-1} \\
@@ -33,7 +35,8 @@ $R$は可換環とする．
   \label{def:CartanMatrix.ind_matrix}
   \lean{CartanMatrix.ind_matrix}
   \leanok
-  $Y \in \M_n(R),\ a, b \in R$に対し，$\ind(Y, a, b) \in \M_{n+1}(R)$を以下のように定める：
+  For $Y \in \M_n(R)$ and $a, b \in R$, define
+  $\ind(Y, a, b) \in \M_{n+1}(R)$ as follows:
   \begin{equation}
     \ind(Y, a, b)
     = \left(
@@ -52,8 +55,9 @@ $R$は可換環とする．
   \label{lem:CartanMatrix.ind_det}
   \lean{CartanMatrix.ind_det}
   \leanok
-  $X \in \M_{n+2}(R),\ Y \in \M_{n+1}(R),\ Z \in \M_n(R),\ a, b \in R$とし，$X = \ind(Y, a, b),\ Y_{n-1} = Z$とする．
-  すなわち，以下が成り立っているとする：
+  Let $X \in \M_{n+2}(R)$, $Y \in \M_{n+1}(R)$, $Z \in \M_n(R)$, and $a, b \in R$,
+  and assume that $X = \ind(Y, a, b)$ and $Y_{n-1} = Z$.
+  In other words, assume that the following holds:
   \begin{equation}
     X
     =\left(
@@ -75,26 +79,28 @@ $R$は可換環とする．
       \end{array}
     \right).
   \end{equation}
-  このとき，以下の関係式が成り立つ：
+  Then the following identity holds:
   \begin{equation}
     \det X = 2 \det Y - ab \det Z.
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  余因子展開すれば得られる．
+  This follows by cofactor expansion.
 \end{proof}
 
 \begin{lemma}
   \label{lem:CartanMatrix.A_leadingSubmatrix}
   \lean{CartanMatrix.A_leadingSubmatrix}
   \leanok
-  各Cartan行列$X_n$に対し，$k < n$次主小行列$(X_n)_k$は表~\ref{table:CartanMatrix.A_leadingSubmatrix}のようになる：
+  For each Cartan matrix $X_n$, its $k$-th leading principal submatrix
+  $(X_n)_k$, where $k < n$, is as shown in
+  Table~\ref{table:CartanMatrix.A_leadingSubmatrix}:
   \begin{table}[htbp]
     \centering
-    \caption{Cartan行列の主小行列}
+    \caption{Leading principal submatrices of Cartan matrices}
     \label{table:CartanMatrix.A_leadingSubmatrix}
-    \begin{tabular}{c|ccccccccc}
+    \begin{tabular}{c|ccccccc}
       $X_n$ & $A_n$ & $B_n$ & $C_n$ & $D_n$ & $\rev D_n$ & $E_{n \le 8}$ & $F_4$ \\ \hline
       $(X_n)_k$ & $A_k$ & $A_k$ & $A_k$ & $A_k$ & $\rev D_k$ & $E_k$ & $B_3, A_{k \ne 3}$
     \end{tabular}
@@ -102,6 +108,9 @@ $R$は可換環とする．
 \end{lemma}
 
 \begin{proof}
-  Lean内では各$(i, j)$成分に関して，定義を展開して確かめている．
-  人が確かめるには，$X_n$の$k$次主小行列は，$X_n$のCoxeter-Dynkin図形から頂点$k+1, \ldots, n$を取り除いたグラフであるから，図~\ref{fig:positive_definite_graph}を見ればよい．
+  In Lean, this is verified by unfolding the definitions for each $(i, j)$-th entry.
+  To verify it by hand, note that the $k$-th leading principal submatrix of $X_n$
+  corresponds to the graph obtained from the Coxeter-Dynkin diagram of $X_n$
+  by removing the vertices $k+1, \ldots, n$.
+  Thus, the result can be checked using Figure~\ref{fig:positive_definite_graph}.
 \end{proof}

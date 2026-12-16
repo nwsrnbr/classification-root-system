@@ -1,17 +1,17 @@
-\subsection{3分岐の分類1}
+\subsection{Classification of 3-Branch Vertices (I)}
 
 \filebox{
   RootSystem.Classification.Branch.BranchOrder
 }
 
-引き続き，$m \in \N,\ C \in \M_m(\Z)$とする．
+As before, let $m \in \N$ and $C \in \M_m(\Z)$.
 
 \begin{definition}
   \label{def:DynkinAux.revg}
   \lean{DynkinAux.revg}
   \leanok
   \uses{}
-  $g : \map{\N}{[m]}$に対し，$\rev_m g : \map{\N}{[m]}$を以下で定める：
+  For $g : \map{\N}{[m]}$, we define $\rev_m g : \map{\N}{[m]}$ as follows:
   \begin{equation}
     (\rev_m g)(i) := \begin{cases}
       g(m - 2 - i), & i < m - 1, \\
@@ -21,9 +21,10 @@
 \end{definition}
 
 \begin{remark}
-  $\rev_m g$は，$(g(0), g(1), \ldots, g(m-2), g(m-1))$を$(g(m-2), g(m-3), \ldots, g(0), g(m-1))$に置き換える写像である．
-  すなわち，$g(m-1)$を動かさずに他を反転させる．
-  先ほどまでとは定義が異なることに注意されたい．
+  The map $\rev_m g$ transforms $(g(0), g(1), \ldots, g(m-2), g(m-1))$
+  into $(g(m-2), g(m-3), \ldots, g(0), g(m-1))$.
+  In other words, it reverses all entries except for $g(m-1)$, which remains fixed.
+  Note that this definition differs from the one used above.
 \end{remark}
 
 \begin{definition}
@@ -31,15 +32,16 @@
   \lean{DynkinAux.Model}
   \leanok
   \uses{}
-  $m, s, i, j \in \N$とする．
-  $\Model(m, s, i, j)$で，命題「(i)または(ii)または(iii)または(iv)」とする：
+  Let $m, s, i, j \in \N$.
+  We define $\Model(m, s, i, j)$ to be the proposition that
+  at least one of (i), (ii), (iii), and (iv) holds:
   \begin{enumerate}[label=(\roman*)]
-    \item $i + 1 = j$かつ$j + 1 < m$である．
-    \item $j + 1 = i$かつ$i + 1 < m$である．
-    \item $i + 1 = m$かつ$j = s$である．
-    \item $j + 1 = m$かつ$i = s$である．
+    \item $i + 1 = j$ and $j + 1 < m$.
+    \item $j + 1 = i$ and $i + 1 < m$.
+    \item $i + 1 = m$ and $j = s$.
+    \item $j + 1 = m$ and $i = s$.
   \end{enumerate}
-  すなわち，これは以下のようなグラフの隣接関係を表す：
+  In other words, this describes the adjacency relation of the following graph:
   \begin{figure}[h]
     \begin{center}
       \begin{tikzpicture}[scale=1.5]
@@ -70,12 +72,13 @@
   \lean{DynkinAux.model_rev}
   \leanok
   \uses{}
-  $m, s, i, j \in \N$とし，$i, j < m,\ 1 \le s,\ s + 3 \le m$とする．
-  このとき，$\Model(m, m - 2 - s, i, j)$は，$\Model(m, s, (\rev_m \id_\N)(i), (\rev_m \id_\N)(j))$と同値である．
+  Let $m, s, i, j \in \N$ satisfy $i, j < m,\ 1 \le s,\ s + 3 \le m$.
+  Then $\Model(m, m - 2 - s, i, j)$ is equivalent to
+  $\Model(m, s, (\rev_m \id_\N)(i), (\rev_m \id_\N)(j))$.
 \end{lemma}
 
 \begin{proof}
-  $\Model$の定義に従い，場合分けすればわかる．
+  This follows by case analysis according to the definition of $\Model$.
 \end{proof}
 
 \begin{definition}
@@ -83,15 +86,20 @@
   \lean{DynkinAux.BranchOrder}
   \leanok
   \uses{}
-  $C \in \M_m(\Z),\ g : \map{\N}{[m]},\ s \in \N$に対し，以下の条件を満たすとき，$g$は$C$の$s$に関する\textbf{branch order}であるという：
+  For $C \in \M_m(\Z),\ g : \map{\N}{[m]},\ s \in \N$, we say that
+  $g$ is a \textbf{branch order} of $C$ with respect to $s$ if the following
+  conditions hold:
   \begin{enumerate}[label=(\roman*)]
-    \item $1 \le s$である．\label{enum:branch_order_hs1}
-    \item $s + 3 \le m$である．\label{enum:branch_order_hs2}
-    \item $g|_{[m]}$は単射である．\label{enum:branch_order_inj}
-    \item $g|_{[m]}$は全射である．\label{enum:branch_order_surj}
-    \item 任意の$i, j < m$に対し，$i \ne j$かつ$C_{g(i), g(j)} \ne 0$であることと，$\Model(m, s, i, j)$であることは同値である．\label{enum:branch_order_adj}
+    \item $1 \le s$. \label{enum:branch_order_hs1}
+    \item $s + 3 \le m$. \label{enum:branch_order_hs2}
+    \item The restriction $g|_{[m]}$ is injective. \label{enum:branch_order_inj}
+    \item The restriction $g|_{[m]}$ is surjective. \label{enum:branch_order_surj}
+    \item For any $i, j < m$, the conditions $i \ne j$ and $C_{g(i), g(j)} \ne 0$
+      hold if and only if $\Model(m, s, i, j)$ holds.
+      \label{enum:branch_order_adj}
   \end{enumerate}
-  すなわち，添え字を並べ替えることで，以下のようなグラフになるとき，その添え字の並び替え方$g$をbranch orderという：
+  In other words, a reordering $g$ of the indices is called a branch order
+  if it gives a graph of the following form:
   \begin{figure}[h]
     \begin{center}
       \begin{tikzpicture}[scale=1.5]
@@ -117,52 +125,65 @@
   \end{figure}
 \end{definition}
 
-以下，$g : \map{\N}{[m]},\ s \in \N$とする．
+In what follows, let $g : \map{\N}{[m]},\ s \in \N$.
 
 \begin{lemma}
   \label{lem:DynkinAux.BranchOrder.rev}
   \lean{DynkinAux.BranchOrder.rev}
   \leanok
   \uses{lem:DynkinAux.model_rev}
-  $g$は$C$の$s$に関するbranch orderであるとする．
-  このとき，$\rev_m g$は$C$の$(m - 2 - s)$に関するbranch orderである．
+  Suppose that $g$ is a branch order of $C$ with respect to $s$.
+  Then $\rev_m g$ is a branch order of $C$ with respect to $(m - 2 - s)$.
 \end{lemma}
 
 \begin{proof}
-  各条件を確認する．
+  We verify each condition.
 
-  \ref{enum:branch_order_hs1}と\ref{enum:branch_order_hs2}は，$1 \le s$と$s + 3 \le m$であることから，$1 \le m - 2 - s$と$m - 2 - s + 3 \le m$であることが従う．
+  Conditions \ref{enum:branch_order_hs1} and \ref{enum:branch_order_hs2} follow
+  from $1 \le s$ and $s + 3 \le m$, which imply
+  $1 \le m - 2 - s$ and $m - 2 - s + 3 \le m$, respectively.
 
-  \ref{enum:branch_order_inj}を示す．
-  $i, j < m$とし，$(\rev_m g)(i) = (\rev_m g)(j)$であるとする．
-  $\rev_m$の定義から，$i, j < m - 1$かどうかの4通りの場合分けをし，いずれも$g|_{[m]}$の単射性から$i = j$が従う．
+  We prove \ref{enum:branch_order_inj}.
+  Let $i, j < m$ and suppose that $(\rev_m g)(i) = (\rev_m g)(j)$.
+  By the definition of $\rev_m$, we consider the four cases according to whether
+  $i, j < m - 1$. In each case, the injectivity of $g|_{[m]}$ gives $i = j$.
 
-  \ref{enum:branch_order_surj}を示す．
-  任意に$x \in [m]$をとる．
-  $g|_{[m]}$の全射性から，ある$i < m$が存在して$g(i) = x$である．
-  $i < m - 1$のときは$(\rev_m g)(m - 2 - i)$が，そうでないときは$(\rev_m g)(i)$が$g(i) = x$に等しい．
+  We prove \ref{enum:branch_order_surj}.
+  Let $x \in [m]$ be arbitrary.
+  Since $g|_{[m]}$ is surjective, there exists $i < m$ such that $g(i) = x$.
+  If $i < m - 1$, then $(\rev_m g)(m - 2 - i) = x$; otherwise,
+  $(\rev_m g)(i) = x$.
 
-  \ref{enum:branch_order_adj}を示す．
-  $g$のbranch order性から$1 \le s,\ s + 3 \le m$である．
-  さらに，$g$のbranch order性の\ref{enum:branch_order_adj}を$i := (\rev_m \id_\N)(i),\ j := (\rev_m \id_\N)(j)$として適用すると，
-  次の2つは同値である：
+  We prove \ref{enum:branch_order_adj}.
+  Since $g$ is a branch order, we have $1 \le s$ and $s + 3 \le m$.
+  Moreover, applying condition \ref{enum:branch_order_adj} for the branch order
+  $g$ with $i := (\rev_m \id_\N)(i)$ and $j := (\rev_m \id_\N)(j)$,
+  we see that the following two conditions are equivalent:
   \begin{enumerate}[label=(\arabic*)]
-    \item $(\rev_m \id_\N)(i) \ne (\rev_m \id_\N)(j)$かつ$C_{g((\rev_m \id_\N)(i)), g((\rev_m \id_\N)(j))} \ne 0$である．\label{enum:rev_ne}
-    \item $\Model(m, s, (\rev_m \id_\N)(i), (\rev_m \id_\N)(j))$である．\label{enum:model_rev}
+    \item $(\rev_m \id_\N)(i) \ne (\rev_m \id_\N)(j)$ and
+      $C_{g((\rev_m \id_\N)(i)), g((\rev_m \id_\N)(j))} \ne 0$.
+      \label{enum:rev_ne}
+    \item $\Model(m, s, (\rev_m \id_\N)(i), (\rev_m \id_\N)(j))$.
+      \label{enum:model_rev}
   \end{enumerate}
-  また，
+  Also, since
   \begin{equation}
     (\rev_m g)(i) = g((\rev_m \id_\N)(i)),\quad
-    (\rev_m g)(j) = g((\rev_m \id_\N)(j))
+    (\rev_m g)(j) = g((\rev_m \id_\N)(j)),
   \end{equation}
-  であるから，示すべきは以下2つが同値であることである：
+  it remains to show that the following two conditions are equivalent:
   \begin{enumerate}[label=(\Roman*)]
-    \item $i \ne j$かつ$C_{g((\rev_m \id_\N)(i)), g((\rev_m \id_\N)(j))} \ne 0$である．\label{enum:ne_rev}
-    \item $\Model(m, m - 2 - s, i, j)$である．\label{enum:model_m_2_s}
+    \item $i \ne j$ and
+      $C_{g((\rev_m \id_\N)(i)), g((\rev_m \id_\N)(j))} \ne 0$.
+      \label{enum:ne_rev}
+    \item $\Model(m, m - 2 - s, i, j)$.
+      \label{enum:model_m_2_s}
   \end{enumerate}
-  補題~\ref{lem:DynkinAux.model_rev}より，\ref{enum:model_m_2_s}は\ref{enum:model_rev}と同値である．
-  さらに，$i \ne j$は$(\rev_m \id_\N)(i) \ne (\rev_m \id_\N)(j)$と同値であることはすぐわかる．
-  よって，\ref{enum:ne_rev}と\ref{enum:rev_ne}は同値であることもわかる．
+  By Lemma~\ref{lem:DynkinAux.model_rev}, condition \ref{enum:model_m_2_s}
+  is equivalent to condition \ref{enum:model_rev}.
+  Furthermore, it is immediate that $i \ne j$ is equivalent to
+  $(\rev_m \id_\N)(i) \ne (\rev_m \id_\N)(j)$.
+  Thus, conditions \ref{enum:ne_rev} and \ref{enum:rev_ne} are also equivalent.
 \end{proof}
 
 \begin{lemma}
@@ -170,8 +191,8 @@
   \lean{DynkinAux.BranchOrder.revg_s}
   \leanok
   \uses{}
-  $g$は$C$の$s$に関するbranch orderであるとする．
-  このとき，次が成り立つ：
+  Suppose that $g$ is a branch order of $C$ with respect to $s$.
+  Then the following holds:
   \begin{equation}
     (\rev_m g)(m - 2 - s)
     = g(s).
@@ -179,9 +200,10 @@
 \end{lemma}
 
 \begin{proof}
-  $g$のbranch order性より，$1 \le s$と$s + 3 \le m$である．
-  よって，$m - 2 - s < m - 1$である．
-  したがって，$\rev_m$の定義より，$(\rev_m g)(m - 2 - s) = g(m - 2 - (m - 2 - s)) = g(s)$である．
+  Since $g$ is a branch order, we have $1 \le s$ and $s + 3 \le m$.
+  Hence, $m - 2 - s < m - 1$.
+  Therefore, by the definition of $\rev_m$,
+  $(\rev_m g)(m - 2 - s) = g(m - 2 - (m - 2 - s)) = g(s)$.
 \end{proof}
 
 \begin{lemma}
@@ -189,8 +211,8 @@
   \lean{DynkinAux.BranchOrder.revg_s_pred}
   \leanok
   \uses{}
-  $g$は$C$の$s$に関するbranch orderであるとする．
-  このとき，次が成り立つ：
+  Suppose that $g$ is a branch order of $C$ with respect to $s$.
+  Then the following holds:
   \begin{equation}
     (\rev_m g)(m - 2 - s - 1)
     = g(s + 1).
@@ -198,7 +220,8 @@
 \end{lemma}
 
 \begin{proof}
-  補題~\ref{lem:DynkinAux.BranchOrder.revg_s}と全く同様に示せる．
+  The proof is exactly the same as that of
+  Lemma~\ref{lem:DynkinAux.BranchOrder.revg_s}.
 \end{proof}
 
 \begin{lemma}
@@ -206,59 +229,76 @@
   \lean{DynkinAux.branchSize_pred}
   \leanok
   \uses{}
-  $g$は$C$の$s$に関するbranch orderであるとする．
-  このとき，次が成り立つ：
+  Suppose that $g$ is a branch order of $C$ with respect to $s$.
+  Then the following holds:
   \begin{equation}
     \# B_{g(s)}(g(s-1)) = s.
   \end{equation}
-  ただし，$B_{g(s)}(g(s-1))$は，頂点$g(s)$を削除した後に$g(s-1)$と繋がっている頂点たちの集合である(定義~\ref{def:branchSet})．
-  すなわち，分岐点$g(s)$から生えている枝のうち，$g(s-1)$に繋がっている枝にある頂点の数は$s$個である．
+  Here, $B_{g(s)}(g(s-1))$ is the set of vertices connected to $g(s-1)$
+  after deleting the vertex $g(s)$ (Definition~\ref{def:branchSet}).
+  In other words, the branch extending from the branch vertex $g(s)$
+  through $g(s-1)$ contains exactly $s$ vertices.
 \end{lemma}
 
 \begin{proof}
-  $B_{g(s)}(g(s-1)) = g([s])$であることを示す．
-  
-  まず，$B_{g(s)}(g(s-1)) \subseteq g([s])$を示す．
-  $w \in B_{g(s)}(g(s-1))$をとる．
-  すると，$g(s-1) \leadsto_{g(s)} w$，すなわち$g(s)$を通らずに$g(s - 1)$から$w$に到達可能である．
-  このとき，$x < s$で，$g(x) = g(s - 1)$となるものが存在することを示せばよい．
-  到達可能な経路の長さに関する帰納法で示す．
+  We show that $B_{g(s)}(g(s-1)) = g([s])$.
 
-  経路の長さが$0$のとき，$x = s - 1$とすればよい．
+  First, we prove that $B_{g(s)}(g(s-1)) \subseteq g([s])$.
+  Let $w \in B_{g(s)}(g(s-1))$.
+  Then $g(s-1) \leadsto_{g(s)} w$, that is, $w$ is reachable from $g(s-1)$
+  without passing through $g(s)$.
+  It therefore suffices to show that there exists $x < s$ such that
+  $g(x) = w$.
+  We prove this by induction on the length of a path witnessing reachability.
 
-  経路の長さが$1$以上のとき，$b \in [m]$とし，頂点$b$までは正しいとする．
-  すなわち，$g(s-1) \leadsto_{g(s)} b$であり，$g(j) = b$となる$j < s$が存在するとする．
-  このとき，$c \in [m]$に対し，$b \sim_{g(s)} c$であるとし，$g(x) = c$となる$x < s$が存在することを示せばよい．
-  $g(j) \sim_{g(s)} c$であるから，$g(j) \ne c,\ c \ne g(s),\ C_{g(j), c} \ne 0$である．
-  $g|_{[m]}$の全射性から，ある$j' < m$を用いて$c = g(j')$と書ける．
-  よって，$j \ne j', j' \ne s$である．
-  したがって，$g$のbranch order性より，$\Model(m, s, j, j')$である．
-  ゆえに，$j' < s$であるから，$x = j'$とすればよい．
+  If the path has length $0$, we can take $x = s - 1$.
 
-  逆の包含$B_{g(s)}(g(s-1)) \supseteq g([s])$を示す．
-  $w \in g([s])$をとる．
-  すると，ある$j < s$が存在して$g(j) = w$である．
-  $g(s-1) \leadsto_{g(s)} g(j')$を示せばよい．
-  任意の$n < s$に対し，$g(s-1) \leadsto_{g(s)} g(s-1-n)$であることを$n$に関する帰納法で示す．
+  Suppose that the path has positive length, and let $b \in [m]$ be a vertex
+  such that the claim holds up to $b$.
+  That is, suppose that $g(s-1) \leadsto_{g(s)} b$ and that there exists
+  $j < s$ such that $g(j) = b$.
+  Let $c \in [m]$ satisfy $b \sim_{g(s)} c$.
+  It suffices to show that there exists $x < s$ such that $g(x) = c$.
+  Since $g(j) \sim_{g(s)} c$, we have
+  $g(j) \ne c,\ c \ne g(s),\ C_{g(j), c} \ne 0$.
+  By the surjectivity of $g|_{[m]}$, there exists $j' < m$ such that
+  $c = g(j')$.
+  Hence, $j \ne j'$ and $j' \ne s$.
+  Therefore, since $g$ is a branch order, we have $\Model(m, s, j, j')$.
+  It follows that $j' < s$, so we can take $x = j'$.
 
-  $n = 0$のときはよい．
+  Next, we prove the reverse inclusion
+  $B_{g(s)}(g(s-1)) \supseteq g([s])$.
+  Let $w \in g([s])$.
+  Then there exists $j < s$ such that $g(j) = w$.
+  It suffices to show that $g(s-1) \leadsto_{g(s)} g(j)$.
+  We prove by induction on $n$ that
+  $g(s-1) \leadsto_{g(s)} g(s-1-n)$ for every $n < s$.
 
-  $n$まで正しい，すなわち$g(s-1) \leadsto_{g(s)} g(s-1-n)$であるとする．
-  このとき，$g(s-1) \leadsto_{g(s)} g(s-1-(n+1))$を示せばよい．
-  $g(s-1-n) \sim_{g(s)} g(s-1-(n+1))$を示せば十分である．
-  これを定義通り(定義~\ref{def:adjExcl})に書き直すと，以下の4つの条件を満たすことを示せばよい：
+  The case $n = 0$ is immediate.
+
+  Suppose that the claim holds for $n$, that is,
+  $g(s-1) \leadsto_{g(s)} g(s-1-n)$.
+  We show that
+  $g(s-1) \leadsto_{g(s)} g(s-1-(n+1))$.
+  It is enough to show that
+  $g(s-1-n) \sim_{g(s)} g(s-1-(n+1))$.
+  Unfolding the definition (Definition~\ref{def:adjExcl}), it suffices to
+  verify the following four conditions:
   \begin{enumerate}[label=(\arabic*)]
-    \item $g(s-1-n) \ne g(s-1-(n+1))$である．
-    \item $g(s-1-n) \ne g(s)$である．
-    \item $g(s-1-(n+1)) \ne g(s)$である．
-    \item $C_{g(s-1-n), g(s-1-(n+1))} \ne 0$である．
+    \item $g(s-1-n) \ne g(s-1-(n+1))$.
+    \item $g(s-1-n) \ne g(s)$.
+    \item $g(s-1-(n+1)) \ne g(s)$.
+    \item $C_{g(s-1-n), g(s-1-(n+1))} \ne 0$.
   \end{enumerate}
-  これらはすべて$g$のbranch order性から従う．
+  All of these follow from the fact that $g$ is a branch order.
 
-  任意の$n < s$に対し成り立つから，$n = s - 1 - j$とすれば，$g(s-1) \leadsto_{g(s)} g(j)$である．
+  Since this holds for every $n < s$, taking $n = s - 1 - j$ gives
+  $g(s-1) \leadsto_{g(s)} g(j)$.
 
-  以上より，$B_{g(s)}(g(s-1)) = g([s])$であることがわかった．
-  したがって，$g|_{[s]}$の単射性から，$\# B_{g(s)}(g(s-1)) = \# g([s]) = s$である．
+  We have thus shown that $B_{g(s)}(g(s-1)) = g([s])$.
+  Therefore, by the injectivity of $g|_{[s]}$,
+  $\# B_{g(s)}(g(s-1)) = \# g([s]) = s$.
 \end{proof}
 
 \begin{lemma}
@@ -266,22 +306,24 @@
   \lean{DynkinAux.branchSize_succ}
   \leanok
   \uses{lem:DynkinAux.BranchOrder.rev, lem:DynkinAux.branchSize_pred, lem:DynkinAux.BranchOrder.revg_s, lem:DynkinAux.BranchOrder.revg_s_pred}
-  $g$は$C$の$s$に関するbranch orderであるとする．
-  このとき，次が成り立つ：
+  Suppose that $g$ is a branch order of $C$ with respect to $s$.
+  Then the following holds:
   \begin{equation}
     \# B_{g(s)}(g(s+1)) = m - 2 - s.
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  補題~\ref{lem:DynkinAux.BranchOrder.rev}より，$\rev_m g$は$C$の$(m - 2 - s)$に関するbranch orderである．
-  よって，補題~\ref{lem:DynkinAux.branchSize_pred}を$\rev_m g$に適用し，補題~\ref{lem:DynkinAux.BranchOrder.revg_s}, \ref{lem:DynkinAux.BranchOrder.revg_s_pred}を用いると
+  By Lemma~\ref{lem:DynkinAux.BranchOrder.rev},
+  $\rev_m g$ is a branch order of $C$ with respect to $(m - 2 - s)$.
+  Applying Lemma~\ref{lem:DynkinAux.branchSize_pred} to $\rev_m g$ and using
+  Lemmas~\ref{lem:DynkinAux.BranchOrder.revg_s} and
+  \ref{lem:DynkinAux.BranchOrder.revg_s_pred}, we obtain
   \begin{align}
     m - 2 - s
     &= \# B_{(\rev_m g)(m - 2 - s)}((\rev_m g)(m - 2 - s - 1)) \\
-    &= \# B_{g(s)}(g(s + 1))
+    &= \# B_{g(s)}(g(s + 1)).
   \end{align}
-  となる．
 \end{proof}
 
 \begin{lemma}
@@ -289,37 +331,44 @@
   \lean{DynkinAux.branchSize_last}
   \leanok
   \uses{}
-  $g$は$C$の$s$に関するbranch orderであるとする．
-  このとき，次が成り立つ：
+  Suppose that $g$ is a branch order of $C$ with respect to $s$.
+  Then the following holds:
   \begin{equation}
     \# B_{g(s)}(g(m-1)) = 1.
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  $g$のbranch order性より，$1 \le s$と$s + 3 \le m$である．
-  $B_{g(s)}(g(m-1)) = \{g(m-1)\}$であることを示す．
+  Since $g$ is a branch order, we have $1 \le s$ and $s + 3 \le m$.
+  We show that $B_{g(s)}(g(m-1)) = \{g(m-1)\}$.
 
-  まず，$B_{g(s)}(g(m-1)) \subseteq \{g(m-1)\}$を示す．
-  $w \in B_{g(s)}(g(m-1))$をとる．
-  すると，$g(m-1) \leadsto_{g(s)} w$，すなわち$g(s)$を通らずに$g(m - 1)$から$w$に到達可能である．
-  このとき，$w = g(m-1)$であることを示せばよい．
-  到達可能な経路の長さに関する帰納法で示す．
+  First, we prove that $B_{g(s)}(g(m-1)) \subseteq \{g(m-1)\}$.
+  Let $w \in B_{g(s)}(g(m-1))$.
+  Then $g(m-1) \leadsto_{g(s)} w$, that is, $w$ is reachable from $g(m-1)$
+  without passing through $g(s)$.
+  It therefore suffices to show that $w = g(m-1)$.
+  We prove this by induction on the length of a path witnessing reachability.
 
-  経路の長さが$0$のとき，$w = g(m-1)$である．
+  If the path has length $0$, then $w = g(m-1)$.
 
-  経路の長さが$1$以上のとき，$b \in [m]$とし，頂点$b$までは正しいとする．
-  すなわち，$g(m-1) \leadsto_{g(s)} b$であり，$b = g(m-1)$であると仮定する．
-  このとき，$c \in [m]$に対し，$b \sim_{g(s)} c$であるとし，$c = g(m-1)$となることを示せばよい．
-  $g(m-1) \sim_{g(s)} c$であるから，$g(m-1) \ne c,\ c \ne g(s),\ C_{g(m-1), c} \ne 0$である．
-  $g|_{[m]}$の全射性から，ある$j' < m$を用いて$c = g(j')$と書ける．
-  よって，$m-1 \ne j', j' \ne s$である．
-  したがって，$g(s)$のbranch order性より，$\Model(m, s, m-1, j')$である．
-  ゆえに，$\Model(m, s, m-1, m-1)$から$c = g(j')= g(m-1)$であることが導かれる．
+  Suppose that the path has positive length, and let $b \in [m]$ be a vertex
+  such that the claim holds up to $b$.
+  That is, suppose that $g(m-1) \leadsto_{g(s)} b$ and that $b = g(m-1)$.
+  Let $c \in [m]$ satisfy $b \sim_{g(s)} c$.
+  It suffices to show that $c = g(m-1)$.
+  Since $g(m-1) \sim_{g(s)} c$, we have
+  $g(m-1) \ne c,\ c \ne g(s),\ C_{g(m-1), c} \ne 0$.
+  By the surjectivity of $g|_{[m]}$, there exists $j' < m$ such that
+  $c = g(j')$.
+  Hence, $m-1 \ne j'$ and $j' \ne s$.
+  Therefore, since $g$ is a branch order, we have $\Model(m, s, m-1, j')$.
+  It follows that $j' = s$, which is a contradiction.
 
-  逆の包含$B_{g(s)}(g(m-1)) \supseteq \{g(m-1)\}$は明らかである．
+  The reverse inclusion
+  $B_{g(s)}(g(m-1)) \supseteq \{g(m-1)\}$ is immediate.
 
-  以上より，$B_{g(s)}(g(m-1)) = \{g(m-1)\}$が示せたから，$\# B_{g(s)}(g(m-1)) = 1$がわかった．
+  Thus, we have shown that $B_{g(s)}(g(m-1)) = \{g(m-1)\}$,
+  and hence $\# B_{g(s)}(g(m-1)) = 1$.
 \end{proof}
 
 \begin{lemma}
@@ -327,28 +376,31 @@
   \lean{DynkinAux.simple_right}
   \leanok
   \uses{lem:DynkinAux.edge_values, lem:DynkinAux.no_Btilde}
-  $C$はGCMで，$S(C)$は正定値であるとする．
-  また，$g$は$C$の$s$に関するbranch orderであるとする．
-  $i \in \N$とし，$s \le i,\ i + 2 < m$とする．
-  このとき，以下が成り立つ：
+  Suppose that $C$ is a GCM and $S(C)$ is positive definite.
+  Also, suppose that $g$ is a branch order of $C$ with respect to $s$.
+  Let $i \in \N$ satisfy $s \le i$ and $i + 2 < m$.
+  Then the following holds:
   \begin{equation}
     \wt_g(i) = 1.
   \end{equation}
-  すなわち，分岐点より右側(添え字が大きい側)の枝の辺はすべて多重でない．
+  In other words, every edge in the branch to the right of the branch vertex
+  (that is, in the direction of increasing indices) is a simple edge.
 \end{lemma}
 
 \begin{proof}
-  $g$のbranch order性より，$1 \le s$と$s + 3 \le m$である．
-  仮定から，$i + 1 < m$である．
-  よって，$g$のbranch order性より，$C_{g(i), g(i + 1)} \ne 0$である．
-  補題~\ref{lem:DynkinAux.edge_values}の5パターンで場合分けする．
-  
-  $(C_{g(i), g(i + 1)}, C_{g(i + 1), g(i)}) = (-1, -1)$のとき，$\wt_g(i) = 1$となる．
+  Since $g$ is a branch order, we have $1 \le s$ and $s + 3 \le m$.
+  By the assumption, $i + 1 < m$.
+  Hence, since $g$ is a branch order, we have $C_{g(i), g(i + 1)} \ne 0$.
+  We proceed by case analysis on the five possibilities in
+  Lemma~\ref{lem:DynkinAux.edge_values}.
 
-  他4パターンは矛盾することを示す．
-  いずれの場合も，証明は全く同様である．
-  $2 \le \wt_g(i)$である．
-  $k \in \N,\ p : \map{\N}{[m]}$を以下で定める：
+  If $(C_{g(i), g(i + 1)}, C_{g(i + 1), g(i)}) = (-1, -1)$,
+  then $\wt_g(i) = 1$.
+
+  We show that the other four cases lead to a contradiction.
+  The proofs are exactly the same in all four cases.
+  We have $2 \le \wt_g(i)$.
+  Define $k \in \N$ and $p : \map{\N}{[m]}$ as follows:
   \begin{equation}
     k := i - s,\qquad
     p(a) := \begin{cases}
@@ -356,18 +408,22 @@
       g(m - 1), & \textrm{otherwise}.
     \end{cases}
   \end{equation}
-  補題~\ref{lem:DynkinAux.no_Btilde}を適用すれば矛盾が導かれる．
-  前提条件を確認する．
+  Applying Lemma~\ref{lem:DynkinAux.no_Btilde} yields a contradiction.
+  We verify its hypotheses.
 
-  $a, b < k + 4,\ p(a) = p(b)$とする．
-  $p$は$g$によって定まっているから，$g|_{[m]}$の単射性から$a = b$が導かれる．
+  Let $a, b < k + 4$ and suppose that $p(a) = p(b)$.
+  Since $p$ is defined in terms of $g$, the injectivity of $g|_{[m]}$
+  implies that $a = b$.
 
-  $a + 1 < k + 3$とする．
-  $p$を定義通りに書き直すと，$C_{p(a), p(a + 1)} = C_{g(s - 1 + a), g(s - 1 + a + 1)}$であり，これは$g$のbranch order性より$0$でない．
+  Suppose that $a + 1 < k + 3$.
+  Unfolding the definition of $p$, we have
+  $C_{p(a), p(a + 1)} = C_{g(s - 1 + a), g(s - 1 + a + 1)}$,
+  which is nonzero since $g$ is a branch order.
 
-  同様に，$C_{p(1), p(k + 3)} = C_{g(s - 1 + 1), g(m - 1)} \ne 0$である． 
+  Similarly,
+  $C_{p(1), p(k + 3)} = C_{g(s - 1 + 1), g(m - 1)} \ne 0$.
 
-  同様に，
+  Similarly,
   \begin{align}
     C_{p(k + 1), p(k + 2)} C_{p(k + 2), p(k + 1)}
     &= C_{g(s - 1 + (k + 1)), g(s - 1 + (k + 2))} C_{g(s - 1 + (k + 2)), g(s - 1 + (k + 1))} \\
@@ -375,7 +431,7 @@
     &= \wt_g(i) \\
     &\ge 2
   \end{align}
-  である．
+  as required.
 \end{proof}
 
 \begin{lemma}
@@ -383,18 +439,20 @@
   \lean{DynkinAux.simple_leaf}
   \leanok
   \uses{lem:DynkinAux.edge_values, lem:DynkinAux.no_Btilde}
-  $C$はGCMで，$S(C)$は正定値であるとする．
-  また，$g$は$C$の$s$に関するbranch orderであるとする．
-  このとき，次が成り立つ：
+  Suppose that $C$ is a GCM and $S(C)$ is positive definite.
+  Also, suppose that $g$ is a branch order of $C$ with respect to $s$.
+  Then the following holds:
   \begin{equation}
     C_{g(s), g(m-1)} C_{g(m-1), g(s)} = 1.
   \end{equation}
-  すなわち，分岐点$g(s)$から1つだけ生えている頂点$g(m-1)$に繋がる枝は多重でない．
+  In other words, the edge connecting the branch vertex $g(s)$
+  to the vertex $g(m-1)$, which is the only vertex in that branch,
+  is a simple edge.
 \end{lemma}
 
 \begin{proof}
-  補題~\ref{lem:DynkinAux.simple_right}と同様に示せる．
-  その際，$k \in \N,\ p : \map{\N}{[m]}$は以下で定める：
+  The proof is similar to that of Lemma~\ref{lem:DynkinAux.simple_right}.
+  In this case, define $k \in \N$ and $p : \map{\N}{[m]}$ as follows:
   \begin{equation}
     k := 0,\qquad
     p(a) := \begin{cases}
@@ -411,34 +469,42 @@
   \lean{DynkinAux.all_simple}
   \leanok
   \uses{lem:DynkinAux.simple_right, lem:DynkinAux.simple_leaf, lem:DynkinAux.edge_values}
-  $C$はGCMで，$S(C)$は正定値であるとする．
-  また，$g$は$C$の$s$に関するbranch orderであるとする．
-  $i, j < m$とし，$\Model(m, s, i, j)$とする．
-  このとき，次が成り立つ：
+  Suppose that $C$ is a GCM and $S(C)$ is positive definite.
+  Also, suppose that $g$ is a branch order of $C$ with respect to $s$.
+  Let $i, j < m$ and suppose that $\Model(m, s, i, j)$.
+  Then the following holds:
   \begin{equation}
     C_{g(i), g(j)} = -1.
   \end{equation}
-  すなわち，branch orderにおける辺はすべて多重でない．
+  In other words, every edge in the branch order is a simple edge.
 \end{lemma}
 
 \begin{proof}
-  $g$のbranch order性より，$1 \le s$と$s + 3 \le m$である．
-  また，$\Model(m, s, i, j)$より，$i \ne j$である．
-  branch order性から，$C_{g(i), g(j)} \ne 0$もわかる．
-  $C_{g(i), g(j)} C_{g(j), g(i)} = 1$であることを示す．
-  $\Model(m, s, i, j)$を場合分けする．
+  Since $g$ is a branch order, we have $1 \le s$ and $s + 3 \le m$.
+  Also, $\Model(m, s, i, j)$ implies that $i \ne j$.
+  By the branch order property, we also have $C_{g(i), g(j)} \ne 0$.
+  We show that $C_{g(i), g(j)} C_{g(j), g(i)} = 1$.
+  We proceed by case analysis on $\Model(m, s, i, j)$.
 
-  $i + 1 = j$かつ$j + 1 < m$のとき，$s \le i$であれば補題~\ref{lem:DynkinAux.simple_right}より従う．
-  $s \le i$でないとき，補題~\ref{lem:DynkinAux.simple_right}を$g := \rev_m g,\ i := m - 3 - i$として適用すれば従う．
+  If $i + 1 = j$ and $j + 1 < m$, then the claim follows from
+  Lemma~\ref{lem:DynkinAux.simple_right} when $s \le i$.
+  Otherwise, it follows by applying Lemma~\ref{lem:DynkinAux.simple_right}
+  with $g := \rev_m g$ and $i := m - 3 - i$.
 
-  $j + 1 = i$かつ$i + 1 < m$のとき，全く同様に示せる．
+  If $j + 1 = i$ and $i + 1 < m$, the proof is exactly the same.
 
-  $i + 1 = m$かつ$j = s$のとき，補題~\ref{lem:DynkinAux.simple_leaf}より従う．
+  If $i + 1 = m$ and $j = s$, the claim follows from
+  Lemma~\ref{lem:DynkinAux.simple_leaf}.
 
-  $j + 1 = m$かつ$i = s$のときも，補題~\ref{lem:DynkinAux.simple_leaf}より従う．
+  The case $j + 1 = m$ and $i = s$ also follows from
+  Lemma~\ref{lem:DynkinAux.simple_leaf}.
 
-  したがって，$C_{g(i), g(j)} C_{g(j), g(i)} = 1$であることがわかった．
-  補題~\ref{lem:DynkinAux.edge_values}の5パターンのうち，$C_{g(i), g(j)} C_{g(j), g(i)} = 1$となるのは$(C_{g(i), g(j)}, C_{g(j), g(i)}) = (-1, -1)$のみである．
+  Therefore, we have shown that
+  $C_{g(i), g(j)} C_{g(j), g(i)} = 1$.
+  Among the five possibilities in Lemma~\ref{lem:DynkinAux.edge_values},
+  the only one for which
+  $C_{g(i), g(j)} C_{g(j), g(i)} = 1$ is
+  $(C_{g(i), g(j)}, C_{g(j), g(i)}) = (-1, -1)$.
 \end{proof}
 
 \begin{definition}
@@ -446,7 +512,7 @@
   \lean{DynkinAux.modelMat}
   \leanok
   \uses{}
-  $m, s, i, j \in \N$に対し，$M(m, s)_{ij} \in \Z$を以下で定める：
+  For $m, s, i, j \in \N$, we define $M(m, s)_{ij} \in \Z$ as follows:
   \begin{equation}
     M(m, s)_{ij} := \begin{cases}
       2, & i = j, \\
@@ -461,19 +527,20 @@
   \lean{DynkinAux.entry_modelMat}
   \leanok
   \uses{lem:DynkinAux.all_simple}
-  $C$はGCMで，$S(C)$は正定値であるとする．
-  また，$g$は$C$の$s$に関するbranch orderであるとする．
-  このとき，任意の$i, j < m$に対し，次が成り立つ：
+  Suppose that $C$ is a GCM and $S(C)$ is positive definite.
+  Also, suppose that $g$ is a branch order of $C$ with respect to $s$.
+  Then, for any $i, j < m$, the following holds:
   \begin{equation}
     C_{g(i), g(j)} = M(m, s)_{ij}.
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  $\M(m, s)_{ij}$の定義通りに場合分けする．
-  $i = j$のとき，$GCM$性より従う．
-  $\Model(m, s, i, j)$のとき，補題~\ref{lem:DynkinAux.all_simple}より従う．
-  それ以外のとき，branch order性の\ref{enum:branch_order_adj}より従う．
+  We proceed by case analysis according to the definition of $M(m, s)_{ij}$.
+  If $i = j$, the claim follows from the GCM property.
+  If $\Model(m, s, i, j)$, it follows from Lemma~\ref{lem:DynkinAux.all_simple}.
+  In all other cases, it follows from condition \ref{enum:branch_order_adj}
+  of the branch order property.
 \end{proof}
 
 \begin{lemma}
@@ -481,16 +548,20 @@
   \lean{DynkinAux.typeD}
   \leanok
   \uses{lem:DynkinAux.cartanEquiv_of_order, lem:DynkinAux.entry_modelMat}
-  $C$はGCMで，$S(C)$は正定値であるとする．
-  また，$g$は$C$の$s$に関するbranch orderであるとする．
-  さらに，$s + 3 = m$とする．
-  このとき，$C$はCartan行列$D_m$とCartan同値である．
+  Suppose that $C$ is a GCM and $S(C)$ is positive definite.
+  Also, suppose that $g$ is a branch order of $C$ with respect to $s$.
+  Furthermore, suppose that $s + 3 = m$.
+  Then $C$ is Cartan-equivalent to the Cartan matrix $D_m$.
 \end{lemma}
 
 \begin{proof}
-  補題~\ref{lem:DynkinAux.cartanEquiv_of_order}を$X := D_m,\ \pi := \id_{[m]}$として適用すると，$C_{g(k), g(l)} = (D_m)_{kl}$を示せば十分である．
-  補題~\ref{lem:DynkinAux.entry_modelMat}より，$C_{g(k), g(l)} = M(m, s)_{kl}$である．
-  $M(m, s)_{kl}$と$(D_m)_{kl}$を定義通り展開し場合分けすると，両者が等しいことが従う．
+  Applying Lemma~\ref{lem:DynkinAux.cartanEquiv_of_order} with
+  $X := D_m,\ \pi := \id_{[m]}$, it suffices to show that
+  $C_{g(k), g(l)} = (D_m)_{kl}$.
+  By Lemma~\ref{lem:DynkinAux.entry_modelMat}, we have
+  $C_{g(k), g(l)} = M(m, s)_{kl}$.
+  Expanding the definitions of $M(m, s)_{kl}$ and $(D_m)_{kl}$
+  and proceeding by case analysis, we obtain the desired equality.
 \end{proof}
 
 \begin{lemma}
@@ -498,22 +569,29 @@
   \lean{DynkinAux.typeE}
   \leanok
   \uses{}
-  $C$はGCMで，$S(C)$は正定値であるとする．
-  また，$g$は$C$の$s$に関するbranch orderであるとする．
-  さらに，$s + 4 = m,\ 2 \le s \le 4$とする．
-  このとき，$C$はCartan行列$E_6, E_7, E_8$のいずれかとCartan同値である．
+  Suppose that $C$ is a GCM and $S(C)$ is positive definite.
+  Also, suppose that $g$ is a branch order of $C$ with respect to $s$.
+  Furthermore, suppose that $s + 4 = m,\ 2 \le s \le 4$.
+  Then $C$ is Cartan-equivalent to one of the Cartan matrices
+  $E_6, E_7, E_8$.
 \end{lemma}
 
 \begin{proof}
-  $s = 2, 3, 4$のいずれかであり，それぞれ$C$は$E_6, E_7, E_8$とCartan同値である．
-  いずれの場合も同様に示せる．
-  $\pi_m : \map{[m]}{\N}$とし，$\pi_m(i)$は以下で定めるベクトル$v_m$の第$i$成分とする：
+  We have $s = 2, 3$, or $4$, and in each case $C$ is Cartan-equivalent
+  to $E_6, E_7$, or $E_8$, respectively.
+  The proof is similar in all three cases.
+  Let $\pi_m : \map{[m]}{\N}$, and define $\pi_m(i)$ to be the $i$-th
+  component of the following vector $v_m$:
   \begin{gather}
     v_6 := \transpose{(0, 5, 1, 2, 3, 4)}, \\
     v_7 := \transpose{(5, 6, 4, 3, 2, 1 ,0)}, \\
     v_8 := \transpose{(6, 7, 5, 4, 3, 2, 1, 0)}.
   \end{gather}
-  補題~\ref{lem:DynkinAux.cartanEquiv_of_order}を$X := E_m,\ \pi := \pi_m$として適用すると，$C_{g(\pi_m(k)), g(\pi_m(l))} = (E_m)_{kl}$を示せば十分である．
-  補題~\ref{lem:DynkinAux.entry_modelMat}より，$C_{g(\pi_m(k)), g(\pi_m(l))} = M(m, s)_{\pi_m(k), \pi_m(l)}$である．
-  $M(m, s)_{\pi_m(k), \pi_m(l)}$と$(E_m)_{kl}$を定義通り展開し場合分けすると，両者が等しいことが従う．
+  Applying Lemma~\ref{lem:DynkinAux.cartanEquiv_of_order} with
+  $X := E_m,\ \pi := \pi_m$, it suffices to show that
+  $C_{g(\pi_m(k)), g(\pi_m(l))} = (E_m)_{kl}$.
+  By Lemma~\ref{lem:DynkinAux.entry_modelMat}, we have
+  $C_{g(\pi_m(k)), g(\pi_m(l))} = M(m, s)_{\pi_m(k), \pi_m(l)}$.
+  Expanding the definitions of $M(m, s)_{\pi_m(k), \pi_m(l)}$ and
+  $(E_m)_{kl}$ and proceeding by case analysis, we obtain the desired equality.
 \end{proof}

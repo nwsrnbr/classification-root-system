@@ -1,4 +1,4 @@
-\subsection{対称化行列}
+\subsection{Symmetrized Matrices}
 
 \filebox{
   RootSystem.SymmMatrix.Basic,
@@ -6,15 +6,16 @@
   RootSystem.SymmMatrix.ExtendedDeterminant
 }
 
-以下$C \in \M_n(\Z)$とする．
+Throughout this subsection, let $C \in \M_n(\Z)$.
 
 \begin{definition}
   \label{def:SymmMatrix}
   \lean{SymmMatrix}
   \leanok
-  この定義内では，$C \in \M_\iota(\Z)$とする．
-  ただし，$\M_\iota(\Z)$は$\iota$を行，列の添字集合とする$\Z$上の行列全体の集合である．
-  次のような行列$S(C)$を定める：
+  In this definition, let $C \in \M_\iota(\Z)$.
+  Here, $\M_\iota(\Z)$ denotes the set of all matrices over $\Z$
+  whose row and column indices are both taken from $\iota$.
+  Define a matrix $S(C)$ as follows:
   \begin{equation}
     S(C)_{ij} = \begin{cases}
       2, & i = j, \\
@@ -28,7 +29,7 @@
   \lean{SymmMatrix_isSymm}
   \leanok
   \uses{}
-  $S(C)$は対称行列である．
+  $S(C)$ is a symmetric matrix.
 \end{lemma}
 
 \begin{lemma}
@@ -36,22 +37,24 @@
   \lean{symmMatrix_off_diag_nonpos}
   \leanok
   \uses{}
-  $i \ne j$のとき，$S(C)_{ij} \le 0$である．
+  If $i \ne j$, then $S(C)_{ij} \le 0$.
 \end{lemma}
 
 \begin{definition}
   \label{def:Matrix.IsSimplyLaced}
   \lean{Matrix.IsSimplyLaced}
   \leanok
-  $C$の任意の非対角成分が$0$か$-1$のとき，$C$は\textbf{simply laced}であるという．
+  We say that $C$ is \textbf{simply laced} if every off-diagonal entry of $C$
+  is either $0$ or $-1$.
 \end{definition}
 
 \begin{lemma}
   \label{lem:SymmMatrix_eq_rfl}
   \lean{SymmMatrix_eq_rfl}
   \leanok
-  $C$はsimply laced，任意の対角成分は$2$，対称行列であるとする．
-  このとき，次が成り立つ：
+  Assume that $C$ is simply laced, has all diagonal entries equal to $2$,
+  and is symmetric.
+  Then the following holds:
   \begin{equation}
     S(C) = C.
   \end{equation}
@@ -62,7 +65,8 @@
   \lean{det_SymmMatrix_eq_rfl}
   \leanok
   \uses{lem:SymmMatrix_eq_rfl}
-  $C$が補題~\ref{lem:SymmMatrix_eq_rfl}の仮定を満たすとき，次が成り立つ：
+  If $C$ satisfies the assumptions of Lemma~\ref{lem:SymmMatrix_eq_rfl},
+  then the following holds:
   \begin{equation}
     \det S(C) = \det C.
   \end{equation}
@@ -72,7 +76,8 @@
   \label{lem:SymmMatrix_leadingSubmatrix_comm}
   \lean{SymmMatrix_leadingSubmatrix_comm}
   \leanok
-  対称化$S(*)$と$k \le n$次主小行列$*_k$をとる操作は可換である：
+  The operations of symmetrization $S(*)$ and taking the $k$-th leading
+  principal submatrix $*_k$ commute:
   \begin{equation}
     (S(C))_k = S(C_k).
   \end{equation}
@@ -83,7 +88,8 @@
   \lean{CartanMatrix.SymmMatrix_A_isTopLeftBlock}
   \leanok
   \uses{lem:SymmMatrix_leadingSubmatrix_comm, lem:CartanMatrix.A_leadingSubmatrix}
-  対称化しても表~\ref{table:CartanMatrix.A_leadingSubmatrix}の関係は変わらない．
+  The relationships in Table~\ref{table:CartanMatrix.A_leadingSubmatrix}
+  remain unchanged after symmetrization.
 \end{lemma}
 
 \begin{theorem}
@@ -91,12 +97,16 @@
   \lean{CartanMatrix.det_SymmMatrix_A}
   \leanok
   \uses{lem:det_SymmMatrix_eq_rfl, lem:CartanMatrix.ind_det}
-  表~\ref{table:CartanMatrix.det_A}の各$A_n, B_n, \ldots, G_2$に対し，対称化しても行列式は変わらない．
+  For each of the Cartan matrices $A_n, B_n, \ldots, G_2$ in
+  Table~\ref{table:CartanMatrix.det_A}, symmetrization does not change
+  the determinant.
 \end{theorem}
 
 \begin{proof}
-  $A_n, D_n, E_n$に関しては，simply lacedであるから補題~\ref{lem:det_SymmMatrix_eq_rfl}から従う．
-  その他に関しては，補題~\ref{lem:CartanMatrix.ind_det}を使って全く同様に帰納法で示せる．
+  Since $A_n, D_n, E_n$ are simply laced, the result follows from
+  Lemma~\ref{lem:det_SymmMatrix_eq_rfl}.
+  For the other types, the result can be proved by induction in exactly
+  the same way, using Lemma~\ref{lem:CartanMatrix.ind_det}.
 \end{proof}
 
 \begin{theorem}
@@ -104,9 +114,13 @@
   \lean{CartanMatrix.det_SymmMatrix_A_tilde}
   \leanok
   \uses{lem:det_SymmMatrix_eq_rfl, lem:CartanMatrix.ind_det}
-  表~\ref{table:CartanMatrix.det_A_tilde}の各$\widetilde{A}_n, \widetilde{B}_n, \ldots, \widetilde{G}_2$に対し，対称化しても行列式は変わらない．
+  For each of the extended Cartan matrices
+  $\widetilde{A}_n, \widetilde{B}_n, \ldots, \widetilde{G}_2$
+  in Table~\ref{table:CartanMatrix.det_A_tilde}, symmetrization does not
+  change the determinant.
 \end{theorem}
 
 \begin{proof}
-  上の定理~\ref{thm:CartanMatrix.det_SymmMatrix_A}と全く同様である．
+  The proof is exactly the same as that of the preceding
+  Theorem~\ref{thm:CartanMatrix.det_SymmMatrix_A}.
 \end{proof}

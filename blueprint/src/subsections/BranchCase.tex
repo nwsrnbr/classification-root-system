@@ -1,26 +1,27 @@
-\subsection{3分岐の分類2}
+\subsection{Classification of 3-Branch Vertices (II)}
 
 \filebox{
   RootSystem.Classification.Branch.BranchCase
 }
 
-引き続き，$m \in \N,\ C \in \M_m(\Z)$とする．
+As before, let $m \in \N$ and $C \in \M_m(\Z)$.
 
 \begin{lemma}
   \label{lem:DynkinAux.leaf_of_branchSize_one}
   \lean{DynkinAux.leaf_of_branchSize_one}
   \leanok
   \uses{}
-  $u, v \in [m]$とし，$v \ne u,\ \#B_u(v) = 1$とする．
-  このとき，任意の$w \in [m]$に対し，$w \ne u, v$ならば$C_{vw} = 0$である．
+  Let $u, v \in [m]$ satisfy $v \ne u$ and $\#B_u(v) = 1$.
+  Then, for any $w \in [m]$, if $w \ne u, v$, we have $C_{vw} = 0$.
 \end{lemma}
 
 \begin{proof}
-  背理法による．
-  $C_{vw} \ne 0$と仮定する．
-  $\#B_u(v) = 1$であるから，$B_u(v) = \{a\}$と表せる．
-  $B_u(v)$とは，$u$を通らずに$v$に到達可能な頂点の集合であったから，$v, w \in B_u(v)$である．
-  すると，$v = w = a$となるが，これは矛盾する．
+  We argue by contradiction.
+  Suppose that $C_{vw} \ne 0$.
+  Since $\#B_u(v) = 1$, we can write $B_u(v) = \{a\}$.
+  By definition, $B_u(v)$ is the set of vertices reachable from $v$
+  without passing through $u$. Hence, $v, w \in B_u(v)$.
+  It follows that $v = w = a$, which is a contradiction.
 \end{proof}
 
 \begin{lemma}
@@ -28,14 +29,14 @@
   \lean{DynkinAux.exists_leaf_nbr}
   \leanok
   \uses{thm:branchSize_bounds}
-  $C$はGCMであり，$S(C)$は正定値であるとする．
-  また，$u \in [m],\ \deg(u) = 3$とする．
-  このとき，$v \in N(u)$で，$\#B_u(v) = 1$となるようなものが存在する．
+  Suppose that $C$ is a GCM and $S(C)$ is positive definite.
+  Also, let $u \in [m]$ satisfy $\deg(u) = 3$.
+  Then there exists $v \in N(u)$ such that $\#B_u(v) = 1$.
 \end{lemma}
 
 \begin{proof}
-  $\deg(u) = 3$であるから，$N(u) = \{x, y, z\}$と表せる．
-  定理~\ref{thm:branchSize_bounds}より，これを満たす$v$は存在する．
+  Since $\deg(u) = 3$, we can write $N(u) = \{x, y, z\}$.
+  The claim follows from Theorem~\ref{thm:branchSize_bounds}.
 \end{proof}
 
 \begin{lemma}
@@ -43,148 +44,189 @@
   \lean{DynkinAux.exists_branchOrder}
   \leanok
   \uses{lem:DynkinAux.exists_leaf_nbr, thm:exists_path_order, lem:DynkinAux.leaf_of_branchSize_one, thm:no_cycle, lem:DynkinAux.three_le_degree}
-  $C$はGCMでindecomposableであり，$S(C)$は正定値であるとする．
-  また，$u \in [m],\ \deg(u) = 3$とする．
-  さらに，任意の$v \in [m]$に対し，$v \ne u$ならば$\deg(v) \le 2$であるとする．
-  このとき，$g : \map{\N}{[m]}$と$s \in \N$で，$g$は$s$に関するbranch orderかつ$g(s) = u$となるようなものが存在する．
+  Suppose that $C$ is a GCM and is indecomposable, and that $S(C)$ is
+  positive definite.
+  Also, let $u \in [m]$ satisfy $\deg(u) = 3$.
+  Furthermore, suppose that $\deg(v) \le 2$ for every $v \in [m]$
+  with $v \ne u$.
+  Then there exist $g : \map{\N}{[m]}$ and $s \in \N$ such that
+  $g$ is a branch order with respect to $s$ and $g(s) = u$.
 \end{lemma}
 
 \begin{proof}
-  補題~\ref{lem:DynkinAux.exists_leaf_nbr}より，$v_1 \in N(u)$で$\#B_u(v_1) = 1$となるものがとれる．
-  $N(u)$の定義より，$C_{uv_1} \ne 0,\ u \ne v_1$である．
-  $\alpha = \set{x}{x \ne v_1}$とする．
-  定理~\ref{thm:exists_path_order}を適用したい．
-  前提条件を確認する．
-  \ref{enum:hsymm}, \ref{enum:hirr}はよい．
+  By Lemma~\ref{lem:DynkinAux.exists_leaf_nbr}, we can choose
+  $v_1 \in N(u)$ such that $\#B_u(v_1) = 1$.
+  By the definition of $N(u)$, we have $C_{uv_1} \ne 0$ and $u \ne v_1$.
+  Set $\alpha = \set{x}{x \ne v_1}$.
+  We apply Theorem~\ref{thm:exists_path_order}.
+  We verify its hypotheses.
+  Conditions \ref{enum:hsymm} and \ref{enum:hirr} are immediate.
 
-  \ref{enum:hconn}を確認する．
-  $S \subseteq \alpha$とし，$S \ne \emptyset, \alpha$とする．
-  以下を満たす$a, b \in \alpha$の存在を示せばよい：
+  We verify \ref{enum:hconn}.
+  Let $S \subseteq \alpha$ satisfy $S \ne \emptyset, \alpha$.
+  It suffices to show that there exist $a, b \in \alpha$ satisfying
+  the following conditions:
   \begin{equation}
     a \in S,\quad
     b \notin S,\quad
     a \ne b,\quad
     C_{ab} \ne 0.
   \end{equation}
-  $u \in S$かどうかで場合分けする．
+  We proceed by cases according to whether $u \in S$.
 
-  $u \in S$とする．
-  $C$のindecomposable性より，$i, j \in [m]$で，以下を満たすものが存在する(定義~\ref{def:IsIndecomposable})：
+  Suppose that $u \in S$.
+  Since $C$ is indecomposable, there exist $i, j \in [m]$
+  satisfying the following conditions (Definition~\ref{def:IsIndecomposable}):
   \begin{equation}
     i \in S \cup \{v_1\},\quad
     j \notin S \cup \{v_1\},\quad
     C_{ij} \ne 0.
   \end{equation}
-  このとき，$j \ne v_1$であるから$j \in \alpha$である．
-  $i \in S$のとき，$a := i,\ b := j$とすればよい．
-  $i \notin S$のとき，$i = v_1$である．
-  このとき，$j = u$なら$j \in S$，そうでないなら補題~\ref{lem:DynkinAux.leaf_of_branchSize_one}を$v := v_1 = i,\ w := j$として適用することにより，$C_{ij} = 0$となり，ともに矛盾する．
+  Since $j \ne v_1$, we have $j \in \alpha$.
+  If $i \in S$, we can take $a := i,\ b := j$.
+  If $i \notin S$, then $i = v_1$.
+  In this case, if $j = u$, then $j \in S$, a contradiction.
+  Otherwise, applying Lemma~\ref{lem:DynkinAux.leaf_of_branchSize_one}
+  with $v := v_1 = i$ and $w := j$ gives $C_{ij} = 0$,
+  which is also a contradiction.
 
-  $u \notin S$とする．
-  $C$のindecomposable性より，$i, j \in [m]$で，以下を満たすものが存在する(定義~\ref{def:IsIndecomposable})：
+  Suppose that $u \notin S$.
+  Since $C$ is indecomposable, there exist $i, j \in [m]$
+  satisfying the following conditions (Definition~\ref{def:IsIndecomposable}):
   \begin{equation}
     i \in S,\quad
     j \notin S,\quad
     C_{ij} \ne 0.
   \end{equation}
-  このとき，$j \ne v_1$であることを背理法により示す．
-  $j = v_1$と仮定する．
-  もし，$i \ne u$ならば，補題~\ref{lem:DynkinAux.leaf_of_branchSize_one}を$v := v_1 = j,\ w := i$として適用することにより，$C_{ij} = 0$となるが，これは矛盾する．
-  よって，$i = u$がわかるが，これは$u \notin S$であることに矛盾する．
-  したがって，$j \ne v_1$であるから$j \in \alpha$である．
-  ゆえに，$a := i,\ b := j$とすればよい．
+  We show by contradiction that $j \ne v_1$.
+  Suppose that $j = v_1$.
+  If $i \ne u$, then applying Lemma~\ref{lem:DynkinAux.leaf_of_branchSize_one}
+  with $v := v_1 = j$ and $w := i$ gives $C_{ij} = 0$,
+  which is a contradiction.
+  Therefore, we must have $i = u$, contradicting $u \notin S$.
+  Thus, $j \ne v_1$, and hence $j \in \alpha$.
+  We can therefore take $a := i,\ b := j$.
 
-  \ref{enum:hacyc}は定理~\ref{thm:no_cycle}より従う．
+  Condition \ref{enum:hacyc} follows from Theorem~\ref{thm:no_cycle}.
 
-  \ref{enum:hdeg}を確認する．
-  以下を仮定する：
+  We verify \ref{enum:hdeg}.
+  Suppose that
   \begin{gather}
     a \ne b,\quad C_{ab} \ne 0,\\
     a \ne c,\quad C_{ac} \ne 0,\\
     a \ne d,\quad C_{ad} \ne 0.
   \end{gather}
-  このとき，$b = c,\ b = d,\ c = d$のうち少なくとも1つは成り立つことを示せばよい．
-  背理法による．
-  $b, c, d$は相異なると仮定する．
-  $a = u$かどうかで場合分けする．
+  It suffices to show that at least one of $b = c,\ b = d,\ c = d$ holds.
+  We argue by contradiction.
+  Suppose that $b, c, d$ are pairwise distinct.
+  We proceed by cases according to whether $a = u$.
 
-  $a = u$とする．
-  $\{b, c, d, v_1\} \subseteq N(u)$であるから，$4 \le \#N(u) = \deg(u)$となるが，これは矛盾する．
+  Suppose that $a = u$.
+  Since $\{b, c, d, v_1\} \subseteq N(u)$, we obtain
+  $4 \le \#N(u) = \deg(u)$, which is a contradiction.
 
-  $a \ne u$とする．
-  補題~\ref{lem:DynkinAux.three_le_degree}より，$3 \le \deg(a)$であるが，これは補題の仮定に矛盾する．
+  Suppose that $a \ne u$.
+  By Lemma~\ref{lem:DynkinAux.three_le_degree}, we have $3 \le \deg(a)$,
+  which contradicts the assumption of the lemma.
 
-  以上より，定理~\ref{thm:exists_path_order}の前提条件をすべて満たすことがわかった．
-  よって，$\#\alpha = m - 1$であるから，以下を満たす$g' : \map{\N}{\alpha}$が存在する：
+  We have now verified all the hypotheses of
+  Theorem~\ref{thm:exists_path_order}.
+  Since $\#\alpha = m - 1$, there exists $g' : \map{\N}{\alpha}$
+  satisfying the following conditions:
   \begin{enumerate}[label=(\arabic*)]
-    \item $g'|_{[m-1]}$は単射である．
-    \item $g'|_{[m-1]}$は全射である．
-    \item $i, j < m-1$のとき，$g'(i) \ne g'(j)\ \land\ C_{g'(i), g'(j)} \ne 0$と$i + 1 = j\ \lor\ j + 1 = i$は同値である．\label{enum:g'_adj}
+    \item The restriction $g'|_{[m-1]}$ is injective.
+    \item The restriction $g'|_{[m-1]}$ is surjective.
+    \item For $i, j < m-1$, the conditions
+      $g'(i) \ne g'(j)\ \land\ C_{g'(i), g'(j)} \ne 0$ and
+      $i + 1 = j\ \lor\ j + 1 = i$ are equivalent.
+      \label{enum:g'_adj}
   \end{enumerate}
-  $g : \map{\N}{[m]}$を以下で定める：
+  Define $g : \map{\N}{[m]}$ as follows:
   \begin{equation}
     g(i) := \begin{cases}
       g'(i) & i < m - 1,\\
       v_1 & \textrm{otherwise}.
     \end{cases}
   \end{equation}
-  $u \in \alpha$であるから，$g'|_{[m-1]}$の全射性より，$g'(s) = u$となる$s < m - 1$が存在する．
-  $g(s) = g'(s) = u$である．
+  Since $u \in \alpha$, the surjectivity of $g'|_{[m-1]}$ gives
+  some $s < m - 1$ such that $g'(s) = u$.
+  Thus, $g(s) = g'(s) = u$.
 
-  branch order性の\ref{enum:branch_order_adj}を示す．
-  $i, j < m$とする．
-  $i \ne j$かつ$C_{g(i), g(j)} \ne 0$であることと，$\Model(m, s, i, j)$であることが同値であることを示せばよい．
-  $i, j < m - 1$かどうかの4つに場合分けする．
-  
-  $i, j < m - 1$のとき，$C_{g(i), g(j)} = C_{g'(i), g'(j)}$である，
-  $g'$に関する性質\ref{enum:g'_adj}から従う．
+  We show condition \ref{enum:branch_order_adj} of the branch order property.
+  Let $i, j < m$.
+  It suffices to show that
+  $i \ne j$ and $C_{g(i), g(j)} \ne 0$ are equivalent to
+  $\Model(m, s, i, j)$.
+  We proceed by case analysis on the four possibilities according to
+  whether $i, j < m - 1$.
 
-  $i < m - 1,\ j = m - 1$のとき，$C_{g(i), g(j)} = C_{g'(i), v_1}$である．
-  $C_{g'(i), v_1} \ne 0$とする．
-  もし，$g'(i) \ne u$ならば，補題~\ref{lem:DynkinAux.leaf_of_branchSize_one}を$v := v_1,\ w := g'(i)$として適用することにより，$C_{g'(i), v_1} = 0$となるが，これは矛盾する．
-  よって，$g'(i) = u$である．
-  $g'_{[m-1]}$の単射性より，$i = s$である．
-  したがって，$\Model(m, s, i, j)$である．
+  Suppose that $i, j < m - 1$.
+  Then $C_{g(i), g(j)} = C_{g'(i), g'(j)}$,
+  and the claim follows from property \ref{enum:g'_adj} of $g'$.
 
-  $i = m - 1,\ j < m - 1$のときも全く同様にして示せる．
+  Suppose that $i < m - 1$ and $j = m - 1$.
+  Then $C_{g(i), g(j)} = C_{g'(i), v_1}$.
+  Suppose that $C_{g'(i), v_1} \ne 0$.
+  If $g'(i) \ne u$, then applying
+  Lemma~\ref{lem:DynkinAux.leaf_of_branchSize_one}
+  with $v := v_1$ and $w := g'(i)$ gives
+  $C_{g'(i), v_1} = 0$, a contradiction.
+  Hence, $g'(i) = u$.
+  By the injectivity of $g'|_{[m-1]}$, we have $i = s$.
+  Therefore, $\Model(m, s, i, j)$.
 
-  $i, j = m - 1$のとき，明らかである．
+  The case $i = m - 1$ and $j < m - 1$ follows in exactly the same way.
 
-  branch order性の単射性\ref{enum:branch_order_inj}を示す．
-  $i, j < m$とし，$g(i) = g(j)$とする．
-  $i, j < m - 1$のとき，$g'_{[m-1]}$の単射性より，$i = j$である．
-  $i < m - 1,\ j = m - 1$のとき，$g'$の終域は$\alpha \not\ni v_1$であるから，$g(i) = g'(i) \ne v_1 = g(j)$であるから矛盾する．
-  $i = m - 1,\ j < m - 1$のときも同様に矛盾する．
-  $i, j = m - 1$のとき，明らかである．
+  The case $i, j = m - 1$ is immediate.
 
-  branch order性の全射性\ref{enum:branch_order_surj}を示す．
-  任意に$x \in [m]$をとる．
-  $x = v_1$のとき，$g(m-1) = v_1$であるから，全射性を満たす．
-  $x \ne v_1$のとき，$g'_{[m-1]}$の全射性より，適当な$i < m - 1$が存在して$g'(i) = x$である．
-  したがって，$g(i) = g'(i) = x$であるから，全射性を満たす．
+  We next show the injectivity condition
+  \ref{enum:branch_order_inj} of the branch order property.
+  Let $i, j < m$ and suppose that $g(i) = g(j)$.
+  If $i, j < m - 1$, then the injectivity of $g'|_{[m-1]}$ gives $i = j$.
+  If $i < m - 1$ and $j = m - 1$, then, since the codomain of $g'$
+  is $\alpha$ and $v_1 \notin \alpha$, we have
+  $g(i) = g'(i) \ne v_1 = g(j)$, a contradiction.
+  The case $i = m - 1$ and $j < m - 1$ leads to a contradiction in the
+  same way.
+  The case $i, j = m - 1$ is immediate.
 
-  branch order性の\ref{enum:branch_order_hs1}, \ref{enum:branch_order_hs2}を示すための準備をする．
-  任意に$x \in N(u)$をとる．
-  すると，隣接の定義から$C_{ux} \ne 0,\ u \ne x$である．
-  先ほど示した$g$の全射性より，適当な$j < m$を用いて$x = g(j)$と書ける．
-  $s = j$と仮定すると，$u = g(s) = g(j) = x \ne u$となり矛盾するから，$s \ne j$である．
-  また，$0 \ne C_{ux} = C_{g(s), g(j)}$である．
-  よって，branch order性の\ref{enum:branch_order_adj}より，$\Model(m, s, s, j)$である．
+  We next show the surjectivity condition
+  \ref{enum:branch_order_surj} of the branch order property.
+  Let $x \in [m]$ be arbitrary.
+  If $x = v_1$, then $g(m-1) = v_1$, so the surjectivity condition holds.
+  If $x \ne v_1$, then by the surjectivity of $g'|_{[m-1]}$,
+  there exists some $i < m - 1$ such that $g'(i) = x$.
+  Hence, $g(i) = g'(i) = x$, and the surjectivity condition follows.
 
-  branch order性の\ref{enum:branch_order_hs1}，すなわち$1 \le s$を示す．
-  背理法による．
-  $s = 0$と仮定する．
-  $N(u) \subseteq \{g(1), g(m-1)\}$を示す．
-  任意に$x \in N(u)$をとる．
-  先ほどの議論より，適当な$j < m$が存在して，$x = g(j)$かつ$\Model(m, 0, 0, j)$である．
-  $\Model(m, 0, 0, j)$の4パターンに場合分けすると，$x = g(j) = g(1), g(m-1)$がわかる．
-  したがって，$3 = \deg(u) = \#N(u) \le 2$となり．矛盾する．
+  We prepare to prove conditions \ref{enum:branch_order_hs1} and
+  \ref{enum:branch_order_hs2} of the branch order property.
+  Let $x \in N(u)$ be arbitrary.
+  By the definition of adjacency, we have $C_{ux} \ne 0$ and $u \ne x$.
+  By the surjectivity of $g$, which we have just proved, we can write
+  $x = g(j)$ for some $j < m$.
+  If $s = j$, then $u = g(s) = g(j) = x \ne u$, a contradiction.
+  Hence, $s \ne j$.
+  Also, $0 \ne C_{ux} = C_{g(s), g(j)}$.
+  Therefore, by condition \ref{enum:branch_order_adj} of the branch order
+  property, we have $\Model(m, s, s, j)$.
 
-  branch order性の\ref{enum:branch_order_hs2}，すなわち$s + 3 \le m$を示す．
-  これも，branch order性の\ref{enum:branch_order_hs1}と同様にして示せる．
-  $s < m - 1$であるから，$s + 3 \not\le m$と仮定すると，$s = m - 2$である．
-  このとき，全く同様にして，$N(u) \subseteq \{g(m-3), g(m-1)\}$がわかる．
-  よって，$3 = \deg(u) = \#N(u) \le 2$となり，矛盾する．
+  We prove condition \ref{enum:branch_order_hs1}, namely $1 \le s$.
+  We argue by contradiction.
+  Suppose that $s = 0$.
+  We show that $N(u) \subseteq \{g(1), g(m-1)\}$.
+  Let $x \in N(u)$ be arbitrary.
+  By the argument above, there exists some $j < m$ such that
+  $x = g(j)$ and $\Model(m, 0, 0, j)$.
+  Case analysis on the four possibilities in $\Model(m, 0, 0, j)$
+  shows that $x = g(j) = g(1)$ or $g(m-1)$.
+  Therefore, $3 = \deg(u) = \#N(u) \le 2$, a contradiction.
+
+  We prove condition \ref{enum:branch_order_hs2}, namely $s + 3 \le m$.
+  The proof is similar to that of condition \ref{enum:branch_order_hs1}.
+  Since $s < m - 1$, assuming $s + 3 \not\le m$ gives $s = m - 2$.
+  In this case, the same argument shows that
+  $N(u) \subseteq \{g(m-3), g(m-1)\}$.
+  Hence, $3 = \deg(u) = \#N(u) \le 2$, a contradiction.
 \end{proof}
 
 \begin{theorem}
@@ -192,35 +234,50 @@
   \lean{DynkinAux.classify_of_branchOrder}
   \leanok
   \uses{}
-  $C$はGCMであり，$S(C)$は正定値であるとする．
-  また，$g : \map{\N}{[m]},\ s \in \N$とし，$g$は$s$に関するbranch orderであるとする．
-  さらに，$\deg(g(s)) = 3$とする．
-  このとき，$C$はCartan行列$A_n, B_n, C_n, D_n, E_6, E_7, E_8, F_4, G_2$のいずれかとCartan同値である．
+  Suppose that $C$ is a GCM and $S(C)$ is positive definite.
+  Also, let $g : \map{\N}{[m]},\ s \in \N$, and suppose that
+  $g$ is a branch order with respect to $s$.
+  Furthermore, suppose that $\deg(g(s)) = 3$.
+  Then $C$ is Cartan-equivalent to one of the Cartan matrices
+  $A_n, B_n, C_n, D_n, E_6, E_7, E_8, F_4, G_2$.
 \end{theorem}
 
 \begin{proof}
-  branch order性より，$1 \le s,\ s + 3 \le m$である．
-  さらに，branch order性より，$g(s-1), g(s+1), g(m-1) \in N(g(s))$であり，これらの3つは相異なる．
-  補題~\ref{lem:DynkinAux.branchSize_last}, \ref{lem:DynkinAux.branchSize_pred}, \ref{lem:DynkinAux.branchSize_succ}より，以下が成り立つ：
+  Since $g$ is a branch order, we have $1 \le s$ and $s + 3 \le m$.
+  Moreover, by the branch order property,
+  $g(s-1), g(s+1), g(m-1) \in N(g(s))$, and these three vertices
+  are pairwise distinct.
+  By Lemmas~\ref{lem:DynkinAux.branchSize_last},
+  \ref{lem:DynkinAux.branchSize_pred}, and
+  \ref{lem:DynkinAux.branchSize_succ}, we have
   \begin{equation}
     \# B_{g(s)}(g(m-1)) = 1,\quad
     \# B_{g(s)}(g(s-1)) = s,\quad
     \# B_{g(s)}(g(s+1)) = m - 2 - s.
   \end{equation}
-  $s \le m - 2 - s$のとき，定理~\ref{thm:branchSize_bounds}より，$\# B_{g(s)}(g(s-1)) = 1$または$\# B_{g(s)}(g(s-1)) = 2$かつ$\# B_{g(s)}(g(s+1)) \le 4$である．
-  よって，$s = 1$または$s = 2$かつ$m - 2 - s \le 4$である．
-  $s \ge m - 2 - s$のときも同様にして，$m - 2 - s = 1$または$m - 2 - s = 2$かつ$s \le 4$である．
+  If $s \le m - 2 - s$, then by Theorem~\ref{thm:branchSize_bounds},
+  either $\# B_{g(s)}(g(s-1)) = 1$, or
+  $\# B_{g(s)}(g(s-1)) = 2$ and $\# B_{g(s)}(g(s+1)) \le 4$.
+  Hence, either $s = 1$, or $s = 2$ and $m - 2 - s \le 4$.
+  The case $s \ge m - 2 - s$ is similar: either $m - 2 - s = 1$,
+  or $m - 2 - s = 2$ and $s \le 4$.
 
-  以上をまとめると，以下のいずれかが成り立つ：
+  Combining these cases, at least one of the following holds:
   \begin{enumerate}[label=(\arabic*)]
-    \item $s + 3 = m$または$s = 1$
-    \item $s + 4 = m$かつ$2 \le s \le 4$
-    \item $s = 2$かつ$6 \le m \le 8$
+    \item $s + 3 = m$ or $s = 1$.
+    \item $s + 4 = m$ and $2 \le s \le 4$.
+    \item $s = 2$ and $6 \le m \le 8$.
   \end{enumerate}
 
-  (1)のとき，$s + 3 = m$ならそのまま，$s = 1$なら$\rev g$に補題~\ref{lem:DynkinAux.typeD}を適用すると，$C$はCartan行列$D_m$とCartan同値である．
+  In case (1), if $s + 3 = m$, the claim follows directly.
+  If $s = 1$, applying Lemma~\ref{lem:DynkinAux.typeD} to $\rev g$
+  shows that $C$ is Cartan-equivalent to the Cartan matrix $D_m$.
 
-  (2)のとき，補題~\ref{lem:DynkinAux.typeE}をそのまま適用すると，$C$はCartan行列$E_6, E_7, E_8$のいずれかとCartan同値である．
+  In case (2), applying Lemma~\ref{lem:DynkinAux.typeE} directly shows
+  that $C$ is Cartan-equivalent to one of the Cartan matrices
+  $E_6, E_7, E_8$.
 
-  (3)のとき，補題~\ref{lem:DynkinAux.typeE}を$\rev g$に適用すると，$C$はCartan行列$E_6, E_7, E_8$のいずれかとCartan同値である．
+  In case (3), applying Lemma~\ref{lem:DynkinAux.typeE} to $\rev g$
+  shows that $C$ is Cartan-equivalent to one of the Cartan matrices
+  $E_6, E_7, E_8$.
 \end{proof}

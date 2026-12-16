@@ -1,21 +1,21 @@
-\subsection{Dynkin graph}
+\subsection{Dynkin Graph}
 
 \filebox{
   RootSystem.Classification.DynkinGraph
 }
 
-ここでは$C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
+Throughout this section, let $C \in \M_n(\Z)$ and $I = \{0, 1, \ldots, n-1\}$.
 
 \begin{definition}
   \label{def:dynkinGraph}
   \lean{dynkinGraph}
   \leanok
-  $C$はGCMであるとする．
-  頂点が$I$である無向単純グラフを考える(頂点が$I$によって番号づけられていると考えてもよい)．
-  $C_{ij} \ne 0$かつ$i \ne j$ならば，頂点$i$と頂点$j$を辺で結ぶ．
-  このグラフを$C$の\textbf{Dynkin graph}という．
-  GCMの定義の$C_{ij} = 0 \iff C_{ji} = 0$より無向性が従う．
-  また，辺があるのは$i \ne j$であるときなので，自己ループがないことも従う．
+  Assume that $C$ is a GCM.
+  Consider an undirected simple graph whose vertex set is $I$ (equivalently, we may regard the vertices as being indexed by $I$).
+  If $C_{ij} \ne 0$ and $i \ne j$, join vertices $i$ and $j$ by an edge.
+  This graph is called the \textbf{Dynkin graph} of $C$.
+  Its undirectedness follows from the GCM condition $C_{ij} = 0 \iff C_{ji} = 0$.
+  Moreover, since an edge is introduced only when $i \ne j$, there are no self-loops.
 \end{definition}
 
 \begin{lemma}
@@ -23,58 +23,58 @@
   \lean{dynkinGraph_preconnected}
   \leanok
   \uses{}
-  $C$はGCMでindecomposableであるとする．
-  このとき，$C$のDynkin graphは連結である．
+  Assume that $C$ is a GCM and is indecomposable.
+  Then the Dynkin graph of $C$ is connected.
 \end{lemma}
 
 \begin{proof}
-  ある頂点$u, v\in I$があり，$u$から$v$への道がないとする．
-  $S$は$u$から道がある頂点全体の集合とする．
-  $u$から$u$へは道があるため，$u \in S$であり，$S$は空集合でない．
-  
-  $S = I$であることを示す．
-  $w \in I$で$w \notin S$なるものがあるとする．
-  すると，$S \ne I$である．
-  $S$は空集合でも全体集合でもないため，indecomposableの定義からある$i \in S$と$j \notin S$が存在して$C_{ij} \ne 0$である．
-  このとき，$i \ne j$であるから，$i$と$j$は辺で結ばれている．
-  すると，$u$から$i$への道と$i$と$j$を結ぶ辺から，$u$から$j$への道がある．
-  しかし，これは$j \in S$であることを意味し，矛盾する．
+  Suppose that there are vertices $u, v \in I$ such that there is no path from $u$ to $v$.
+  Let $S$ be the set of all vertices that are reachable from $u$.
+  Since there is a path from $u$ to itself, we have $u \in S$, so $S$ is nonempty.
 
-  したがって，$S = I$であるから無論$v \in S$である．
-  しかし，これは$u$から$v$への道があることを意味し，矛盾する．
+  We show that $S = I$.
+  Suppose that there exists $w \in I$ such that $w \notin S$.
+  Then $S \ne I$.
+  Since $S$ is neither the empty set nor the whole set, the definition of indecomposability gives some $i \in S$ and $j \notin S$ such that $C_{ij} \ne 0$.
+  In this case, $i \ne j$, so vertices $i$ and $j$ are joined by an edge.
+  A path from $u$ to $i$, followed by the edge connecting $i$ and $j$, gives a path from $u$ to $j$.
+  However, this means that $j \in S$, which is a contradiction.
+
+  Therefore, $S = I$, and hence $v \in S$.
+  However, this means that there is a path from $u$ to $v$, which is a contradiction.
 \end{proof}
 
 \begin{definition}
   \label{def:neighborSet}
   \lean{neighborSet}
   \leanok
-  集合$N(i)$を次で定める：
+  Define the set $N(i)$ as follows:
   \begin{equation}
     N(i) = N_C(i) := \set{j}{C_{ij} \ne 0\ \land\ i \ne j}.
   \end{equation}
-  つまり，$i$に隣接している頂点全体の集合である．
-  グラフ理論の言葉で\textbf{近傍}という．
-  今後，$i$と$j$が隣接しているとき，$i \sim j$と書くこともある．
+  In other words, this is the set of all vertices adjacent to $i$.
+  In graph theory, this is called the \textbf{neighborhood} of $i$.
+  In what follows, we may also write $i \sim j$ when $i$ and $j$ are adjacent.
 \end{definition}
 
 \begin{definition}
   \label{def:degree}
   \lean{degree}
   \leanok
-  $\deg(i) \in \N$を次のように定め，$C$の頂点$i$の\textbf{degree}という：
+  Define $\deg(i) \in \N$ as follows, and call it the \textbf{degree} of vertex $i$ in $C$:
   \begin{equation}
     \deg_C(i) = \deg(i) := \# N(i).
   \end{equation}
-  つまり，$C$のDynkin graphにおいて頂点$i$に隣接している頂点の数である．
+  In other words, this is the number of vertices adjacent to $i$ in the Dynkin graph of $C$.
 \end{definition}
 
 \begin{definition}
   \label{def:numOfBranch}
   \lean{numOfBranch}
   \leanok
-  $n(C) \in \N$を次のように定め，$C$の\textbf{branchの数}という：
+  Define $n(C) \in \N$ as follows, and call it the \textbf{number of branch vertices} of $C$:
   \begin{equation}
     n(C) := \# \set{i}{3 \le \deg(i)}.
   \end{equation}
-  つまり，$C$のDynkin graphにおいてY字や十字以上に分岐している頂点の数である．
+  In other words, this is the number of vertices in the Dynkin graph of $C$ at which the graph branches into at least three edges, forming a Y-shape, a cross, or a higher-degree branching.
 \end{definition}

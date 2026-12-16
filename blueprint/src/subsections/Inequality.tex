@@ -1,23 +1,23 @@
-\subsection{枝の長さ2}
+
+\subsection{Branches of Length (II)}
 
 \filebox{
-  RootSystem.Classification.Branch.Energy
+  RootSystem.Classification.Branch.Inequality
 }
 
-$C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
-この節からは，再び隣接の定義を
+Let $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$.
+From this section onward, we return to the original definition of adjacency:
 \begin{equation}
-  i \sim j \iff C_{ij} \ne 0\ \land\ i \ne j
+  i \sim j \iff C_{ij} \ne 0\ \land\ i \ne j.
 \end{equation}
-とする．
 
 \begin{definition}
   \label{def:adjExcl}
   \lean{adjExcl}
   \leanok
   \uses{}
-  $a, b, u \in I$とする．
-  $u$を除いたグラフにおいて，$a$と$b$が隣接しているとき，$a \sim_u b$と書く：
+  Let $a, b, u \in I$.
+  We write $a \sim_u b$ when $a$ and $b$ are adjacent in the graph obtained by removing $u$:
   \begin{equation}
     a \sim_u b
     :\iff a \ne b,\ a \ne u,\ b \ne u,\ C_{ab} \ne 0.
@@ -29,20 +29,20 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{reachExcl}
   \leanok
   \uses{}
-  $u, v, w \in I$とする．
-  $u$を通らずに$v$から$w$まで到達可能なとき，すなわち頂点列$v = v_0, v_1, \ldots, v_k = w$が存在して，$v_i \in S$かつ$v_i \sim_u v_{i+1}$を満たすとき，$v \leadsto_u w$と書く．
+  Let $u, v, w \in I$.
+  We write $v \leadsto_u w$ when $w$ is reachable from $v$ in the graph obtained by deleting the vertex $u$, that is, when there exists a finite sequence of vertices $v = v_0, v_1, \ldots, v_k = w$ such that $v_i \sim_u v_{i+1}$ for every $0 \le i < k$.
 \end{definition}
 
 \begin{definition}
   \label{def:branchSet}
   \lean{branchSet}
   \leanok
-  $u, v \in I$とする．
-  集合$B_u(v) \subseteq I$を以下で定める：
+  Let $u, v \in I$.
+  Define the set $B_u(v) \subseteq I$ by
   \begin{equation}
     B_u(v) := \set{w}{v \leadsto_u w}.
   \end{equation}
-  つまり，頂点$u$を削除した後に$v$と繋がっている頂点たちの集合である．
+  In other words, this is the set of vertices connected to $v$ after removing the vertex $u$.
 \end{definition}
 
 \begin{lemma}
@@ -50,8 +50,8 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{branchFinset_refl}
   \leanok
   \uses{}
-  $u, v \in I$とする．
-  このとき，$v \in B_u(v)$が成り立つ．
+  Let $u, v \in I$.
+  Then, $v \in B_u(v)$.
 \end{lemma}
 
 \begin{lemma}
@@ -59,23 +59,24 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{branch_connected}
   \leanok
   \uses{}
-  $u, v \in I$とする．
-  このとき，任意の$w \in B_u(v)$に対し，$B_u(v)$内のみを通って$v$から$w$まで到達可能である：
+  Let $u, v \in I$.
+  Then, for every $w \in B_u(v)$, there is a path from $v$ to $w$ using only vertices in $B_u(v)$:
   \begin{equation}
     v \reach{B_u(v)} w.
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  頂点に関する帰納法で示す．
+  We prove the claim by induction on the vertices.
 
-  $w = v$のときはよい．
+  The case $w = v$ is immediate.
 
-  $w = a$までは正しい，すなわち$v \reach{B_u(v)} a$とする．
-  $v \leadsto_u a,\ a \sim_u b$とし，$v \reach{B_u(v)} b$を示す．
-  $v \leadsto_u a$より$a \in B_u(v)$である．
-  さらに，$a \sim_u b$であるから$b \in B_u(v)$である．
-  したがって，$a \reach{B_u(v)} b$であるから$v \reach{B_u(v)} b$である．
+  Suppose that the claim holds up to $w = a$, that is, suppose that $v \reach{B_u(v)} a$.
+  Let $v \leadsto_u a,\ a \sim_u b$.
+  We show that $v \reach{B_u(v)} b$.
+  Since $v \leadsto_u a$, we have $a \in B_u(v)$.
+  Moreover, since $a \sim_u b$, we have $b \in B_u(v)$.
+  Hence, $a \reach{B_u(v)} b$, and therefore $v \reach{B_u(v)} b$.
 \end{proof}
 
 \begin{lemma}
@@ -83,8 +84,8 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{branch_marking}
   \leanok
   \uses{lem:branch_energy_strong, lem:branch_connected}
-  $C$はGCMとし，$u, v \in I$とする．
-  このとき，$y := \transpose{(y_0, \ldots, y_{n-1})} \in \R^n$で以下を満たすものが存在する：
+  Assume that $C$ is a GCM, and let $u, v \in I$.
+  Then, there exists $y := \transpose{(y_0, y_1, \ldots, y_{n-1})} \in \R^n$ satisfying the following:
   \begin{enumerate}[label = (y\arabic*)]
     \item $\forall i \in I,\ 0 \le y_i$.
     \item $\forall i \in I,\ i \notin B_u(v) \implies y_i = 0$.
@@ -94,9 +95,9 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
 \end{lemma}
 
 \begin{proof}
-  $v \in B_u(v)$である．
-  補題~\ref{lem:branch_connected}より，補題~\ref{lem:branch_energy_strong}の前提条件は，$K := B_u(v),\ r := v$とすれば満たされる．
-  このとき，補題~\ref{lem:branch_energy_strong}の主張は，まさに示したい(1), (2), (4)である．
+  We have $v \in B_u(v)$.
+  By Lemma~\ref{lem:branch_connected}, the assumptions of Lemma~\ref{lem:branch_energy_strong} are satisfied by taking $K := B_u(v),\ r := v$.
+  The conclusion of Lemma~\ref{lem:branch_energy_strong} is precisely the desired statements (1), (2), and (4).
 \end{proof}
 
 \begin{lemma}
@@ -104,17 +105,18 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{reachExcl_ne_u}
   \leanok
   \uses{}
-  $u, v, w \in I$とし，$v \leadsto_u w,\ v \ne u$とする．
-  このとき，$w \ne u$である．
+  Let $u, v, w \in I$, and suppose that $v \leadsto_u w$ and $v \ne u$.
+  Then, $w \ne u$.
 \end{lemma}
 
 \begin{proof}
-  $v$から$w$への道の長さに関する帰納法による．
+  We use induction on the length of a path from $v$ to $w$.
 
-  $w = v$のときはよい．
-  $w = a$までは正しい，すなわち$a \ne u$とする．
-  $v \leadsto_u a,\ a \sim_u b$とし，$b \ne u$を示す．
-  $a \sim_u b$より従う．
+  The case $w = v$ is immediate.
+  Suppose that the claim holds up to $w = a$, that is, suppose that $a \ne u$.
+  Let $v \leadsto_u a,\ a \sim_u b$.
+  We show that $b \ne u$.
+  This follows from $a \sim_u b$.
 \end{proof}
 
 \begin{lemma}
@@ -122,13 +124,14 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{u_notMem_branch}
   \leanok
   \uses{lem:reachExcl_ne_u}
-  $u, v \in I$とし，$v \ne u$とする．
-  このとき，$u \notin B_u(v)$である．
+  Let $u, v \in I$, and suppose that $v \ne u$.
+  Then, $u \notin B_u(v)$.
 \end{lemma}
 
 \begin{proof}
-  $v \not \leadsto_u u$を示せばよい．
-  $v \leadsto_u u$と仮定すると，補題~\ref{lem:reachExcl_ne_u}より$u \ne u$となり，矛盾する．
+  It suffices to show that $v \not\leadsto_u u$.
+  Suppose that $v \leadsto_u u$.
+  Then, by Lemma~\ref{lem:reachExcl_ne_u}, we obtain $u \ne u$, which is a contradiction.
 \end{proof}
 
 \begin{lemma}
@@ -136,17 +139,17 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{neighborSet_eq_triple}
   \leanok
   \uses{}
-  $u \in I,\ \deg(u) = 3$とし，$v_1, v_2, v_3 \in N(u)$は相異なるとする．
-  このとき，以下が成り立つ：
+  Let $u \in I$ with $\deg(u) = 3$, and suppose that $v_1, v_2, v_3 \in N(u)$ are pairwise distinct.
+  Then, the following holds:
   \begin{equation}
     N(u) = \{v_1, v_2, v_3\}.
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  $\{v_1, v_2, v_3\} \subseteq N(u)$であるから，$\# N(u) \le \# \{v_1, v_2, v_3\}$を示せばよい．
-  $\# \{v_1, v_2, v_3\} = 3$である．
-  また，$\# N(u) = \deg(u) = 3$であるから成り立つ．
+  Since $\{v_1, v_2, v_3\} \subseteq N(u)$, it suffices to show that $\# N(u) \le \# \{v_1, v_2, v_3\}$.
+  We have $\# \{v_1, v_2, v_3\} = 3$.
+  Also, since $\# N(u) = \deg(u) = 3$, the desired equality follows.
 \end{proof}
 
 \begin{lemma}
@@ -154,9 +157,9 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{form_le_Gadj}
   \leanok
   \uses{}
-  $C$はGCMとする．
-  $x := \transpose{(x_0, \ldots, x_{n-1})} \in \R^n$とし，任意の$i$に対し，$0 \le x_i$であるとする．
-  このとき，以下が成り立つ：
+  Assume that $C$ is a GCM.
+  Let $x := \transpose{(x_0, \ldots, x_{n-1})} \in \R^n$, and suppose that $0 \le x_i$ for every $i$.
+  Then, the following holds:
   \begin{equation}
     \transpose{x} S(C) x
     \le 2 \sum_{i \in I} x_i ^ 2 - \sum_{i \in I} \sum_{j \in I} \bm{1}_{i \sim j}\ x_i x_j.
@@ -164,17 +167,17 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
 \end{lemma}
 
 \begin{proof}
-  二次形式を展開する：
+  Expand the quadratic form:
   \begin{equation}
     \transpose{x} S(C) x
     = \sum_{i \in I} x_i \left( \sum_{j \in I} S(C)_{ij} x_j \right).
   \end{equation}
-  また，任意の$i, j$に対し，次が成り立つことは容易に確かめられる($i = j,\ i \sim j$かどうかの4パターンをそれぞれ調べる)：
+  Also, it is straightforward to verify that, for any $i, j$, the following holds (by considering the four cases according to whether $i = j$ and whether $i \sim j$):
   \begin{equation}
     x_i S(C)_{ij} x_j
     \le \bm{1}_{i = j}\ 2 x_i x_j - \bm{1}_{i \sim j}\ x_i x_j.
   \end{equation}
-  よって，各項ごとに成り立つので，和を取れば主張が従う．
+  Since this inequality holds term by term, summing over all terms yields the desired result.
 \end{proof}
 
 \begin{lemma}
@@ -182,16 +185,17 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{only_neighbor_in_branch}
   \leanok
   \uses{}
-  $u, v_1, v_2, v_3 \in I$とし，$N(u) = \{v_1, v_2, v_3\}$とする．
-  $B_u(v_1) \cap B_u(v_2) = B_u(v_1) \cap B_u(v_3) = \emptyset$とする．
-  また，$i \in I$とし，$i \in B_u(v_1),\ u \sim i$とする．
-  このとき，$i = v_1$である．
+  Let $u, v_1, v_2, v_3 \in I$, and suppose that $N(u) = \{v_1, v_2, v_3\}$.
+  Assume that $B_u(v_1) \cap B_u(v_2) = B_u(v_1) \cap B_u(v_3) = \emptyset$.
+  Also, let $i \in I$, and suppose that $i \in B_u(v_1)$ and $u \sim i$.
+  Then, $i = v_1$.
 \end{lemma}
 
 \begin{proof}
-  $u \sim i$より$i \in N(u)$であるから，$i$は$v_1, v_2, v_3$のいずれかである．
-  また，$v_2 \in B_u(v_2),\ v_3 \in B_u(v_3)$である．
-  これらは$B_u(v_1)$と交わらないので，$i = v_1$がわかる．
+  Since $u \sim i$, we have $i \in N(u)$.
+  Hence, $i$ must be one of $v_1, v_2, v_3$.
+  Moreover, $v_2 \in B_u(v_2)$ and $v_3 \in B_u(v_3)$.
+  Since these sets are disjoint from $B_u(v_1)$, we conclude that $i = v_1$.
 \end{proof}
 
 \begin{lemma}
@@ -199,18 +203,18 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{branch_no_cross_edge}
   \leanok
   \uses{lem:reachExcl_ne_u}
-  $u, v, v' \in I$とし，$v \ne u,\ v' \ne u,\ B_u(v) \cap B_u(v') = \emptyset$であるとする．
-  また，$i \in B_u(v),\ j \in B_u(v')$とする．
-  このとき，$i \not \sim j$である．
+  Let $u, v, v' \in I$, and suppose that $v \ne u,\ v' \ne u,\ B_u(v) \cap B_u(v') = \emptyset$.
+  Also, let $i \in B_u(v),\ j \in B_u(v')$.
+  Then, $i \not\sim j$.
 \end{lemma}
 
 \begin{proof}
-  背理法で示す．
-  $i \sim j$と仮定する．
-  補題の仮定より$v \leadsto_u i,\ v' \leadsto_u j$である．
-  よって，補題~\ref{lem:reachExcl_ne_u}より$i \ne u,\ j \ne u$である．
-  したがって，$v \leadsto_u j$である．
-  これは$j \in B_u(v)$を意味するが，$B_u(v) \cap B_u(v') = \emptyset$に矛盾する．
+  We argue by contradiction.
+  Suppose that $i \sim j$.
+  By the assumptions of the lemma, we have $v \leadsto_u i$ and $v' \leadsto_u j$.
+  Hence, by Lemma~\ref{lem:reachExcl_ne_u}, we have $i \ne u$ and $j \ne u$.
+  Therefore, $v \leadsto_u j$.
+  This means that $j \in B_u(v)$, which contradicts $B_u(v) \cap B_u(v') = \emptyset$.
 \end{proof}
 
 \begin{lemma}
@@ -218,42 +222,40 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{assembly_sq}
   \leanok
   \uses{}
-  $u, v_1, v_2, v_3 \in I$とし，$u$は$B_u(v_1), B_u(v_2), B_u(v_3)$にいずれにも属さないとする．
-  また，$y_1, y_2, y_3 \in \R^n$とし，任意の$i \in I$に対し，$i \notin B_u(v_j)$ならば$(y_j)_i = 0$であるとする．
-  さらに，$B_u(v_1), B_u(v_2), B_u(v_3)$は互いに交わらないとする．
-  このとき，以下が成り立つ：
+  Let $u, v_1, v_2, v_3 \in I$, and suppose that $u$ belongs to none of $B_u(v_1), B_u(v_2), B_u(v_3)$.
+  Also, let $y_1, y_2, y_3 \in \R^n$, and suppose that, for every $i \in I$, if $i \notin B_u(v_j)$, then $(y_j)_i = 0$.
+  Furthermore, assume that $B_u(v_1), B_u(v_2), B_u(v_3)$ are pairwise disjoint.
+  Then, the following holds:
   \begin{equation}
     \sum_{i \in I} g(i) ^ 2
     = 1 + \sum_{i \in B_u(v_1)} (y_1)_i ^ 2 + \sum_{i \in B_u(v_2)} (y_2)_i ^ 2 + \sum_{i \in B_u(v_3)} (y_3)_i ^ 2.
   \end{equation}
-  ただし，
+  Here,
   \begin{equation}
     g(i) = \begin{cases}
       1, & i = u, \\
       (y_1)_i + (y_2)_i + (y_3)_i, & \textrm{otherwise}.
     \end{cases}
   \end{equation}
-  である．
 \end{lemma}
 
 \begin{proof}
-  任意の$i$対し，以下が成り立つ：
+  For every $i$, the following holds:
   \begin{equation}
     [(y_1)_i + (y_2)_i + (y_3)_i] ^ 2 = (y_1)_i ^ 2 + (y_2)_i ^ 2 + (y_3)_i ^ 2.
   \end{equation}
-  なぜなら，例えば$i \in B_u(v_1)$のとき，$i \notin B_u(v_2), B_u(v_3)$であるから，$(y_2)_i = (y_3)_i = 0$となるからである．
-  よって，
+  Indeed, for example, if $i \in B_u(v_1)$, then $i \notin B_u(v_2), B_u(v_3)$, and hence $(y_2)_i = (y_3)_i = 0$.
+  Therefore,
   \begin{align}
     \sum_{i \in I} g(i) ^ 2
     &= 1 + \sum_{i \in I} [(y_1)_i + (y_2)_i + (y_3)_i] ^ 2 - [(y_1)_u + (y_2)_u + (y_3)_u] ^ 2 \\
     &= 1 + \sum_{i \in I} [(y_1)_i ^ 2 + (y_2)_i ^ 2 + (y_3)_i ^ 2] - [(y_1)_u + (y_2)_u + (y_3)_u] ^ 2 \\
   \end{align}
-  となる．
-  さらに，
+  It follows that
   \begin{equation}
     \sum_{i \in I} (y_j)_i ^ 2 = \sum_{i \in B_u(v_j)} (y_j)_i ^ 2,\qquad (y_j)_u = 0
   \end{equation}
-  であるから，補題の主張は成り立つ．
+  and hence the desired equality holds.
 \end{proof}
 
 \begin{lemma}
@@ -261,12 +263,12 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{assembly_cross}
   \leanok
   \uses{lem:branchFinset_refl}
-  $C$はGCMであるとする．
-  $u, v_1, v_2, v_3 \in I$とし，$u$は$B_u(v_1), B_u(v_2), B_u(v_3)$にいずれにも属さないとする．
-  また，$y_1, y_2, y_3 \in \R^n$とし，任意の$i \in I$に対し，$i \notin B_u(v_j)$ならば$(y_j)_i = 0$であるとする．
-  さらに，$B_u(v_1), B_u(v_2), B_u(v_3)$は互いに交わらないとする．
-  加えて，$N(u) = \{v_1, v_2, v_3\}$とする．
-  このとき，以下が成り立つ：
+  Assume that $C$ is a GCM.
+  Let $u, v_1, v_2, v_3 \in I$, and suppose that $u$ belongs to none of $B_u(v_1), B_u(v_2), B_u(v_3)$.
+  Also, let $y_1, y_2, y_3 \in \R^n$, and suppose that, for every $i \in I$, if $i \notin B_u(v_j)$, then $(y_j)_i = 0$.
+  Furthermore, assume that $B_u(v_1), B_u(v_2), B_u(v_3)$ are pairwise disjoint.
+  In addition, suppose that $N(u) = \{v_1, v_2, v_3\}$.
+  Then, the following holds:
   \begin{equation}
     \begin{split}
       \sum_{i \in I} \sum_{j \in I} \bm{1}_{i \sim j}\ g(i) g(j)
@@ -276,18 +278,17 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
     {}+{} & 2 [(y_1)_{v_1} + (y_2)_{v_2} + (y_3)_{v_3}].
     \end{split}
   \end{equation}
-  ただし，
+  Here,
   \begin{equation}
     g(i) = \begin{cases}
       1, & i = u, \\
       (y_1)_i + (y_2)_i + (y_3)_i, & \textrm{otherwise}.
     \end{cases}
   \end{equation}
-  である．
 \end{lemma}
 
 \begin{proof}
-  補題~\ref{lem:assembly_sq}の証明中と同様に，任意の$i, j$に対し，以下が成り立つ：
+  As in the proof of Lemma~\ref{lem:assembly_sq}, for any $i, j$, the following holds:
   \begin{equation}
     \begin{split}
       &\bm{1}_{i \sim j}\ [(y_1)_i + (y_2)_i + (y_3)_i] [(y_1)_j + (y_2)_j + (y_3)_j] \\
@@ -296,7 +297,7 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
     + \bm{1}_{i \sim j}\ (y_3)_i (y_3)_j.
     \end{split}
   \end{equation}
-  よって，$g(i)$を展開した後これを適用すると
+  Thus, expanding $g(i)$ and applying this identity, we obtain
   \begin{alignat}{2}
     \sum_{i \in I} \sum_{j \in I} \bm{1}_{i \sim j}\ g(i) g(j)
     & = &&\sum_{i \in I \setminus \{u\}} \sum_{j \in I \setminus \{u\}} \bm{1}_{i \sim j}\ [(y_1)_i + (y_2)_i + (y_3)_i] [(y_1)_j + (y_2)_j + (y_3)_j] \\
@@ -307,53 +308,52 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
       &&&+{} \sum_{i \in I \setminus \{u\}} \sum_{j \in I \setminus \{u\}} \bm{1}_{i \sim j}\ (y_3)_i (y_3)_j \\
       &&&+{} 2 \sum_{i \in I \setminus \{u\}} \bm{1}_{u \sim i}\ [(y_1)_i + (y_2)_i + (y_3)_i]
   \end{alignat}
-  となる．
-  したがって，あとはこの式と補題の主張の各項が等しいことを示せばよい．
+  Therefore, it remains to show that each term in this expression equals the corresponding term in the statement of the lemma.
+  We first show that
   \begin{equation}
     \sum_{i \in I \setminus \{u\}} \sum_{j \in I \setminus \{u\}} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j
-    = \sum_{i \in B_u(v_1)} \sum_{j \in B_u(v_1)} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j
+    = \sum_{i \in B_u(v_1)} \sum_{j \in B_u(v_1)} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j.
   \end{equation}
-  を示す．
-  $x \in B_u(v_1)$をとる．
-  $x = u$と仮定すると，$x \in B_x(v_1)$であるが，補題の仮定より$x \notin B_x(v_1)$であるから矛盾する．
-  よって，$x \ne u$であるから$B_u(v_1) \subseteq I \setminus \{u\}$である．
-  したがって，以下の2つを示せばよい：
+  Take $x \in B_u(v_1)$.
+  Suppose that $x = u$.
+  Then, $x \in B_x(v_1)$, whereas the assumption of the lemma gives $x \notin B_x(v_1)$, a contradiction.
+  Thus, $x \ne u$, and hence $B_u(v_1) \subseteq I \setminus \{u\}$.
+  Therefore, it suffices to show the following two statements:
   \begin{gather}
     \sum_{i \in B_u(v_1)} \sum_{j \in I \setminus \{u\}} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j
     = \sum_{i \in B_u(v_1)} \sum_{j \in B_u(v_1)} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j, \\
     \forall x \in I \setminus \{u\},\ x \notin B_u(v_1) \implies \sum_{j \in I \setminus \{u\}} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j = 0.
   \end{gather}
-  前者に再び$B_u(v_1) \subseteq I \setminus \{u\}$を適用すれば，示すべきは以下の3つになる：
+  Applying $B_u(v_1) \subseteq I \setminus \{u\}$ again to the first statement, it remains to show the following three statements:
   \begin{gather}
     \sum_{i \in B_u(v_1)} \sum_{j \in B_u(v_1)} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j
     = \sum_{i \in B_u(v_1)} \sum_{j \in B_u(v_1)} \bm{1}_{i \sim j}\ (y_1)_i (y_1)_j, \\
     \forall x \in I \setminus \{u\},\ x \notin B_u(v_1) \implies \sum_{j \in I \setminus \{u\}} \bm{1}_{x \sim j}\ (y_1)_x (y_1)_j = 0, \\
     \forall x \in I \setminus \{u\},\ x \notin B_u(v_1) \implies \bm{1}_{i \sim x}\ (y_1)_i (y_1)_x = 0.
   \end{gather}
-  1つ目は明らかである．
-  2, 3つ目は，補題の仮定より$x \notin B_u(v_1)$のとき，$(y_1)_x = 0$であるから成り立つ．
-  これで，$y_1$に関する項が等しいことが示せた．
-  $y_2, y_3$に関する項も全く同様に示せる．
+  The first statement is immediate.
+  The second and third statements follow from the assumption of the lemma, since $(y_1)_x = 0$ whenever $x \notin B_u(v_1)$.
+  This establishes the equality of the terms involving $y_1$.
+  The equalities for the terms involving $y_2$ and $y_3$ follow in exactly the same way.
 
-  最後に，
+  Finally, we show that
   \begin{equation}
     2 \sum_{i \in I \setminus \{u\}} \bm{1}_{u \sim i}\ [(y_1)_i + (y_2)_i + (y_3)_i]
-    = 2 [(y_1)_{v_1} + (y_2)_{v_2} + (y_3)_{v_3}]
+    = 2 [(y_1)_{v_1} + (y_2)_{v_2} + (y_3)_{v_3}].
   \end{equation}
-  を示す．
-  $\{v_1, v_2, v_3\} \subseteq I \setminus \{u\}$であるから，以下の2つを示せば良い：
+  Since $\{v_1, v_2, v_3\} \subseteq I \setminus \{u\}$, it suffices to show the following two statements:
   \begin{gather}
     \sum_{i \in \{v_1, v_2, v_3\}} \bm{1}_{u \sim i}\ [(y_1)_i + (y_2)_i + (y_3)_i]
     = [(y_1)_{v_1} + (y_2)_{v_2} + (y_3)_{v_3}], \\
     \forall x \in I \setminus \{u\},\ x \notin \{v_1, v_2, v_3\} \implies \bm{1}_{u \sim x}\ [(y_1)_x + (y_2)_x + (y_3)_x] = 0.
   \end{gather}
-  前者の等式を示す．
-  補題~\ref{lem:branchFinset_refl}と$B_u(v_1), B_u(v_2), B_u(v_3)$は互いに交わらないことより，$i \ne j$に関して以下がすべて成り立つ：
+  We prove the first equality.
+  By Lemma~\ref{lem:branchFinset_refl} and the pairwise disjointness of $B_u(v_1), B_u(v_2), B_u(v_3)$, the following all hold for $i \ne j$:
   \begin{equation}
     v_i \in B_u(v_i),\qquad v_i \notin B_u(v_j), \qquad v_i \ne v_j.
   \end{equation}
-  よって，$(y_j)_{v_i} = 0$であるから，左辺の全9項のうち生き残るのは$(y_i)_{v_i}$の3項だけである．
-  後者は，$N(u) = \{v_1, v_2, v_3\}$より，$\bm{1}_{u \sim x} = 0$となるから成り立つ．
+  Hence, $(y_j)_{v_i} = 0$, so among the nine terms on the left-hand side, only the three terms $(y_i)_{v_i}$ remain.
+  The second statement follows from $N(u) = \{v_1, v_2, v_3\}$, which gives $\bm{1}_{u \sim x} = 0$.
 \end{proof}
 
 \begin{lemma}
@@ -361,31 +361,31 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{no_posDef_of_branch_path}
   \leanok
   \uses{thm:no_cycle}
-  $C$はGCMであるとする．
-  $u, v, v' \in I$とし，$v \ne v',\ u \sim v,\ u \sim v',\ v \leadsto_u v'$であるとする．
-  このとき，$S(C)$は正定値でない．
+  Assume that $C$ is a GCM.
+  Let $u, v, v' \in I$, and suppose that $v \ne v',\ u \sim v,\ u \sim v',\ v \leadsto_u v'$.
+  Then, $S(C)$ is not positive definite.
 \end{lemma}
 
 \begin{proof}
-  頂点の列$s := (s_1, s_2, \ldots, s_k)$で以下をすべて満たすものが存在することを示す($i \ne j$)：
+  We first show that there exists a sequence of vertices $s := (s_1, s_2, \ldots, s_k)$ satisfying all of the following conditions (for $i \ne j$):
   \begin{equation}
     s_1 = v,\quad s_k = v',\quad s_i \ne s_j,\quad s_i \sim s_{i+1},\quad s_i \ne u.
   \end{equation}
-  $v \leadsto_u v'$であるから，$u$を通らない$v$から$v'$への道$p$が存在する．
-  もし$p$に同じ頂点が複数回現れるなら，その間にできる閉じた部分を除去すれば，$p$は単順路にできる．
-  $s$は，$p$を構成する頂点を順に並べたものとする．
-  すると，$s$が満たすべき上の5条件はすべて従う．
+  Since $v \leadsto_u v'$, there exists a path $p$ from $v$ to $v'$ that does not pass through $u$.
+  If the same vertex appears more than once in $p$, we can remove the closed subpath between two occurrences of that vertex, thereby obtaining a simple path.
+  Let $s$ be the sequence of vertices along $p$, in their order of occurrence.
+  Then, all five required conditions for $s$ follow.
 
-  $L$を$s$の先頭に$u$を加えた列$L = (s_0 := u, s_1, s_2, \ldots, s_k)$とする．
-  $u, v, v'$は相異なるから，$3 \le |L|$である．
-  また，$s$に重複はなく，$u \notin s$であるから，$L$にも重複がない．
+  Let $L$ be the sequence obtained by adding $u$ to the beginning of $s$, namely $L = (s_0 := u, s_1, s_2, \ldots, s_k)$.
+  Since $u, v, v'$ are pairwise distinct, we have $3 \le |L|$.
+  Moreover, since $s$ has no repeated vertices and $u$ does not occur in $s$, there are no repeated vertices in $L$ either.
 
-  $L$は巡回的に隣接していること，すなわち任意の$i = 0, 1, \ldots, k$に対し，$j = i + 1 \mod |L|$として$C_{s_i s_j} \ne 0$であることを示す．
-  $i = 0, k$のとき，補題の仮定から$C_{uv} \ne 0,\ C_{v'u} \ne 0$が従う．
-  $i = 1, \ldots, k-1$のとき，$u$に関係しないので，$s$の性質から従う．
+  We show that the vertices in $L$ are cyclically adjacent, that is, for every $i = 0, 1, \ldots, k$, letting $j = i + 1 \mod |L|$, we have $C_{s_i s_j} \ne 0$.
+  For $i = 0, k$, the assumptions of the lemma give $C_{uv} \ne 0,\ C_{v'u} \ne 0$.
+  For $i = 1, \ldots, k-1$, the desired result follows from the properties of $s$, since these cases do not involve $u$.
 
-  よって，グラフ内にサイクルがある．
-  したがって，定理~\ref{thm:no_cycle}より，$S(C)$は正定値でない．
+  Therefore, the graph contains a cycle.
+  Hence, by Theorem~\ref{thm:no_cycle}, $S(C)$ is not positive definite.
 \end{proof}
 
 \begin{lemma}
@@ -393,15 +393,15 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{branches_disjoint}
   \leanok
   \uses{lem:no_posDef_of_branch_path}
-  $C$はGCMで，$S(C)$は正定値であるとする．
-  $u, v, v' \in I$とし，$v \ne v'$で$v, v' \in N(u)$とする．
-  このとき，$B_u(v) \cap B_u(v') = \emptyset$である．
+  Assume that $C$ is a GCM and that $S(C)$ is positive definite.
+  Let $u, v, v' \in I$, and suppose that $v \ne v'$ and $v, v' \in N(u)$.
+  Then, $B_u(v) \cap B_u(v') = \emptyset$.
 \end{lemma}
 
 \begin{proof}
-  $w \in B_u(v) \cap B_u(v')$として矛盾を導く．
-  $v \leadsto_u w$かつ$v' \leadsto_u w$であるから$v \leadsto_u v'$である．
-  すると，補題~\ref{lem:no_posDef_of_branch_path}より$S(C)$は正定値でないが，これは矛盾する．
+  We derive a contradiction by assuming that there exists $w \in B_u(v) \cap B_u(v')$.
+  Since $v \leadsto_u w$ and $v' \leadsto_u w$, we have $v \leadsto_u v'$.
+  Then, by Lemma~\ref{lem:no_posDef_of_branch_path}, $S(C)$ is not positive definite, which is a contradiction.
 \end{proof}
 
 \begin{lemma}
@@ -409,10 +409,10 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{schur_ineq}
   \leanok
   \uses{lem:neighborSet_eq_triple, lem:branch_marking, lem:u_notMem_branch, lem:branches_disjoint, lem:form_le_Gadj, lem:assembly_sq, lem:assembly_cross}
-  $C$はGCMで，$S(C)$は正定値であるとする．
-  $u \in I$とし，$\deg(u) = 3$とする．
-  $v_1, v_2, v_3 \in N(u)$は相異なるとする．
-  このとき，次の不等式が成り立つ：
+  Assume that $C$ is a GCM and that $S(C)$ is positive definite.
+  Let $u \in I$ and suppose that $\deg(u) = 3$.
+  Assume that $v_1, v_2, v_3 \in N(u)$ are pairwise distinct.
+  Then, the following inequality holds:
   \begin{equation}
     \frac{\# B_u(v_1)}{\# B_u(v_1) + 1} + \frac{\# B_u(v_2)}{\# B_u(v_2) + 1} + \frac{\# B_u(v_3)}{\# B_u(v_3) + 1}
     < 2.
@@ -420,14 +420,14 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
 \end{lemma}
 
 \begin{proof}
-  $\textrm{(左辺)} \ge 2$として矛盾を導く．
+  We derive a contradiction by assuming that $\textrm{(left-hand side)} \ge 2$.
 
-  補題~\ref{lem:neighborSet_eq_triple}より，$N(u) = \{v_1, v_2, v_3\}$である．
-  隣接の定義より，$v_1, v_2, v_3 \ne u$である．
-  補題~\ref{lem:u_notMem_branch}より，$u \notin B_u(v_1), B_u(v_2), B_u(v_3)$である．
-  補題~\ref{lem:branches_disjoint}より，$B_u(v_1), B_u(v_2), B_u(v_3)$は互いに交わらない．
+  By Lemma~\ref{lem:neighborSet_eq_triple}, we have $N(u) = \{v_1, v_2, v_3\}$.
+  By the definition of adjacency, $v_1, v_2, v_3 \ne u$.
+  By Lemma~\ref{lem:u_notMem_branch}, we have $u \notin B_u(v_1), B_u(v_2), B_u(v_3)$.
+  By Lemma~\ref{lem:branches_disjoint}, the sets $B_u(v_1), B_u(v_2), B_u(v_3)$ are pairwise disjoint.
 
-  補題~\ref{lem:branch_marking}より，$y_k \in \R^n$で以下を満たすものがとれる($k = 1, 2, 3$)：
+  By Lemma~\ref{lem:branch_marking}, for each $k = 1, 2, 3$, we can choose $y_k \in \R^n$ satisfying the following:
   \begin{enumerate}[label = (y\arabic*)]
     \item $\forall i \in I,\ 0 \le (y_k)_i$.
     \item $\forall i \in I,\ i \notin B_u(v_k) \implies (y_k)_i = 0$.
@@ -435,38 +435,35 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
     \item $\displaystyle \frac{\# B_u(v_k)}{\# B_u(v_k) + 1} \le 2 (y_k)_{v_k} - 2 \sum_{i \in B_u(v_k)} (y_k)_i ^ 2 + \sum_{i \in B_u(v_k)} \sum_{j \in B_u(v_k)} \bm{1}_{i \sim j}\ (y_k)_i (y_k)_j$. \label{enum:y4'}
   \end{enumerate}
 
+  Define
   \begin{equation}
     g(i) = \begin{cases}
       1, & i = u, \\
       (y_1)_i + (y_2)_i + (y_3)_i, & \textrm{otherwise}.
     \end{cases}
   \end{equation}
-  とする．
-  $g(u) \ne 0$であるから，$g \ne 0$である．
-  よって，この$g$は$\bm{0}$でない$\R^n$のベクトルだと思えるので，$S(C)$の正定値性より
+  Since $g(u) \ne 0$, we have $g \ne 0$.
+  Thus, we can regard $g$ as a nonzero vector in $\R^n$, and the positive definiteness of $S(C)$ gives
   \begin{equation}
-    0 < \transpose{g} S(C) g
+    0 < \transpose{g} S(C) g.
   \end{equation}
-  である．
-  また，任意の$i \in I$に対して，
+  Also, it is easy to see that
   \begin{equation}
     0 \le g(i)
   \end{equation}
-  であることは簡単にわかる．
-  したがって，補題~\ref{lem:form_le_Gadj}より，
+  for every $i \in I$.
+  Therefore, by Lemma~\ref{lem:form_le_Gadj}, we have
   \begin{equation} \label{eq:hle}
     \transpose{g} S(C) g
     \le 2 \sum_{i \in I} g_i ^ 2 - \sum_{i \in I} \sum_{j \in I} \bm{1}_{i \sim j}\ g_i g_j.
   \end{equation}
-  である．
 
-  補題~\ref{lem:assembly_sq}より，
+  By Lemma~\ref{lem:assembly_sq}, we have
   \begin{equation} \label{eq:hsq}
     \sum_{i \in I} g(i) ^ 2
     = 1 + \sum_{i \in B_u(v_1)} (y_1)_i ^ 2 + \sum_{i \in B_u(v_2)} (y_2)_i ^ 2 + \sum_{i \in B_u(v_3)} (y_3)_i ^ 2.
   \end{equation}
-  である．
-  さらに，補題~\ref{lem:assembly_cross}より，
+  Furthermore, by Lemma~\ref{lem:assembly_cross}, we have
   \begin{equation} \label{eq:hcr}
     \begin{split}
       \sum_{i \in I} \sum_{j \in I} \bm{1}_{i \sim j}\ g(i) g(j)
@@ -476,9 +473,8 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
     {}+{} & 2 [(y_1)_{v_1} + (y_2)_{v_2} + (y_3)_{v_3}].
     \end{split}
   \end{equation}
-  である．
 
-  式~\eqref{eq:hsq}, \eqref{eq:hcr}を式\eqref{eq:hle}に代入し，\ref{enum:y4'}を適用すると，
+  Substituting Equations~\eqref{eq:hsq} and \eqref{eq:hcr} into Equation~\eqref{eq:hle}, and applying \ref{enum:y4'}, we obtain
   \begin{equation}
     \begin{split}
       \transpose{g} S(C) g
@@ -491,9 +487,9 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
     {}\le{}& 2 - \sum_{k = 1}^3 \frac{\# B_u(v_k)}{\# B_u(v_k) + 1}
     \end{split}
   \end{equation}
-  となる．
-  背理法の仮定より，$\dsum_{k = 1}^3 \frac{\# B_u(v_k)}{\# B_u(v_k) + 1} \ge 2$であるから，結局$\transpose{g} S(C) g \le 0$を得る．
-  しかし，これは$S(C)$が正定値であることに矛盾する．
+  By our contradiction hypothesis, we have $\dsum_{k = 1}^3 \frac{\# B_u(v_k)}{\# B_u(v_k) + 1} \ge 2$.
+  Consequently, we obtain $\transpose{g} S(C) g \le 0$.
+  However, this contradicts the positive definiteness of $S(C)$.
 \end{proof}
 
 \begin{theorem}
@@ -501,10 +497,10 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{branchSize_inequality}
   \leanok
   \uses{lem:schur_ineq}
-  $C$はGCMで，$S(C)$は正定値であるとする．
-  $u \in I$とし，$\deg(u) = 3$とする．
-  $v_1, v_2, v_3 \in N(u)$は相異なるとする．
-  このとき，次の不等式が成り立つ：
+  Assume that $C$ is a GCM and that $S(C)$ is positive definite.
+  Let $u \in I$ and suppose that $\deg(u) = 3$.
+  Assume that $v_1, v_2, v_3 \in N(u)$ are pairwise distinct.
+  Then, the following inequality holds:
   \begin{equation}
     \frac{1}{\# B_u(v_1) + 1} + \frac{1}{\# B_u(v_2) + 1} + \frac{1}{\# B_u(v_3) + 1}
     > 1.
@@ -512,7 +508,7 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
 \end{theorem}
 
 \begin{proof}
-  補題~\ref{lem:schur_ineq}の結果を整理すれば得られる．
+  This follows by rearranging the inequality in Lemma~\ref{lem:schur_ineq}.
 \end{proof}
 
 \begin{lemma}
@@ -520,16 +516,16 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{reciprocal_sum_gt_one_bounds}
   \leanok
   \uses{}
-  $a, b, c \in \N$とし，$0 < a,\ a \le b \le c$であるとする．
-  また，次の不等式が成り立つとする：
+  Let $a, b, c \in \N$, and suppose that $0 < a,\ a \le b \le c$.
+  Also, assume that the following inequality holds:
   \begin{equation}
     \frac{1}{a + 1} + \frac{1}{b + 1} + \frac{1}{c + 1} > 1.
   \end{equation}
-  このとき，$a = 1$であり，$b = 1$または$b = 2$かつ$c \le 4$である．
+  Then, $a = 1$, and either $b = 1$ or $b = 2$ and $c \le 4$.
 \end{lemma}
 
 \begin{proof}
-  丁寧に場合分けすればわかる．
+  This follows by a careful case analysis.
 \end{proof}
 
 \begin{theorem}
@@ -537,15 +533,15 @@ $C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
   \lean{branchSize_bounds}
   \leanok
   \uses{thm:branchSize_inequality, lem:branchFinset_refl, lem:reciprocal_sum_gt_one_bounds}
-  $C$はGCMで，$S(C)$は正定値であるとする．
-  $u \in I$とし，$\deg(u) = 3$とする．
-  $v_1, v_2, v_3 \in N(u)$は相異なるとする．
-  また，$\# B_u(v_1) \le \# B_u(v_2) \le \# B_u(v_3)$とする．
-  このとき，$\# B_u(v_1) = 1$であり，$\# B_u(v_2) = 1$または$\# B_u(v_2) = 2$かつ$\# B_u(v_3) \le 4$である．
+  Assume that $C$ is a GCM and that $S(C)$ is positive definite.
+  Let $u \in I$ and suppose that $\deg(u) = 3$.
+  Assume that $v_1, v_2, v_3 \in N(u)$ are pairwise distinct.
+  Also, suppose that $\# B_u(v_1) \le \# B_u(v_2) \le \# B_u(v_3)$.
+  Then, $\# B_u(v_1) = 1$, and either $\# B_u(v_2) = 1$ or $\# B_u(v_2) = 2$ and $\# B_u(v_3) \le 4$.
 \end{theorem}
 
 \begin{proof}
-  定理~\ref{thm:branchSize_inequality}の不等式が成り立つ．
-  また，補題~\ref{lem:branchFinset_refl}より，$v_1 \in B_u(v_1)$であるから$0 < \# B_u(v_1)$である．
-  よって，補題~\ref{lem:reciprocal_sum_gt_one_bounds}が適用でき，主張が従う．
+  The inequality in Theorem~\ref{thm:branchSize_inequality} holds.
+  Also, by Lemma~\ref{lem:branchFinset_refl}, we have $v_1 \in B_u(v_1)$, and hence $0 < \# B_u(v_1)$.
+  Therefore, Lemma~\ref{lem:reciprocal_sum_gt_one_bounds} applies, and the desired result follows.
 \end{proof}

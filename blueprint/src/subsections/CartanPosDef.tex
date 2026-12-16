@@ -1,4 +1,4 @@
-\subsection{Cartan行列の正定値性}
+\subsection{Positive Definiteness of Cartan Matrices}
 
 \filebox{
   RootSystem.SymmMatrix.PosDef
@@ -9,13 +9,18 @@
   \lean{CartanMatrix.A_isPosDef}
   \leanok
   \uses{thm:sylvester_criterion, lem:SymmMatrix_leadingSubmatrix_comm, lem:CartanMatrix.A_leadingSubmatrix, thm:CartanMatrix.det_SymmMatrix_A}
-  表~\ref{table:CartanMatrix.det_A}の各$A_n, B_n, \ldots, G_2$に対し，それを対称化した行列$S(A_n), S(B_n), \ldots, S(G_2)$はいずれも正定値である．
+  For each of the matrices $A_n, B_n, \ldots, G_2$ in
+  Table~\ref{table:CartanMatrix.det_A}, its symmetrized matrix
+  $S(A_n), S(B_n), \ldots, S(G_2)$ is positive definite.
 \end{theorem}
 
 \begin{proof}
-  例として$A_n$の場合を示す．
-  定理~\ref{thm:sylvester_criterion} (Sylvesterの判定法)より，任意の主小行列式が正であることを言えば良い．
-  補題~\ref{lem:SymmMatrix_leadingSubmatrix_comm}, \ref{lem:CartanMatrix.A_leadingSubmatrix}と定理~\ref{thm:CartanMatrix.det_SymmMatrix_A}より
+  We prove the result for $A_n$ as an example.
+  By Theorem~\ref{thm:sylvester_criterion} (Sylvester's criterion),
+  it suffices to show that every leading principal minor is positive.
+  By Lemmas~\ref{lem:SymmMatrix_leadingSubmatrix_comm},
+  \ref{lem:CartanMatrix.A_leadingSubmatrix} and
+  Theorem~\ref{thm:CartanMatrix.det_SymmMatrix_A}, we have
   \begin{equation}
     \det (S(A_n))_k
     = \det S((A_n)_k)
@@ -23,28 +28,33 @@
     = k + 1
     > 0
   \end{equation}
-  となる．
-  他も全く同様である．
+  The other cases are entirely analogous.
 \end{proof}
 
 \begin{theorem}
-  \label{thm:CCartanMatrix.A_tilde_isNotPosDef}
+  \label{thm:CartanMatrix.A_tilde_isNotPosDef}
   \lean{CartanMatrix.A_tilde_isNotPosDef}
   \leanok
   \uses{thm:sylvester_criterion, thm:CartanMatrix.det_SymmMatrix_A_tilde}
-  表~\ref{table:CartanMatrix.det_A_tilde}の各$\widetilde{A}_n, \widetilde{B}_n, \ldots, \widetilde{G}_2$に対し，それを対称化した行列$S(\widetilde{A}_n), S(\widetilde{B}_n), \ldots, S(\widetilde{G}_2)$はいずれも正定値でない．
+  For each of the extended Cartan matrices
+  $\widetilde{A}_n, \widetilde{B}_n, \ldots, \widetilde{G}_2$
+  in Table~\ref{table:CartanMatrix.det_A_tilde}, its symmetrized matrix
+  $S(\widetilde{A}_n), S(\widetilde{B}_n), \ldots, S(\widetilde{G}_2)$
+  is not positive definite.
 \end{theorem}
 
 \begin{proof}
-  例として$\widetilde{A}_n$の場合を示す．
-  定理~\ref{thm:sylvester_criterion} (Sylvesterの判定法)より，$k$次主小行列式が非正となる$k$が$1$つでもあればよい．
-  $k = n + 1$とすると，定理~\ref{thm:CartanMatrix.det_SymmMatrix_A_tilde}より
+  We prove the result for $\widetilde{A}_n$ as an example.
+  By Theorem~\ref{thm:sylvester_criterion} (Sylvester's criterion),
+  it suffices to find at least one $k$ for which the $k$-th leading
+  principal minor is nonpositive.
+  Taking $k = n + 1$, we obtain, by
+  Theorem~\ref{thm:CartanMatrix.det_SymmMatrix_A_tilde},
   \begin{equation}
     \det (S(\widetilde{A}_n))_{n+1}
     = \det S(\widetilde{A}_n)
     = 0
     \le 0
   \end{equation}
-  となる．
-  他も全く同様である．
+  The other cases are entirely analogous.
 \end{proof}

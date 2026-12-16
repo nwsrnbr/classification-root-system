@@ -1,37 +1,38 @@
-\subsection{分岐は高々1つであること}
+\subsection{There Is at Most One Branching Vertex}
 
 \filebox{
   RootSystem.Classification.Branch.NumOfBranchLeOne
 }
 
-引き続き$C \in \M_n(\Z),\ I = \{0, 1, \ldots, n-1\}$とする．
+As before, let $C \in \M_n(\Z)$ and $I = \{0, 1, \ldots, n-1\}$.
 
 \begin{lemma}
   \label{lem:exist_two_extra_neighbors}
   \lean{exist_two_extra_neighbors}
   \leanok
   \uses{}
-  $i, w \in I$で$3 \le \deg(i)$とする．
-  このとき，$a, b \in I$で，以下すべてを満たすものが存在する：
+  Let $i, w \in I$ satisfy $3 \le \deg(i)$.
+  Then there exist $a, b \in I$ satisfying all of the following conditions:
   \begin{equation}
     a \ne b,\ a \ne w,\ b \ne w,\quad a \in N(i),\ b \in N(i).
   \end{equation}
-  つまり，頂点$i$は頂点$w$の他に少なくとも$2$つの頂点$a, b$と隣接している．
+  In other words, vertex $i$ is adjacent to at least two distinct vertices $a, b$ other than $w$.
 \end{lemma}
 
 \begin{proof}
-  $S = N(i) \setminus\{w\}$とする．
-  このとき，
+  Set $S = N(i) \setminus\{w\}$.
+  Then
   \begin{align}
     \# S
-    &= \# N(i) - \# \{w\} \\
+    &= \# N(i) - \# (N(i) \cap \{w\}) \\
+    &\ge \# N(i) - 1 \\
     &= \deg(i) - 1 \\
     &\ge 3 - 1 \\
     &= 2
   \end{align}
-  である．
-  よって，$a, b \in S$で$a \ne b$となるようなものがとれる．
-  したがって，$S$の定め方より$a \ne b$以外の主張もすべて満たす．
+  holds.
+  Hence, we can choose $a, b \in S$ such that $a \ne b$.
+  Therefore, by the definition of $S$, all the remaining required conditions are also satisfied.
 \end{proof}
 
 \begin{lemma}
@@ -39,26 +40,27 @@
   \lean{not_posDef_of_two_branches}
   \leanok
   \uses{lem:dynkinGraph_preconnected, lem:exist_two_extra_neighbors}
-  $C$はGCMでindecomposableであるとする．
-  また，$u, v \in I$で$u \ne v$とし，$3 \le \deg(u),\ 3 \le \deg(v)$を満たすとする．
-  このとき，$S(C)$は正定値でない．
+  Assume that $C$ is a GCM and is indecomposable.
+  Also, let $u, v \in I$ satisfy $u \ne v$ and $3 \le \deg(u),\ 3 \le \deg(v)$.
+  Then $S(C)$ is not positive definite.
 \end{lemma}
 
 \begin{proof}
-  補題~\ref{lem:dynkinGraph_preconnected}より，$C$のDynkin graphは連結であるから$u$と$v$を結ぶ単純道$P = (u = p_0, p_1, \ldots, p_\ell = v)$がある．
-  $u \ne v$であるから$1 \le \ell$である．
-  $w_1 = p_1$とする．
-  すると，$u$と$w_1$は隣接している．
-  $3 \le \deg(u)$であるから補題~\ref{lem:exist_two_extra_neighbors}より，以下を満たす$a_1, a_2 \in I$がとれる：
+  By Lemma~\ref{lem:dynkinGraph_preconnected}, the Dynkin graph of $C$ is connected.
+  Hence, there is a simple path $P = (u = p_0, p_1, \ldots, p_\ell = v)$ connecting $u$ and $v$.
+  Since $u \ne v$, we have $1 \le \ell$.
+  Set $w_1 = p_1$.
+  Then $u$ and $w_1$ are adjacent.
+  Since $3 \le \deg(u)$, Lemma~\ref{lem:exist_two_extra_neighbors} gives $a_1, a_2 \in I$ satisfying
   \begin{equation}
     a_1 \ne a_2,\ a_1 \ne w_1,\ a_2 \ne w_1,\ a_1 \ne u,\ a_2 \ne u,\quad C_{u a_1} \ne 0,\ C_{u a_2} \ne 0.
   \end{equation}
-  すなわち，$u$は$3$つ以上の頂点と隣接しているから，そのうち$w_1, a_1, a_2$を相異なるようにとれる．
-  全く同様に，$w_2 := p_{\ell - 1}, b_1, b_2$をとる：
+  In other words, since $u$ is adjacent to at least three vertices, we can choose three distinct vertices among them, namely $w_1, a_1, a_2$.
+  Similarly, choose $w_2 := p_{\ell - 1}, b_1, b_2$ such that
   \begin{equation}
-    b_1 \ne b_2,\ b_1 \ne w_2,\ b_2 \ne w_2,\ b_1 \ne u,\ b_2 \ne u,\quad C_{u b_1} \ne 0,\ C_{u b_2} \ne 0.
+    b_1 \ne b_2,\ b_1 \ne w_2,\ b_2 \ne w_2,\ b_1 \ne v,\ b_2 \ne v,\quad C_{v b_1} \ne 0,\ C_{v b_2} \ne 0.
   \end{equation}
-  今，以下のような状況である：
+  We now have the following configuration:
   \begin{figure}[h]
     \begin{center}
       \begin{tikzpicture}[scale=1]
@@ -86,12 +88,12 @@
         \node[below] at (7) {\footnotesize $b_1$};
         \node[below] at (8) {\footnotesize $b_2$};
         \draw [decorate,decoration={brace,amplitude=10pt, raise=4pt}]
-        (2) -- (6) node[above, midway, yshift=15pt] {$P$}; %カッコ
+        (2) -- (6) node[above, midway, yshift=15pt] {$P$}; %brace
       \end{tikzpicture}
     \end{center}
   \end{figure}
 
-  $x := \transpose{(x_0, x_1, \ldots, x_{n-1})} \in \R^n$を以下で定める：
+  Define $x := \transpose{(x_0, x_1, \ldots, x_{n-1})} \in \R^n$ by
   \begin{equation}
     x_i = \begin{cases}
       2, & i \in P,\\
@@ -99,41 +101,41 @@
       0, & \textrm{otherwise}.
     \end{cases}
   \end{equation}
-  $x_u = 2$であるから$x \ne 0$であり，定義から明らかに$0 \le x_i$である．
+  Since $x_u = 2$, we have $x \ne 0$, and it is clear from the definition that $0 \le x_i$.
 
-  補題~\ref{lem:quadform_nonpos_of_neighbor_bound}が使いたい．
-  そこで，$0 < x_i$として，以下を示す：
+  We would like to apply Lemma~\ref{lem:quadform_nonpos_of_neighbor_bound}.
+  To this end, assuming that $0 < x_i$, we show the following inequality:
   \begin{equation}
     2 x_i \le \sum_{j \in N(i)} x_j.
   \end{equation}
 
-  $i = u$のとき，
+  If $i = u$, then
   \begin{align}
     2 x_u
     &= 2 \cdot 2 \\
-    &= 2 + 1 + 1 \\
-    &=  \sum_{j \in \{w_1, a_1, a_2\}} x_j \\
+    &= 4 \\
+    &\le \sum_{j \in \{w_1, a_1, a_2\}} x_j \\
     &\le \sum_{j \in N(u)} x_j
   \end{align}
-  である．
-  最後の等号は，$w_1, a_1, a_2$が相異なることから従う．
-  最後の不等号は，$\{w_1, a_1, a_2\} \subseteq N(u)$と，$j \in N(u) \setminus \{w_1, a_1, a_2\}$に対し，$0 \le x_j$であることから従う．
+  holds.
+  The last inequality follows from $\{w_1, a_1, a_2\} \subseteq N(u)$ and $0 \le x_j$ for every $j \in N(u) \setminus \{w_1, a_1, a_2\}$.
 
-  $i = v$のときも，$\{w_2, b_1, b_2\}$で考えれば全く同様にしてわかる．
+  The case $i = v$ follows in exactly the same way by considering $\{w_2, b_1, b_2\}$.
 
-  $i \in P \setminus \{u, v\}$のとき，$i \in P$であるから，$k \in I$を用いて$i = p_k$と表せる．
-  $i \ne u = p_0,\ i \ne v = p_\ell$であるから，$0 < k < \ell$である．
-  このとき，以下が成り立つことを示す：
+  Suppose that $i \in P \setminus \{u, v\}$.
+  Since $i \in P$, we can write $i = p_k$ for some $k \in \N$.
+  Since $i \ne u = p_0$ and $i \ne v = p_\ell$, we have $0 < k < \ell$.
+  We show that the following conditions hold:
   \begin{equation}
     p_{k-1}, p_{k+1} \in P,\qquad
     p_{k-1}, p_{k+1} \ne i,\qquad
     C_{i p_{k-1}}, C_{i p_{k+1}} \ne 0.
   \end{equation}
-  $p_{k-1}, p_{k+1} \in P$は明らかである．
-  今，$i = p_k$であるから$p_k$と$p_{k \pm 1}$との関係を調べれば良い．
-  $k \pm 1, k < \ell$であるから$p_k$と$p_{k\pm1}$は隣接している．
-  よって，後の2つも成り立つ．
-  したがって，
+  It is clear that $p_{k-1}, p_{k+1} \in P$.
+  Since $i = p_k$, it suffices to examine the relations between $p_k$ and $p_{k \pm 1}$.
+  Since $k \pm 1$ are valid indices along the path and $k < \ell$, the vertices $p_k$ and $p_{k\pm1}$ are adjacent.
+  Hence, the remaining two conditions also hold.
+  Therefore,
   \begin{align}
     2 x_i
     &= 2 \cdot 2 \\
@@ -141,30 +143,32 @@
     &= \sum_{j \in \{p_{k-1}, p_{k+1}\}} x_j \\
     &\le \sum_{j \in N(i)} x_j
   \end{align}
-  である．
-  最後の不等号は，$\{p_{k-1}, p_{k+1}\} \subseteq N(i)$と，$j \in N(i) \setminus \{p_{k-1}, p_{k+1}\}$に対し，$0 \le x_j$であることから従う．
-  最後の等号は，$p_{k-1} \ne p_{k+1}$が成り立てば従う．
-  $p_{k-1} = p_{k+1}$と仮定すると，$k-1, k+1 \le \ell$であり，$P$は単純道であったから$k-1 = k+1$となるが，これは矛盾する．
+  holds.
+  The last inequality follows from $\{p_{k-1}, p_{k+1}\} \subseteq N(i)$ and $0 \le x_j$ for every $j \in N(i) \setminus \{p_{k-1}, p_{k+1}\}$.
+  The last equality follows from $p_{k-1} \ne p_{k+1}$.
+  Indeed, suppose that $p_{k-1} = p_{k+1}$.
+  Since $k-1, k+1 \le \ell$ and $P$ is a simple path, we would have $k-1 = k+1$, which is a contradiction.
 
-  $i \in \{a_1, a_2, b_1, b_2\}$のとき，例として$i = a_1$の場合を示す．
-  他の場合も全く同様である．
+  Suppose that $i \in \{a_1, a_2, b_1, b_2\}$.
+  We consider the case $i = a_1$ as an example; the other cases are analogous.
+  We have
   \begin{align}
     2 x_{a_1}
     &= 2 \cdot 1 \\
     &= x_u \\
     &\le \sum_{j \in N(a_1)} x_j
   \end{align}
-  である．
-  最後の不等号は，$u \in N(a_1)$と，任意の$j$に対し，$0 \le x_j$であることから従う．
+  holds.
+  The last inequality follows from $u \in N(a_1)$ and $0 \le x_j$ for every $j$.
 
-  その他の場合，$x_i = 0$となり，$0 < x_i$に矛盾する．
-  
-  以上より，補題~\ref{lem:quadform_nonpos_of_neighbor_bound}の仮定をすべて満たすから
+  In all other cases, we have $x_i = 0$, which contradicts $0 < x_i$.
+
+  Therefore, all the assumptions of Lemma~\ref{lem:quadform_nonpos_of_neighbor_bound} are satisfied, and thus
   \begin{equation}
     \transpose{x} S(C) x \le 0
   \end{equation}
-  が成り立つ．
-  ゆえに，$S(C)$は正定値でない．
+  holds.
+  Consequently, $S(C)$ is not positive definite.
 \end{proof}
 
 \begin{theorem}
@@ -172,16 +176,17 @@
   \lean{pos_numOfBranch_le_one}
   \leanok
   \uses{lem:not_posDef_of_two_branches}
-  $C$はGCMでindecomposableであるとする．
-  また，$S(C)$は正定値であるとする．
-  このとき，$C$のDynkin graphにおいて，分岐している頂点の数は高々$1$つである：
+  Assume that $C$ is a GCM and is indecomposable.
+  Also, assume that $S(C)$ is positive definite.
+  Then the number of branching vertices in the Dynkin graph of $C$ is at most one:
   \begin{equation}
     n(C) \le 1.
   \end{equation}
 \end{theorem}
 
 \begin{proof}
-  $1 < n(C)$とすると，$u \ne v$で$3 \le \deg(u),\ 3 \le \deg(v)$を満たす$u, v$がとれる．
-  よって，補題~\ref{lem:not_posDef_of_two_branches}より，$S(C)$は正定値でない．
-  したがって，対偶が示せた．
+  Suppose that $1 < n(C)$.
+  Then we can choose $u \ne v$ such that $3 \le \deg(u),\ 3 \le \deg(v)$.
+  Hence, by Lemma~\ref{lem:not_posDef_of_two_branches}, $S(C)$ is not positive definite.
+  Therefore, the contrapositive has been proved.
 \end{proof}

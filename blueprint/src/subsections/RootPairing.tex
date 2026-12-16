@@ -1,26 +1,44 @@
-\subsection{定義と性質} \label{sec:def_and_properties_of_RootPairing}
+\subsection{Definitions and Properties} \label{sec:def_and_properties_of_RootPairing}
 
 \begin{definition}
   \label{def:RootPairing}
   \lean{RootPairing}
   \leanok
-  $M, N$は$R$上のperfect pairingとする．
-  すなわち，bilinear map $\inner{\cdot}{\cdot} : \map{M \times N}{R}$が与えられていて，片方の変数を固定して単にlinear mapと見たとき，それぞれがbijectiveであるとする．
-  このとき，$\Phi := \set{\alpha_i \in M}{i \in \iota},\ \Phi^\vee := \set{\alpha^\vee_i \in N}{i \in \iota}$が次を満たすとき，$P := (\Phi, \Phi^\vee)$を\textbf{root pairing}という：
+  Let $M, N$ be perfectly paired over $R$.
+  That is, suppose we are given a bilinear map
+  $\inner{\cdot}{\cdot} : \map{M \times N}{R}$ such that the two
+  linear maps induced by this pairing,
+  $M \to \operatorname{Hom}_R(N, R)$ and
+  $N \to \operatorname{Hom}_R(M, R)$, are both bijective.
+  If $\Phi := \set{\alpha_i \in M}{i \in \iota}$ and
+  $\Phi^\vee := \set{\alpha^\vee_i \in N}{i \in \iota}$ satisfy the following
+  conditions, then $P := (\Phi, \Phi^\vee)$ is called a
+  \textbf{root pairing}:
   \begin{enumerate}[label=(\roman*)]
-    \item 任意の$i$に対し，$\ \inner{\alpha_i}{\alpha^\vee_i} = 2$である． \label{def:RootPairing_EqTwo}
-    \item 任意の$i, j$に対し，$\alpha_j - \inner{\alpha_j}{\alpha^\vee_i} \alpha_i = \alpha_k$を満たす$k$が存在する．
-    \item 任意の$i, j$に対し，$\alpha^\vee_j - \inner{\alpha_i}{\alpha^\vee_j} \alpha^\vee_i = \alpha^\vee_k$を満たす$k$が存在する．
+    \item For every $i$, $\ \inner{\alpha_i}{\alpha^\vee_i} = 2$.
+      \label{def:RootPairing_EqTwo}
+    \item For every $i, j$, there exists $k$ such that
+      $\alpha_j - \inner{\alpha_j}{\alpha^\vee_i} \alpha_i = \alpha_k$.
+    \item For every $i, j$, there exists $k$ such that
+      $\alpha^\vee_j - \inner{\alpha_i}{\alpha^\vee_j} \alpha^\vee_i
+      = \alpha^\vee_k$.
   \end{enumerate}
 \end{definition}
 
 \begin{remark}
-  慣れ親しんだ実ベクトル空間でのルート系の定義における標準内積$\inner{\cdot}{\cdot}$は，root pairingの定義における$\inner{\cdot}{\cdot}$に相当する．
+  The standard inner product $\inner{\cdot}{\cdot}$ in the definition
+  of a root system in a familiar real vector space corresponds to
+  the pairing $\inner{\cdot}{\cdot}$ in the definition of a root pairing.
+  Indeed, we have
   \begin{equation}
-  \inner{\alpha_j}{\alpha_i^\vee} = 2 \frac{\inner{\alpha_i}{\alpha_j}}{\inner{\alpha_i}{\alpha_i}},\qquad
-  s_{\alpha_i}(\alpha_j) = \alpha_j - \inner{\alpha_j}{\alpha_i^\vee} \alpha_i
+  \inner{\alpha_j}{\alpha_i^\vee}
+  = 2 \frac{\inner{\alpha_i}{\alpha_j}}{\inner{\alpha_i}{\alpha_i}},
+  \qquad
+  s_{\alpha_i}(\alpha_j)
+  = \alpha_j - \inner{\alpha_j}{\alpha_i^\vee} \alpha_i
   \end{equation}
-  であったから，確かに定義\ref{def:RootPairing}の条件はルート系の定義を一般化したものになっている．
+  so the conditions in Definition~\ref{def:RootPairing} are indeed
+  a generalization of the definition of a root system.
 \end{remark}
 
 \begin{definition}
@@ -28,8 +46,9 @@
   \lean{RootPairing.RootForm}
   \leanok
   \uses{}
-  $P$をroot pairingとし，$\iota$は有限であるとする．
-  以下の双線型写像$Q : \map{M \times M}{R}$を$P$の\textbf{root form}という：
+  Let $P$ be a root pairing, and suppose that $\iota$ is finite.
+  The following bilinear map $Q : \map{M \times M}{R}$ is called
+  the \textbf{root form} of $P$:
   \begin{equation}
     Q(x, y) := \sum_{i \in \iota} \inner{x}{\alpha^\vee_i} \inner{y}{\alpha^\vee_i}.
   \end{equation}
@@ -40,9 +59,10 @@
   \lean{RootPairing.rootForm_pos_of_ne_zero}
   \leanok
   \uses{}
-  $P$をroot pairingとし，$\iota$は有限であるとする．
-  また，$R$には順序があるとする．
-  このとき，$x \in \operatorname{span}_R(\Phi),\ x \ne 0$に対し，以下が成り立つ：
+  Let $P$ be a root pairing, and suppose that $\iota$ is finite.
+  Also, suppose that $R$ is ordered.
+  Then, for every $x \in \operatorname{span}_R(\Phi)$ with $x \ne 0$,
+  the following holds:
   \begin{equation}
     0 < Q(x, x).
   \end{equation}
@@ -53,12 +73,14 @@
   \lean{RootPairing.InvariantForm}
   \leanok
   \uses{}
-  $P$をroot pairingとする．
-  $B : \map{M \times M}{R}$が以下の3条件を満たすとき，$B$を$P$の\textbf{invariant form}という：
+  Let $P$ be a root pairing.
+  A map $B : \map{M \times M}{R}$ is called an \textbf{invariant form}
+  of $P$ if it satisfies the following three conditions:
   \begin{enumerate}[label=(\roman*)]
-    \item $B$は対称である．
-    \item 任意の$i \in \iota$に対し，$B(\alpha_i, \alpha_i) \ne 0$である．
-    \item 任意の$i \in \iota$に対し，$\alpha_i$に関する鏡映$s_i$が$B$に関して直交変換である．
+    \item $B$ is symmetric.
+    \item For every $i \in \iota$, $B(\alpha_i, \alpha_i) \ne 0$.
+    \item For every $i \in \iota$, the reflection $s_i$ with respect to
+      $\alpha_i$ is an orthogonal transformation with respect to $B$.
   \end{enumerate}
 \end{definition}
 
@@ -67,8 +89,8 @@
   \lean{RootPairing.InvariantForm.two_mul_apply_root_root}
   \leanok
   \uses{}
-  $P$をroot pairingとする．
-  このとき，任意の$i, j \in \iota$に対し，以下が成り立つ：
+  Let $P$ be a root pairing.
+  Then, for every $i, j \in \iota$, the following holds:
   \begin{equation}
     2 B(\alpha_i, \alpha_j)
     = \inner{\alpha_i}{\alpha^\vee_j} B(\alpha_j, \alpha_j).
@@ -79,20 +101,24 @@
   \label{def:RootPairing.IsCrystallographic}
   \lean{RootPairing.IsCrystallographic}
   \leanok
-  $P$はroot pairingとする．
-  任意の$i, j$に対し，$\inner{\alpha_i}{\alpha^\vee_j} \in \Z$であるとき，$P$は\textbf{crystallographic}であるという．
+  Let $P$ be a root pairing.
+  If $\inner{\alpha_i}{\alpha^\vee_j} \in \Z$ for every $i, j$,
+  then $P$ is said to be \textbf{crystallographic}.
 \end{definition}
 
 \begin{definition}
   \label{def:RootPairing.IsIrreducible}
   \lean{RootPairing.IsIrreducible}
   \leanok
-  $R$-加群$M, N$に関するroot pairing $P$が次を満たすとき，$P$は\textbf{irreducible}であるという：
+  A root pairing $P$ on $R$-modules $M, N$ is said to be
+  \textbf{irreducible} if it satisfies the following conditions:
   \begin{enumerate}[label=(\roman*)]
-    \item $M$は非自明である，すなわち$M \ne 0$である．
-    \item $N$は非自明である，すなわち$N \ne 0$である．
-    \item $M$の部分加群$q$が，任意のreflectionで不変(i.e., $s_i(q) \subseteq q$)で，$q \ne 0$であれば，$q = M$である．
-    \item $N$の部分加群$q$が，任意のcoreflectionで不変で，$q \ne 0$であれば，$q = N$である．
+    \item $M$ is nontrivial, i.e., $M \ne 0$.
+    \item $N$ is nontrivial, i.e., $N \ne 0$.
+    \item If a submodule $q$ of $M$ is invariant under every reflection
+      (i.e., $s_i(q) \subseteq q$) and $q \ne 0$, then $q = M$.
+    \item If a submodule $q$ of $N$ is invariant under every coreflection
+      and $q \ne 0$, then $q = N$.
   \end{enumerate}
 \end{definition}
 
@@ -101,7 +127,9 @@
   \lean{RootPairing.IsReduced}
   \leanok
   \uses{}
-  $P$をroot pairingとする．
-  $i, j \in \iota$を任意にとる．
-  $R$上線型従属な$\alpha_i, \alpha_j \in \Phi$に対し，$\alpha_i = \alpha_j$または$\alpha_i = -\alpha_j$であるとき，$P$は\textbf{reduced}であるという．
+  Let $P$ be a root pairing.
+  Choose arbitrary $i, j \in \iota$.
+  If $\alpha_i, \alpha_j \in \Phi$ are linearly dependent over $R$,
+  then $\alpha_i = \alpha_j$ or $\alpha_i = -\alpha_j$.
+  In this case, $P$ is said to be \textbf{reduced}.
 \end{definition}

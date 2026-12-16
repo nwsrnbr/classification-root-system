@@ -1,28 +1,35 @@
-\subsection{Root pairingから定まるCartan行列の正定値性}
+\subsection{Positive Definiteness of Cartan Matrices Defined by Root Pairings}
 \label{sec:PosDef_of_Cartan_defined_by_RootPairing}
 
 \filebox{
   RootSystem.SymmMatrix.RootCartanPos
 }
 
-この節では，$M, N$をそれぞれ$E, F$と書き，$R = \R$とする．
-すなわち，$E, F$は$\R$-加群で，root pairing $P$のbilinear mapは$\inner{\cdot}{\cdot} : \map{E \times F}{\R}$である．
+In this section, we write $M, N$ as $E, F$, respectively, and set
+$R = \R$.
+That is, $E, F$ are $\R$-modules, and the bilinear map of the root
+pairing $P$ is $\inner{\cdot}{\cdot} : \map{E \times F}{\R}$.
 
 \begin{lemma}
   \label{lem:RootCartan.rootForm_root_self_pos}
   \lean{RootCartan.rootForm_root_self_pos}
   \leanok
   \uses{lem:RootPairing.rootForm_pos_of_ne_zero}
-  $P$をroot pairingとし，$\iota$は有限であるとする．
-  任意の$i \in \iota$に対し，root form $Q$は以下を満たす：
+  Let $P$ be a root pairing, and suppose that $\iota$ is finite.
+  Then, for every $i \in \iota$, the root form $Q$ satisfies
   \begin{equation}
     0 < Q(\alpha_i, \alpha_i).
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  補題~\ref{lem:RootPairing.rootForm_pos_of_ne_zero}より，$\alpha_i \in \operatorname{span}_S(\Phi)$と$\alpha_i \ne 0$を言えば十分である．
-  前者は$\alpha_i \in \Phi$であるからよく，後者は定義~\ref{def:RootPairing}の条件\ref{def:RootPairing_EqTwo}より，$\inner{\alpha_i}{\alpha^\vee_i} = 2$であることから従う．
+  By Lemma~\ref{lem:RootPairing.rootForm_pos_of_ne_zero}, it suffices
+  to show that $\alpha_i \in \operatorname{span}_{\R}(\Phi)$ and
+  $\alpha_i \ne 0$.
+  The former follows from $\alpha_i \in \Phi$, while the latter follows
+  from $\inner{\alpha_i}{\alpha^\vee_i} = 2$, which is a condition
+  in Definition~\ref{def:RootPairing}, specifically
+  Condition~\ref{def:RootPairing_EqTwo}.
 \end{proof}
 
 \begin{lemma}
@@ -30,8 +37,8 @@
   \lean{RootCartan.two_mul_rootForm_root_root}
   \leanok
   \uses{lem:RootPairing.InvariantForm.two_mul_apply_root_root}
-  $P$をroot pairingとし，$\iota$は有限であるとする．
-  任意の$i, j \in \iota$に対し，root form $Q$は以下を満たす：
+  Let $P$ be a root pairing, and suppose that $\iota$ is finite.
+  Then, for every $i, j \in \iota$, the root form $Q$ satisfies
   \begin{equation}
     2 Q(\alpha_i, \alpha_j)
     = \inner{\alpha_i}{\alpha^\vee_j} Q(\alpha_j, \alpha_j).
@@ -39,7 +46,8 @@
 \end{lemma}
 
 \begin{proof}
-  $Q$はinvariant formであるから，補題~\ref{lem:RootPairing.InvariantForm.two_mul_apply_root_root}より従う．
+  Since $Q$ is an invariant form, the result follows from
+  Lemma~\ref{lem:RootPairing.InvariantForm.two_mul_apply_root_root}.
 \end{proof}
 
 \begin{lemma}
@@ -47,17 +55,22 @@
   \lean{RootCartan.pairing_nonpos_of_ne}
   \leanok
   \uses{lem:RootPairing.Base.cartanMatrix_le_zero_of_ne}
-  $P$をroot pairingでcrystallographicであるとし，$b$は$P$のbaseとする．
-  また，$\iota$は有限であるとする．
-  このとき，任意の$i, j \in b,\ i \ne j$に対し，以下が成り立つ：
+  Suppose that $P$ is a crystallographic root pairing and that $b$
+  is a base of $P$.
+  Also, suppose that $\iota$ is finite.
+  Then, for every $i, j \in b$ with $i \ne j$, the following holds:
   \begin{equation}
     \inner{\alpha_i}{\alpha^\vee_j} \le 0.
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  補題~\ref{lem:RootPairing.Base.cartanMatrix_le_zero_of_ne}より$C_{ij} \le 0$である．
-  Cartan行列の定義より，$P$のCartan行列$C$に対し，$C_{ij} = \inner{\alpha_i}{\alpha^\vee_j}$であるから従う．
+  By Lemma~\ref{lem:RootPairing.Base.cartanMatrix_le_zero_of_ne},
+  we have $C_{ij} \le 0$.
+  By the definition of the Cartan matrix, we have
+  $C_{ij} = \inner{\alpha_i}{\alpha^\vee_j}$ for the Cartan matrix
+  $C$ associated with $P$.
+  Hence the result follows.
 \end{proof}
 
 \begin{lemma}
@@ -65,16 +78,20 @@
   \lean{RootCartan.rootForm_root_root_nonpos}
   \leanok
   \uses{lem:RootCartan.two_mul_rootForm_root_root, lem:RootCartan.rootForm_root_self_pos, lem:RootCartan.pairing_nonpos_of_ne}
-  $P$をroot pairingでcrystallographicであるとし，$b$は$P$のbaseとする．
-  また，$\iota$は有限であるとする．
-  このとき，任意の$i, j \in b,\ i \ne j$に対し，以下が成り立つ：
+  Suppose that $P$ is a crystallographic root pairing and that $b$
+  is a base of $P$.
+  Also, suppose that $\iota$ is finite.
+  Then, for every $i, j \in b$ with $i \ne j$, the following holds:
   \begin{equation}
     Q(\alpha_i, \alpha_j) \le 0.
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  補題~\ref{lem:RootCartan.two_mul_rootForm_root_root}, \ref{lem:RootCartan.rootForm_root_self_pos}, \ref{lem:RootCartan.pairing_nonpos_of_ne}より従う．
+  The result follows from
+  Lemmas~\ref{lem:RootCartan.two_mul_rootForm_root_root},
+  \ref{lem:RootCartan.rootForm_root_self_pos}, and
+  \ref{lem:RootCartan.pairing_nonpos_of_ne}.
 \end{proof}
 
 \begin{lemma}
@@ -82,10 +99,11 @@
   \lean{RootCartan.symmMatrix_cartanMatrix_apply}
   \leanok
   \uses{lem:RootCartan.rootForm_root_self_pos, lem:RootCartan.two_mul_rootForm_root_root, lem:RootCartan.rootForm_root_root_nonpos}
-  $P$はroot pairingでcrystallographicであるとする．
-  また，$b$は$P$のbaseとし，$C$を$P$から定まるCartan行列とする．
-  $\iota$は有限であるとする．
-  任意の$i, j \in b$に対し，以下が成り立つ：
+  Suppose that $P$ is a crystallographic root pairing.
+  Also, suppose that $b$ is a base of $P$, and let $C$ be the Cartan
+  matrix associated with $P$.
+  Assume that $\iota$ is finite.
+  Then, for every $i, j \in b$, the following holds:
   \begin{equation}
     S(C)_{ij}
     = 2 \frac{Q(\alpha_i, \alpha_j)}{\sqrt{Q(\alpha_i, \alpha_i)} \sqrt{Q(\alpha_j, \alpha_j)}}.
@@ -93,18 +111,18 @@
 \end{lemma}
 
 \begin{proof}
-  $i = j$のとき，$S(C)_{ij} = 2$であるから従う．
+  If $i = j$, then $S(C)_{ij} = 2$, and the result follows.
 
-  以下，$i \ne j$とする．
-  左辺は，
+  Now suppose that $i \ne j$.
+  The left-hand side is given by
   \begin{equation}
     S(C)_{ij}
     = -\sqrt{C_{ij} C_{ji}}
-    = -\sqrt{\inner{\alpha_i}{\alpha^\vee_j} \inner{\alpha_j}{\alpha^\vee_i}}
+    = -\sqrt{\inner{\alpha_i}{\alpha^\vee_j} \inner{\alpha_j}{\alpha^\vee_i}}.
   \end{equation}
-  である．
 
-  一方，補題~\ref{lem:RootCartan.two_mul_rootForm_root_root}と$Q$の対称性より
+  On the other hand, by Lemma~\ref{lem:RootCartan.two_mul_rootForm_root_root}
+  and the symmetry of $Q$, we have
   \begin{align}
     \left( -2 \frac{Q(\alpha_i, \alpha_j)}{\sqrt{Q(\alpha_i, \alpha_i)} \sqrt{Q(\alpha_j, \alpha_j)}} \right) ^ 2
     &= \frac{(2Q(\alpha_i, \alpha_j)) ^ 2}{Q(\alpha_i, \alpha_i)Q(\alpha_j, \alpha_j)} \\
@@ -112,8 +130,9 @@
     &= \frac{\inner{\alpha_i}{\alpha^\vee_j} Q(\alpha_j, \alpha_j) \inner{\alpha_j}{\alpha^\vee_i} Q(\alpha_i, \alpha_i)}{Q(\alpha_i, \alpha_i)Q(\alpha_j, \alpha_j)} \\
     &= \inner{\alpha_i}{\alpha^\vee_j} \inner{\alpha_j}{\alpha^\vee_i}
   \end{align}
-  である．
-  補題~\ref{lem:RootCartan.rootForm_root_root_nonpos}より，最初の$(\quad) ^ 2$の中身は正であるから，平方根をとると，これは$S(C)_{ij}$と一致する．
+  By Lemma~\ref{lem:RootCartan.rootForm_root_root_nonpos}, the expression
+  inside the first pair of parentheses is nonnegative.
+  Taking square roots, we see that this gives $S(C)_{ij}$.
 \end{proof}
 
 \begin{theorem}
@@ -121,27 +140,29 @@
   \lean{root_cartan_pos}
   \leanok
   \uses{}
-  $P$はroot pairingでcrystallographicであるとする．
-  また，$b$は$P$のbaseとし，$C$を$P$から定まるCartan行列とする．
-  $\iota$は有限であるとする．
-  このとき，$S(C)$は正定値である．
+  Suppose that $P$ is a crystallographic root pairing.
+  Also, suppose that $b$ is a base of $P$, and let $C$ be the Cartan
+  matrix associated with $P$.
+  Assume that $\iota$ is finite.
+  Then $S(C)$ is positive definite.
 \end{theorem}
 
 \begin{proof}
-  任意のベクトル$x := (x_i)_{i \in b} \in \R^{|b|},\ x \ne 0$をとる．
-  $0 < \transpose{x} S(C) x$を示す．
-  $f_i \in \R$と$v \in E$を以下のように定める：
+  Let $x := (x_i)_{i \in b} \in \R^{|b|}$ be an arbitrary nonzero vector.
+  We show that $0 < \transpose{x} S(C) x$.
+  Define $f_i \in \R$ and $v \in E$ as follows:
   \begin{equation}
     f_i := \frac{x_i}{\sqrt{Q(\alpha_i, \alpha_i)}}\quad (i \in b),\qquad
     v := \sum_{i \in b} f_i \alpha_i.
   \end{equation}
-  $Q$は双線型であったから，以下が成り立つ：
+  Since $Q$ is bilinear, we have
   \begin{equation}
     Q(v, v)
     = Q\left( \sum_{i} f_i \alpha_i, \sum_{j} f_j \alpha_j \right)
     = \sum_{i} \sum_{j} f_i f_j Q(\alpha_i, \alpha_j).
   \end{equation}
-  よって，補題~\ref{lem:RootCartan.symmMatrix_cartanMatrix_apply}より
+  Hence, by Lemma~\ref{lem:RootCartan.symmMatrix_cartanMatrix_apply},
+  we obtain
   \begin{align}
     \transpose{x} S(C) x
     &= \sum_{i} \sum_{j} x_i S(C)_{ij} x_j \\
@@ -150,20 +171,28 @@
     &= 2 \sum_{i} \sum_{j} f_i f_j Q(\alpha_i, \alpha_j) \\
     &= 2 Q(v, v)
   \end{align}
-  である．
+  Thus, we have
+  \begin{equation}
+    \transpose{x} S(C) x = 2 Q(v, v).
+  \end{equation}
 
-  また，$v$の定義から$v \in \operatorname{span}_{\R}(\Phi)$である．
+  Also, by the definition of $v$, we have
+  $v \in \operatorname{span}_{\R}(\Phi)$.
 
-  $v \ne 0$であることを背理法により示す．
-  $v = 0$と仮定する．
-  すると，
+  We prove that $v \ne 0$ by contradiction.
+  Suppose that $v = 0$.
+  Then
   \begin{equation}
     0
     = v
     = \sum_{i \in b} f_i \alpha_i
   \end{equation}
-  であり，$\alpha_i$たちは線型独立であるから，すべての$i \in b$に対し，$f_i = 0$がわかる．
-  したがって，$f_i$の定義から，すべての$i \in b$に対し，$x_i = 0$となるが，これは$x \ne 0$に矛盾する．
+  and since the $\alpha_i$ are linearly independent, we conclude that
+  $f_i = 0$ for every $i \in b$.
+  Therefore, by the definition of $f_i$, we have $x_i = 0$ for every
+  $i \in b$, which contradicts $x \ne 0$.
 
-  ゆえに，補題~\ref{lem:RootPairing.rootForm_pos_of_ne_zero}より$0 < Q(v, v)$であるから，$0 < \transpose{x} S(C) x$を得る．
+  Hence, by Lemma~\ref{lem:RootPairing.rootForm_pos_of_ne_zero},
+  we have $0 < Q(v, v)$, and consequently
+  $0 < \transpose{x} S(C) x$.
 \end{proof}

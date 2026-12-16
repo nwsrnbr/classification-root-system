@@ -1,18 +1,21 @@
-\subsection{拡大Cartan行列}
+\subsection{Extended Cartan Matrices}
 
 \filebox{
   RootSystem.Cartan.ExtendedCartan,
   RootSystem.Cartan.ExtendedDeterminant
 }
 
-拡大Cartan行列$\widetilde{A}_n, \widetilde{B}_n, \ldots, \widetilde{G}_2$の行列式を求める．
-これらの定義はMathlibに存在しないため，自分で定義した(例えば$\widetilde{A}_n$)：
+We compute the determinants of the extended Cartan matrices
+$\widetilde{A}_n, \widetilde{B}_n, \ldots, \widetilde{G}_2$.
+Since these definitions are not available in Mathlib, we define them ourselves
+(for example, $\widetilde{A}_n$):
 
 \begin{definition}
   \label{def:CartanMatrix.A_tilde}
   \lean{CartanMatrix.A_tilde}
   \leanok
-  各$\widetilde{X}_n$は$(n+1) \times (n+1)$行列であるが，一番右下は$(n, n)$成分であることに注意する．
+  Note that each $\widetilde{X}_n$ is an $(n+1) \times (n+1)$ matrix,
+  whose bottom-right entry has indices $(n, n)$.
   \begin{equation}
     \widetilde{A}_n = \begin{pmatrix}
       2  & -1 & 0  & 0  & \cdots & 0  & -1 \\
@@ -26,19 +29,21 @@
   \end{equation}
 \end{definition}
 
-なお，各$\widetilde{A}_n, \ldots, \widetilde{G}_2$の定義と，それらから定まるCoxeter-Dynkin図形は付録にまとめてある．
+The definitions of $\widetilde{A}_n, \ldots, \widetilde{G}_2$ and their
+corresponding Coxeter-Dynkin diagrams are collected in the appendix.
 
 \begin{theorem}
   \label{thm:CartanMatrix.det_A_tilde}
   \lean{CartanMatrix.det_A_tilde}
   \leanok
   \uses{lem:CartanMatrix.ind_det, lem:CartanMatrix.A_leadingSubmatrix}
-  各拡大Cartan行列$\widetilde{X}_n\ (n \ne 0)$に対し，行列式は表~\ref{table:CartanMatrix.det_A_tilde}のようになる：
+  For each extended Cartan matrix $\widetilde{X}_n$ with $n \ne 0$,
+  its determinant is given in Table~\ref{table:CartanMatrix.det_A_tilde}:
   \begin{table}[htbp]
     \centering
-    \caption{Cartan行列の行列式}
+    \caption{Determinants of extended Cartan matrices}
     \label{table:CartanMatrix.det_A_tilde}
-    \begin{tabular}{c|ccccccccc}
+    \begin{tabular}{c|ccccccc}
       $\widetilde{X}_n$ & $\widetilde{A}_{n \ge 2}$ & $\widetilde{B}_{n \ge 3}$ & $\widetilde{C}_{n \ge 2}$ & $\widetilde{D}_{n \ge 5}$ & $\widetilde{E}_{n \ge 6}$ & $\widetilde{F}_4$ & $\widetilde{G}_2$ \\ \hline
       $\det \widetilde{X}_n$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$
     \end{tabular}
@@ -46,35 +51,34 @@
 \end{theorem}
 
 \begin{proof}
-  $\widetilde{A}_n$以外は，定理~\ref{thm:CartanMatrix.det_A}と同様に$\ind(\widetilde{X}_n, a, b)$を用いて求められる．
-  $\widetilde{A}_n$は，各$i$行目のすべての成分を足すと$0$であるから$\det \widetilde{A}_n = 0$がわかる．
+  Except for $\widetilde{A}_n$, the determinants can be computed using
+  $\ind(\widetilde{X}_n, a, b)$ in the same way as in
+  Theorem~\ref{thm:CartanMatrix.det_A}.
+  For $\widetilde{A}_n$, the sum of the entries in each row is $0$,
+  so we obtain $\det \widetilde{A}_n = 0$.
 
-  Leanでの求め方を簡単に述べる．$i$を固定する．
-  $i, j \le n$に関しては$(\widetilde{A}_n)_{ij} = (A_n)_{ij}$であるから
+  We briefly explain how this is established in Lean.
+  Fix $i$.
+  Since $(\widetilde{A}_n)_{ij} = (A_n)_{ij}$ for $i, j \le n$,
+  we split the sum as follows:
   \begin{equation}
     \sum_{j = 0}^{n} (\widetilde{A}_n)_{ij}
     = \sum_{j = 0}^{n-1} (\widetilde{A}_n)_{ij} + (\widetilde{A}_n)_{in}
   \end{equation}
-  と分ける．
 
-  $1 \le i \le n-2$のとき
+  If $1 \le i \le n-2$, then
   \begin{equation}
     \sum_{j = 0}^{n-1} (\widetilde{A}_n)_{ij} = \sum_{j = 0}^{n-1} (A_n)_{ij} = 0, \qquad
     (\widetilde{A}_n)_{in} = 0
   \end{equation}
-  である．
-
-  $i = 0, n-1$のとき
+  If $i = 0, n-1$, then
   \begin{equation}
     \sum_{j = 0}^{n-1} (\widetilde{A}_n)_{ij} = \sum_{j = 0}^{n-1} (A_n)_{ij} = 1, \qquad
     (\widetilde{A}_n)_{in} = -1
   \end{equation}
-  である．
-
-  $i = n$のとき
+  If $i = n$, then
   \begin{equation}
     \sum_{j = 0}^{n-1} (\widetilde{A}_n)_{ij} = -2, \qquad
     (\widetilde{A}_n)_{in} = 2
   \end{equation}
-  である．
 \end{proof}

@@ -1,21 +1,22 @@
-\subsection{Root pairingから定まるCartan行列} \label{sec:Cartan_defined_by_RootPairing}
+\subsection{Cartan Matrices Defined by Root Pairings} \label{sec:Cartan_defined_by_RootPairing}
 
 \begin{definition}
   \label{def:RootPairing.Base}
   \lean{RootPairing.Base}
   \leanok
-  $P$をroot pairingとする．
-  $b \subseteq \iota$を有限部分集合とする．
-  次を満たすとき，$b$は$P$の\textbf{base}であるという：
+  Let $P$ be a root pairing.
+  Let $b \subseteq \iota$ be a finite subset.
+  We say that $b$ is a \textbf{base} of $P$ if it satisfies the following
+  conditions:
 \begin{enumerate}[label=(\roman*)]
-  \item $\{\alpha_i\}_{i \in b}$は$R$上線型独立である．
-  \item $\{\alpha^\vee_i\}_{i \in b}$は$R$上線型独立である．
-  \item 任意の$i \in \iota$に対し，$\alpha_i$は次のように表せる：
+  \item $\{\alpha_i\}_{i \in b}$ is linearly independent over $R$.
+  \item $\{\alpha^\vee_i\}_{i \in b}$ is linearly independent over $R$.
+  \item For every $i \in \iota$, $\alpha_i$ can be expressed as follows:
   \begin{equation}
     \alpha_i = \sum_{j \in b} c_j \alpha_j \quad \lor \quad
     -\alpha_i = \sum_{j \in b} c_j \alpha_j \qquad (c_j \in \N).
   \end{equation}
-  \item 任意の$i \in \iota$に対し，$\alpha^\vee_i$は次のように表せる：
+  \item For every $i \in \iota$, $\alpha^\vee_i$ can be expressed as follows:
   \begin{equation}
     \alpha^\vee_i = \sum_{j \in b} c_j \alpha^\vee_j \quad \lor \quad
     -\alpha^\vee_i = \sum_{j \in b} c_j \alpha^\vee_j \qquad (c_j \in \N).
@@ -27,12 +28,14 @@
   \label{def:RootPairing.Base.cartanMatrix}
   \lean{RootPairing.Base.cartanMatrix}
   \leanok
-  $P$はroot pairingでcrystallographicであるとする．
-  また，$b$は$P$のbaseとする．
-  $C \in \M_b(\Z)$を次のように定め，root pairing $P$から定まる\textbf{Cartan行列}という：
+  Suppose that $P$ is a crystallographic root pairing.
+  Also, suppose that $b$ is a base of $P$.
+  Define $C \in \M_b(\Z)$ by
   \begin{equation}
     C_{ij} = \inner{\alpha_i}{\alpha^\vee_j}.
   \end{equation}
+  We call $C$ the \textbf{Cartan matrix} associated with the root pairing
+  $P$.
 \end{definition}
 
 \begin{lemma}
@@ -40,10 +43,11 @@
   \lean{RootPairing.Base.cartanMatrix_apply_eq_zero_iff_symm}
   \leanok
   \uses{}
-  $P$はroot pairingでcrystallographicであるとする．
-  また，$b$は$P$のbaseとし，$C$を$P$から定まるCartan行列とする．
-  $R$は整域であるとする．
-  任意の$i, j \in b$に対し，$C_{ij} = 0$と$C_{ji} = 0$は同値である．
+  Suppose that $P$ is a crystallographic root pairing.
+  Also, suppose that $b$ is a base of $P$, and let $C$ be the Cartan matrix
+  associated with $P$.
+  Assume that $R$ is an integral domain.
+  Then, for every $i, j \in b$, $C_{ij} = 0$ if and only if $C_{ji} = 0$.
 \end{lemma}
 
 \begin{lemma}
@@ -51,10 +55,11 @@
   \lean{RootPairing.Base.cartanMatrix_le_zero_of_ne}
   \leanok
   \uses{}
-  $P$はroot pairingでcrystallographicであるとする．
-  また，$b$は$P$のbaseとし，$C$を$P$から定まるCartan行列とする．
-  $\iota$は有限で$R$は整域であるとする．
-  任意の$i, j \in b$に対し，$i \ne j$ならば次が成り立つ：
+  Suppose that $P$ is a crystallographic root pairing.
+  Also, suppose that $b$ is a base of $P$, and let $C$ be the Cartan matrix
+  associated with $P$.
+  Assume that $\iota$ is finite and $R$ is an integral domain.
+  Then, for every $i, j \in b$ with $i \ne j$, the following holds:
   \begin{equation}
     C_{ij} \le 0.
   \end{equation}
@@ -64,10 +69,11 @@
   \label{lem:RootPairing.Base.cartanMatrix_mem_of_ne}
   \lean{RootPairing.Base.cartanMatrix_mem_of_ne}
   \leanok
-  $P$はroot pairingでcrystallographicであるとする．
-  また，$b$は$P$のbaseとし，$C$を$P$から定まるCartan行列とする．
-  $\iota$は有限で$R$は整域であるとする．
-  任意の$i, j \in b$に対し，$i \ne j$ならば次が成り立つ：
+  Suppose that $P$ is a crystallographic root pairing.
+  Also, suppose that $b$ is a base of $P$, and let $C$ be the Cartan matrix
+  associated with $P$.
+  Assume that $\iota$ is finite and $R$ is an integral domain.
+  Then, for every $i, j \in b$ with $i \ne j$, the following holds:
   \begin{equation}
     C_{ij} \in \{-3, -2, -1, 0\}.
   \end{equation}
@@ -78,29 +84,33 @@
   \lean{RootPairing.Base.pos_or_neg_of_sum_smul_root_mem}
   \leanok
   \uses{}
-  $P$はroot pairingで，$b$は$P$のbaseとする．
-  $f : \map{\iota}{\Z}$とし，$\set{l}{f(l) \ne 0} \subseteq b$であるとする．
-  また，$\dsum_{j \in b} f(j) \alpha_j \in \Phi$であるとする．
-  このとき，$0 < f$または$f < 0$である．
+  Let $P$ be a root pairing, and let $b$ be a base of $P$.
+  Let $f : \map{\iota}{\Z}$, and suppose that
+  $\set{l}{f(l) \ne 0} \subseteq b$.
+  Also, suppose that $\dsum_{j \in b} f(j) \alpha_j \in \Phi$.
+  Then either $0 < f$ or $f < 0$.
 \end{lemma}
 
 \begin{lemma}
   \label{lem:RootPairing.Base.induction_on_cartanMatrix}
   \lean{RootPairing.Base.induction_on_cartanMatrix}
   \leanok
-  root pairing $P$はreducedかつirreducibleであるとする．
-  $p(i)$を添字$i$に対する命題とする．
-  $i, j$を任意の添字とし，$p(i)$は真であるとする．
-  さらに，$p$はDynkin diagramにおいて隣接で閉じている，すなわち次が成り立つとする：
+  Assume that the root pairing $P$ is reduced and irreducible.
+  Let $p(i)$ be a proposition for an index $i$.
+  Let $i, j$ be arbitrary indices, and suppose that $p(i)$ holds.
+  Furthermore, assume that $p$ is closed under adjacency in the Dynkin
+  diagram, that is, the following condition holds:
   \begin{center}
-    ($\ast$)\quad $p(k)$が真，かつCartan matrixの$(l, k)$成分が$0$でないならば，$p(l)$も真である．
+    ($\ast$)\quad If $p(k)$ holds and the $(l, k)$ entry of the Cartan
+    matrix is nonzero, then $p(l)$ also holds.
   \end{center}
-  このとき，$p(j)$は真である．
+  Then $p(j)$ holds.
 \end{lemma}
 
 \begin{remark}
-  補題~\ref{lem:RootPairing.Base.induction_on_cartanMatrix}は，root pairingの既約性の説明になっている．
-  詳しくは，\ref{sec:RootPairingConnected}節で述べる．
+  Lemma~\ref{lem:RootPairing.Base.induction_on_cartanMatrix} explains
+  the irreducibility of a root pairing.
+  See Section~\ref{sec:RootPairingConnected} for details.
 \end{remark}
 
 \begin{lemma}
@@ -108,13 +118,20 @@
   \lean{RootPairing.Base.induction_add}
   \leanok
   \uses{}
-  $P$はroot pairingで，$b$は$P$のbaseとする．
-  $\iota$は有限，$R$は整域，$P$はirreducibleであるとする．
-  $p$を添字に対する命題とし，以下がすべて成り立つとする：
+  Let $P$ be a root pairing, and let $b$ be a base of $P$.
+  Assume that $\iota$ is finite, $R$ is an integral domain, and $P$
+  is irreducible.
+  Let $p$ be a proposition on indices, and suppose that all of the
+  following conditions hold:
   \begin{enumerate}[label=(\roman*)]
-    \item $s_i(\alpha_i) = \alpha_k$とする．任意の$i \in \iota$に対し，$p(i)$が真ならば$p(k)$も真である．\label{enum:RootPairing.Base.induction_add_1}
-    \item 任意の$i \in b$に対し，$p(i)$は真である．\label{enum:RootPairing.Base.induction_add_2}
-    \item 任意の$i, j, k \in \iota$に対し，$\alpha_k = \alpha_i + \alpha_j$と表せ，$p(i)$は真かつ$j \in b$ならば，$p(k)$は真である．\label{enum:RootPairing.Base.induction_add_3}
+    \item For any $i, k \in \iota$ such that $s_i(\alpha_i) = \alpha_k$,
+      if $p(i)$ holds, then $p(k)$ also holds.
+      \label{enum:RootPairing.Base.induction_add_1}
+    \item For every $i \in b$, $p(i)$ holds.
+      \label{enum:RootPairing.Base.induction_add_2}
+    \item For every $i, j, k \in \iota$, if $\alpha_k = \alpha_i + \alpha_j$,
+      $p(i)$ holds, and $j \in b$, then $p(k)$ holds.
+      \label{enum:RootPairing.Base.induction_add_3}
   \end{enumerate}
-  このとき，任意の$i \in \iota$に対し，$p(i)$は真である．
+  Then $p(i)$ holds for every $i \in \iota$.
 \end{lemma}

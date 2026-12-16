@@ -1,27 +1,27 @@
-\section{序論}
+\section{Introduction}
 \input{subsections/introduction.tex}
 
-\section{Sylvesterの判定法}
+\section{Sylvester's Criterion}
 
-\begin{theorem}[Sylvesterの判定法]
+\begin{theorem}[Sylvester's Criterion]
   \label{thm:sylvester_criterion}
   \lean{sylvester_criterion}
   \leanok
   \uses{thm:posDef_leading_minors_pos, thm:leading_minors_pos_implies_posDef}
-  $R$上$n \times n$エルミート行列$M$に対し，次は同値である：
+  Let $M$ be an $n \times n$ Hermitian matrix over $\R$. The following are equivalent:
   \begin{enumerate}[label=(\arabic*)]
-    \item $M$は正定値行列である．\label{enu:Sylvester_posdef}
-    \item 任意の$0 < k \le n$に対し，$M$の$k$次主小行列(左上$k \times k$をとった行列)の行列式は正である．\label{enu:Sylvester_det}
+    \item $M$ is positive-definite.\label{enu:Sylvester_posdef}
+    \item For every $0 < k \le n$, the determinant of the $k$-th leading principal minor of $M$ (the matrix obtained by taking the upper-left $k \times k$ block) is positive.\label{enu:Sylvester_det}
   \end{enumerate}
 \end{theorem}
 
-以下，$M \in \M_n(\R)$とし，$I = \{0, 1, \ldots, n - 1\}$とする．
-これを示すために，いくつか定義と補題を用意する．
+In the following, let $M \in \M_n(\R)$ and $I = \{0, 1, \ldots, n - 1\}$.
+To prove this, we prepare several definitions and lemmas.
 
 \input{subsections/SylvesterCriterion1.tex}
 \input{subsections/SylvesterCriterion2.tex}
 
-\section{行列式と正定値性}
+\section{Determinants and Positive-Definiteness}
 \input{subsections/InductionMatrix.tex}
 \input{subsections/Cartan.tex}
 \input{subsections/ExtendedCartan.tex}
@@ -29,23 +29,29 @@
 \input{subsections/CartanPosDef.tex}
 
 \section{Root pairing}
-節~\ref{sec:def_and_properties_of_RootPairing}, \ref{sec:Cartan_defined_by_RootPairing}は，2026年7月時点ですでにMathlibに実装されているルート系に関する定義・補題などをまとめたものである．
-節~\ref{sec:PosDef_of_Cartan_defined_by_RootPairing}以降は，筆者オリジナルの結果である．
+Sections~\ref{sec:def_and_properties_of_RootPairing} and
+\ref{sec:Cartan_defined_by_RootPairing} summarize definitions, lemmas, and other results
+concerning root systems that had already been implemented in Mathlib as of July 2026.
+The results from Section~\ref{sec:PosDef_of_Cartan_defined_by_RootPairing} onward are original
+contributions of the author.
 
-この節では，$\iota$を(有限とは限らない)添え字集合，$R$を可換環, $M, N$を$R$-加群とする．
+In this section, let $\iota$ be an index set (not necessarily finite), let $R$ be a commutative
+ring, and let $M, N$ be $R$-modules.
 \input{subsections/RootPairing.tex}
 \input{subsections/RootPairingCartan.tex}
 \input{subsections/RootPairingCartanPosDef.tex}
 \input{subsections/RootPairingConnected.tex}
 
-\section{GCMとDynkin graph}
-今までの具体的な行列たち($A_n, B_n, \ldots, G_2$)と一般のroot pairingから定まるCartan行列の理論は個別であった(互いに全く関連がない)．
-そこで，これらの架け橋となる議論を行う．
+\section{GCMs and Dynkin Graphs}
+Until now, the theories of the specific matrices ($A_n, B_n, \ldots, G_2$) and Cartan matrices
+determined by general root pairings have been developed separately (with no connection between
+them).
+We therefore develop arguments that serve as a bridge between these two theories.
 
 \input{subsections/GCM.tex}
 \input{subsections/DynkinGraph.tex}
 
-\section{分類}
+\section{Classification}
 
 \input{subsections/BoundLemma.tex}
 \input{subsections/NoCycle.tex}
@@ -60,8 +66,9 @@
 \input{subsections/Classification.tex}
 
 \newpage
-\section{付録}
-Mathlibや自作ファイルの各行列の定義と，その定義通りに頂点に番号付けをしたDynkin graphをまとめる．
+\section{Appendix}
+We collect the definitions of the various matrices in Mathlib and our own files, together with
+the Dynkin graphs whose vertices are numbered according to the corresponding matrix definitions.
 
 \begin{gather}
   A_n = \begin{pmatrix}
@@ -154,7 +161,7 @@ Mathlibや自作ファイルの各行列の定義と，その定義通りに頂�
   \begin{center}
     \includegraphics{graphics/positive_definite_graph.pdf}
   \end{center}
-  \caption{正定値グラフ\label{fig:positive_definite_graph}}
+  \caption{Positive-definite graphs\label{fig:positive_definite_graph}}
 \end{figure}
 
 \newpage
@@ -248,5 +255,5 @@ Mathlibや自作ファイルの各行列の定義と，その定義通りに頂�
   \begin{center}
     \includegraphics{graphics/non-positive_definite_graph.pdf}
   \end{center}
-  \caption{非正定値グラフ\label{fig:non-positive_definite_graph}}
+  \caption{Non-positive-definite graphs\label{fig:non-positive_definite_graph}}
 \end{figure}

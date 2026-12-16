@@ -1,20 +1,20 @@
-\subsection{一般Cartan行列(GCM)}
+\subsection{Generalized Cartan Matrices (GCM)}
 
 \filebox{
   RootSystem.Classification.GCM
 }
 
-$I, J$を添字集合とし，$C \in \M_I(\Z),\ C' \in \M_J(\Z)$とする(行と列がそれぞれ$I, J$で番号づけられている正方行列)．
+Let $I, J$ be index sets, and let $C \in \M_I(\Z),\ C' \in \M_J(\Z)$ (square matrices whose rows and columns are indexed by $I$ and $J$, respectively).
 
 \begin{definition}
   \label{def:IsGeneralizedCartanMatrix}
   \lean{IsGeneralizedCartanMatrix}
   \leanok
-  以下を満たすとき，$C$は\textbf{一般Cartan行列(generalized Cartan matrix, GCM)}であるという：
+  The matrix $C$ is called a \textbf{generalized Cartan matrix (GCM)} if it satisfies the following conditions:
   \begin{enumerate}[label=(\roman*)]
-    \item 任意の$i$に対し，$C_{ii} = 2$である．
-    \item 任意の$i, j$に対し，$i \ne j$ならば$C_{ij} \le 0$である．
-    \item 任意の$i, j$に対し，$C_{ij} = 0$と$C_{ji} = 0$は同値である．
+    \item For every $i$, $C_{ii} = 2$.
+    \item For every $i, j$, if $i \ne j$, then $C_{ij} \le 0$.
+    \item For every $i, j$, $C_{ij} = 0$ if and only if $C_{ji} = 0$.
   \end{enumerate}
 \end{definition}
 
@@ -22,14 +22,14 @@ $I, J$を添字集合とし，$C \in \M_I(\Z),\ C' \in \M_J(\Z)$とする(行と
   \label{def:IsIndecomposable}
   \lean{IsIndecomposable}
   \leanok
-  任意の$S \subseteq I$に対し，$S$が空集合でも全体集合でもないとき，ある$i \in S$と$j \notin S$が存在して$C_{ij} \ne 0$であるとき，$C$は\textbf{indecomposable}であるという．
+  The matrix $C$ is called \textbf{indecomposable} if, for every $S \subseteq I$ that is neither the empty set nor the whole set, there exist $i \in S$ and $j \notin S$ such that $C_{ij} \ne 0$.
 \end{definition}
 
 \begin{definition}
   \label{def:CartanEquiv}
   \lean{CartanEquiv}
   \leanok
-  同型$\sigma : I \simeq J$があり，$C'_{ij} = C_{\sigma(i), \sigma(j)}$となるとき，$C$と$C'$は\textbf{Cartan同値}であるという．
+  The matrices $C$ and $C'$ are called \textbf{Cartan-equivalent} if there exists an equivalence $\sigma : I \simeq J$ such that $C'_{ij} = C_{\sigma^{-1}(i), \sigma^{-1}(j)}$.
 \end{definition}
 
 \begin{theorem}
@@ -37,21 +37,21 @@ $I, J$を添字集合とし，$C \in \M_I(\Z),\ C' \in \M_J(\Z)$とする(行と
   \lean{IsGeneralizedCartanMatrix.of_cartanEquiv}
   \leanok
   \uses{}
-  $C$はGCMで，$C$と$C'$はCartanEquivであるとき，$C'$もGCMである．
+  If $C$ is a GCM and $C$ and $C'$ are Cartan-equivalent, then $C'$ is also a GCM.
 \end{theorem}
 
 \begin{proof}
-  仮定の同値性より，同型$\sigma : I \simeq J$があり，$C'_{ij} = C_{\sigma(i), \sigma(j)}$である．
-  定義通り確かめる．
+  By the assumption that $C$ and $C'$ are Cartan-equivalent, there exists an equivalence $\sigma : I \simeq J$ such that $C'_{ij} = C_{\sigma^{-1}(i), \sigma^{-1}(j)}$.
+  We verify the conditions directly from the definition.
 
-  任意に$i$をとる．
-  $C'_{ii} = C_{\sigma(i), \sigma(i)} = 2$である．
+  Take an arbitrary $i$.
+  We have $C'_{ii} = C_{\sigma^{-1}(i), \sigma^{-1}(i)} = 2$.
 
-  任意に$i \ne j$となるよう$i, j$をとる．
-  $C'_{ij} = C_{\sigma(i), \sigma(j)} \le 0$である．
+  Take arbitrary $i, j$ such that $i \ne j$.
+  We have $C'_{ij} = C_{\sigma^{-1}(i), \sigma^{-1}(j)} \le 0$.
 
-  任意に$i, j$をとる．
-  $C'_{ij} = 0$と$C'_{ji} = 0$は同値である．
+  Take arbitrary $i, j$.
+  The conditions $C'_{ij} = 0$ and $C'_{ji} = 0$ are equivalent.
 \end{proof}
 
 \begin{theorem}
@@ -59,22 +59,22 @@ $I, J$を添字集合とし，$C \in \M_I(\Z),\ C' \in \M_J(\Z)$とする(行と
   \lean{IsIndecomposable.of_cartanEquiv}
   \leanok
   \uses{}
-  $C$はindecomposableで，$C$と$C'$はCartanEquivであるとき，$C'$もindecomposableである．
+  If $C$ is indecomposable and $C$ and $C'$ are Cartan-equivalent, then $C'$ is also indecomposable.
 \end{theorem}
 
 \begin{proof}
-  仮定の同値性より，同型$\sigma : I \simeq J$があり，$C'_{ij} = C_{\sigma(i), \sigma(j)}$である．
-  $S \ne \emptyset,\ S \ne J$となるよう$S \subseteq J$をとる．
-  $0 \ne C'_{ij} = C_{\sigma(i), \sigma(j)}$を示せばよい．
-  
-  このとき，$\sigma^{-1}(S) \ne I$である．
-  なぜなら，もし$\sigma^{-1}(S) = I$ならば，$S = \sigma(I) = J$となり矛盾するからである．
+  By the assumption that $C$ and $C'$ are Cartan-equivalent, there exists an equivalence $\sigma : I \simeq J$ such that $C'_{ij} = C_{\sigma^{-1}(i), \sigma^{-1}(j)}$.
+  Take $S \subseteq J$ such that $S \ne \emptyset,\ S \ne J$.
+  We show that there exist $i, j \in I$ such that $\sigma(i) \in S,\ \sigma(j) \notin S,\ C'_{\sigma(i), \sigma(j)} \ne 0$.
 
-  また，$\sigma^{-1}(S) \ne \emptyset$である．
-  なぜなら，もし$\sigma^{-1}(S) = \emptyset$ならば，$S$と$\Im \sigma = J$は交わらず，すなわち$S = \emptyset$となり矛盾するからである．
+  We have $\sigma^{-1}(S) \ne I$.
+  Indeed, if $\sigma^{-1}(S) = I$, then $S = \sigma(I) = J$, which is a contradiction.
 
-  よって，$C$のindeccomposable性より，ある$i \in \sigma^{-1}(S)$と$j \notin \sigma^{-1}(S)$が存在して$C_{ij} \ne 0$である．
-  したがって，$\sigma(i) \in S,\ \sigma(j) \notin S$であり，$C'_{\sigma(i), \sigma(j)} = C_{ij} \ne 0$である．
+  Also, $\sigma^{-1}(S) \ne \emptyset$.
+  Indeed, if $\sigma^{-1}(S) = \emptyset$, then $S$ and $\Im \sigma = J$ would be disjoint, so $S = \emptyset$, which is a contradiction.
+
+  Thus, by the indecomposability of $C$, there exist $i \in \sigma^{-1}(S)$ and $j \notin \sigma^{-1}(S)$ such that $C_{ij} \ne 0$.
+  Hence, $\sigma(i) \in S,\ \sigma(j) \notin S$, and $C'_{\sigma(i), \sigma(j)} = C_{ij} \ne 0$.
 \end{proof}
 
 \begin{lemma}
@@ -82,13 +82,13 @@ $I, J$を添字集合とし，$C \in \M_I(\Z),\ C' \in \M_J(\Z)$とする(行と
   \lean{symm_ne_zero}
   \leanok
   \uses{}
-  $C \in \M_n(\Z)$はGCMであるとする．
-  また，$C_{ij} \ne 0$となるよう$i, j$をとる．
-  このとき，$C_{ji} \ne 0$である．
+  Assume that $C \in \M_n(\Z)$ is a GCM.
+  Also, take $i, j$ such that $C_{ij} \ne 0$.
+  Then $C_{ji} \ne 0$.
 \end{lemma}
 
 \begin{proof}
-  $C_{ij} \ne 0$であるから，GCMの定義より$C_{ji} \ne 0$である．
+  Since $C_{ij} \ne 0$, the definition of a GCM gives $C_{ji} \ne 0$.
 \end{proof}
 
 \begin{lemma}
@@ -96,13 +96,13 @@ $I, J$を添字集合とし，$C \in \M_I(\Z),\ C' \in \M_J(\Z)$とする(行と
   \lean{edge_product_ge_zero}
   \leanok
   \uses{}
-  $C \in \M_n(\Z)$はGCMであるとする．
-  このとき，任意の$i, j$に対し，$0 \le C_{ij} C_{ji}$である．
+  Assume that $C \in \M_n(\Z)$ is a GCM.
+  Then, for every $i, j$, we have $0 \le C_{ij} C_{ji}$.
 \end{lemma}
 
 \begin{proof}
-  $i = j$のとき，$C_{ij} C_{ji} = 2 \cdot 2 = 4$であるからよい．
-  $i \ne j$のとき，$C_{ij} \le 0$かつ$C_{ji} \le 0$であるからよい．
+  If $i = j$, then $C_{ij} C_{ji} = 2 \cdot 2 = 4$, as required.
+  If $i \ne j$, then $C_{ij} \le 0$ and $C_{ji} \le 0$, as required.
 \end{proof}
 
 \begin{lemma}
@@ -110,16 +110,16 @@ $I, J$を添字集合とし，$C \in \M_I(\Z),\ C' \in \M_J(\Z)$とする(行と
   \lean{edge_product_ge_one}
   \leanok
   \uses{}
-  $C \in \M_n(\Z)$はGCMであるとする．
-  また，$i \ne j$かつ$C_{ij} \ne 0$となるよう$i, j$をとる．
-  このとき，$1 \le C_{ij} C_{ji}$である．
+  Assume that $C \in \M_n(\Z)$ is a GCM.
+  Also, take $i, j$ such that $i \ne j$ and $C_{ij} \ne 0$.
+  Then $1 \le C_{ij} C_{ji}$.
 \end{lemma}
 
 \begin{proof}
-  $i \ne j$であるから，GCMの定義より$C_{ij} \le 0$である．
-  $C_{ij} \ne 0$であるから，GCMの定義より$C_{ji} \ne 0$である．
-  よって，$C_{ij} < 0$かつ$C_{ji} < 0$である．
-  したがって，$1 \le C_{ij} C_{ji}$である．
+  Since $i \ne j$, the definition of a GCM gives $C_{ij} \le 0$.
+  Since $C_{ij} \ne 0$, the definition of a GCM gives $C_{ji} \ne 0$.
+  Hence, $C_{ij} < 0$ and $C_{ji} < 0$.
+  Therefore, $1 \le C_{ij} C_{ji}$.
 \end{proof}
 
 \begin{lemma}
@@ -127,20 +127,20 @@ $I, J$を添字集合とし，$C \in \M_I(\Z),\ C' \in \M_J(\Z)$とする(行と
   \lean{symmMatrix_adj_le_neg_one }
   \leanok
   \uses{lem:edge_product_ge_one}
-  $C \in \M_n(\Z)$はGCMであるとする．
-  また，$i \ne j$かつ$C_{ij} \ne 0$となるよう$i, j$をとる．
-  このとき，$S(C)_{ij} \le -1$である．
+  Assume that $C \in \M_n(\Z)$ is a GCM.
+  Also, take $i, j$ such that $i \ne j$ and $C_{ij} \ne 0$.
+  Then $S(C)_{ij} \le -1$.
 \end{lemma}
 
 \begin{proof}
-  補題~\ref{lem:edge_product_ge_one}より，$1 \le C_{ij} C_{ji}$である．
-  よって，$i \ne j$であるから
+  By Lemma~\ref{lem:edge_product_ge_one}, we have $1 \le C_{ij} C_{ji}$.
+  Hence, since $i \ne j$, we obtain
   \begin{equation}
     S(C)_{ij}
     = -\sqrt{C_{ij} C_{ji}}
     \le -1
   \end{equation}
-  となる．
+  as required.
 \end{proof}
 
 \begin{theorem}
@@ -148,20 +148,23 @@ $I, J$を添字集合とし，$C \in \M_I(\Z),\ C' \in \M_J(\Z)$とする(行と
   \lean{rootSystem_isGCM}
   \leanok
   \uses{lem:RootPairing.Base.cartanMatrix_mem_of_ne, lem:RootPairing.Base.cartanMatrix_apply_eq_zero_iff_symm}
-  $\iota$は有限添字集合，$E, F$は$\R$-内積空間とする．
-  $P$は$E, F$に関するroot pairingでcrystallographicであるとする．
-  $b$は$P$のbaseとする．
-  $C$をroot pairing $P$から定まるCartan行列とする．
-  このとき，$C$はGCMである．
+  Let $\iota$ be a finite index set, and let $E, F$ be real inner product spaces.
+  Assume that $P$ is a crystallographic root pairing with respect to $E, F$.
+  Let $b$ be a base of $P$.
+  Let $C$ be the Cartan matrix associated with the root pairing $P$.
+  Then $C$ is a GCM.
 \end{theorem}
 
 \begin{proof}
-  定義通り確かめる．
+  We verify the conditions directly from the definition.
 
-  任意に$i$をとる．Cartan行列の定義とroot pairingの定義より，$C_{ii} = B(\alpha_i, \alpha^\vee_i) = 2$である．
+  Take an arbitrary $i$.
+  By the definitions of a Cartan matrix and a root pairing, we have $C_{ii} = B(\alpha_i, \alpha^\vee_i) = 2$.
 
-  $i \ne j$となるよう$i, j$をとる．補題~\ref{lem:RootPairing.Base.cartanMatrix_mem_of_ne}より$C_{ij} \in \{-3, -2, -1, 0\}$である．
-  よって，$C_{ij} \le 0$である．
+  Take $i, j$ such that $i \ne j$.
+  By Lemma~\ref{lem:RootPairing.Base.cartanMatrix_mem_of_ne}, we have $C_{ij} \in \{-3, -2, -1, 0\}$.
+  Hence, $C_{ij} \le 0$.
 
-  任意に$i, j$をとる．補題~\ref{lem:RootPairing.Base.cartanMatrix_apply_eq_zero_iff_symm}より，$C_{ij} = 0$と$C_{ji} = 0$は同値である．
+  Take arbitrary $i, j$.
+  By Lemma~\ref{lem:RootPairing.Base.cartanMatrix_apply_eq_zero_iff_symm}, $C_{ij} = 0$ if and only if $C_{ji} = 0$.
 \end{proof}

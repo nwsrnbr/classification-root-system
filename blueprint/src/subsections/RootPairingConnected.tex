@@ -1,27 +1,36 @@
-\subsection{RootPairingの連結性(既約性)}
+\subsection{Connectedness (Irreducibility) of RootPairings}
 \label{sec:RootPairingConnected}
 
 \filebox{
   RootSystem.Classification.RootPairingConnected
 }
 
-補題~\ref{lem:RootPairing.Base.induction_on_cartanMatrix}は，root pairingの既約性の説明になっている．
-一方，後ほど定義するGCMの既約性では，異なる方法で定義をする(定義~\ref{def:IsIndecomposable})．
-$\R$上のroot pairingから定まるCartan行列はGCMである(補題~\ref{thm:rootSystem_isGCM})ため，root pairingがirreducibleであることを仮定して，GCMとしてのindecomposable性を導く．
-なお，補題~\ref{lem:RootPairing.Base.induction_on_cartanMatrix}では，root pairingがreducedであることを仮定しているが，本節で得る定理では，その仮定なしで示せる．
+Lemma~\ref{lem:RootPairing.Base.induction_on_cartanMatrix} describes the
+irreducibility of a root pairing.
+On the other hand, the irreducibility of a GCM, which will be defined later,
+is defined in a different way (Definition~\ref{def:IsIndecomposable}).
+Since the Cartan matrix associated with a root pairing over $\R$ is a GCM
+(Lemma~\ref{thm:rootSystem_isGCM}), we show that the Cartan matrix is
+indecomposable as a GCM under the assumption that the root pairing is
+irreducible.
+Note that Lemma~\ref{lem:RootPairing.Base.induction_on_cartanMatrix}
+assumes that the root pairing is reduced, whereas the theorem established
+in this section can be proved without this assumption.
 
-この節では，$\iota$を添字集合，$M, N$を$\R$-加群とし，これらから定まるroot pairingを$P$とする．
-また，$b$を$P$のbaseとする．
+Throughout this section, let $\iota$ be an index set, and let $M, N$ be
+$\R$-modules. Let $P$ be the root pairing determined by these modules.
+Also, let $b$ be a base of $P$.
 
 \begin{definition}
   \label{def:DynkinAux.InSpan}
   \lean{DynkinAux.InSpan}
   \leanok
   \uses{}
-  $X \subseteq \iota,\ k \in \iota$とする．
-  以下を満たす$f : \map{\iota}{\Z}$が存在するとき，$\operatorname{InSpan}(X, k)$であるという：
+  Let $X \subseteq \iota$ and $k \in \iota$.
+  We say that $\operatorname{InSpan}(X, k)$ holds if there exists
+  $f : \map{\iota}{\Z}$ satisfying the following conditions:
   \begin{enumerate}[label=(\roman*)]
-    \item 任意の$l \in \iota$に対し，$f(l) \ne 0$ならば$l \in X$である．
+    \item For every $l \in \iota$, if $f(l) \ne 0$, then $l \in X$.
     \item $\alpha_k = \dsum_{l \in b} f(l) \alpha_l$.
   \end{enumerate}
 \end{definition}
@@ -31,9 +40,9 @@ $\R$上のroot pairingから定まるCartan行列はGCMである(補題~\ref{thm
   \lean{DynkinAux.pairing_of_sum}
   \leanok
   \uses{}
-  $f : \map{\iota}{\Z}$とし，$k, j \in \iota$とする．
-  また，$\alpha_k = \dsum_{l \in b} f(l) \alpha_l$であるとする．
-  このとき，以下が成り立つ：
+  Let $f : \map{\iota}{\Z}$ and $k, j \in \iota$.
+  Suppose that $\alpha_k = \dsum_{l \in b} f(l) \alpha_l$.
+  Then the following holds:
   \begin{equation}
     \inner{\alpha_k}{\alpha_j^\vee}
     = \sum_{l \in b} f(l) \inner{\alpha_l}{\alpha_j^\vee}.
@@ -41,7 +50,7 @@ $\R$上のroot pairingから定まるCartan行列はGCMである(補題~\ref{thm
 \end{lemma}
 
 \begin{proof}
-  代入して計算すれば得られる．
+  This follows by substitution and calculation.
 \end{proof}
 
 \begin{lemma}
@@ -49,23 +58,31 @@ $\R$上のroot pairingから定まるCartan行列はGCMである(補題~\ref{thm
   \lean{DynkinAux.pairing_eq_zero_of_inSpan}
   \leanok
   \uses{lem:DynkinAux.pairing_of_sum}
-  $X, Y \subseteq \iota$とし，任意の$l \in X,\ t \in Y$に対し，$\inner{\alpha_l}{\alpha_t^\vee} = 0$とする．
-  また，$k \in \iota$とし，$\operatorname{InSpan}(X, k)$であるとする．
-  このとき，$t \in Y$に対し，以下が成り立つ：
+  Let $X, Y \subseteq \iota$, and suppose that
+  $\inner{\alpha_l}{\alpha_t^\vee} = 0$
+  for every $l \in X$ and $t \in Y$.
+  Also, let $k \in \iota$ and suppose that
+  $\operatorname{InSpan}(X, k)$ holds.
+  Then, for every $t \in Y$, the following holds:
   \begin{equation}
     \inner{\alpha_k}{\alpha_t^\vee} = 0.
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  $\operatorname{InSpan}(X, k)$であるから，$f : \map{\iota}{\Z}$が存在して，$\alpha_k = \dsum_{l \in b} f(l) \alpha_l$である．
-  この$f$を補題~\ref{lem:DynkinAux.pairing_of_sum}に代入すれば，以下が得られる：
+  Since $\operatorname{InSpan}(X, k)$ holds, there exists
+  $f : \map{\iota}{\Z}$ such that
+  $\alpha_k = \dsum_{l \in b} f(l) \alpha_l$.
+  Substituting this $f$ into Lemma~\ref{lem:DynkinAux.pairing_of_sum}
+  gives the following:
   \begin{equation}
     \inner{\alpha_k}{\alpha_t^\vee}
     = \sum_{l \in b} f(l) \inner{\alpha_l}{\alpha_t^\vee}.
   \end{equation}
-  $f(l) = 0$の項は，そのまま$0$である．
-  $f(l) \ne 0$の項は，$\operatorname{InSpan}(X, k)$の定義より，$l \in X$であるから，仮定より$\inner{\alpha_l}{\alpha_t^\vee} = 0$である．
+  The terms for which $f(l) = 0$ are clearly zero.
+  For the terms with $f(l) \ne 0$, the definition of
+  $\operatorname{InSpan}(X, k)$ gives $l \in X$, so the assumption implies
+  $\inner{\alpha_l}{\alpha_t^\vee} = 0$.
 \end{proof}
 
 \begin{lemma}
@@ -73,46 +90,63 @@ $\R$上のroot pairingから定まるCartan行列はGCMである(補題~\ref{thm
   \lean{DynkinAux.not_root_add}
   \leanok
   \uses{lem:DynkinAux.pairing_eq_zero_of_inSpan, lem:RootPairing.Base.pos_or_neg_of_sum_smul_root_mem}
-  $X \subseteq b,\ Y \subseteq \iota$とし，任意の$l \in \iota$に対し，$l \in X$ならば$l \notin Y$であるとする．
-  さらに，任意の$l \in X,\ t \in Y$に対し，$\inner{\alpha_l}{\alpha_t^\vee} = 0$とする．
-  また，$i \in \iota$とし，$\operatorname{InSpan}(X, i)$であるとする．
-  $j \in Y \cap b,\ k \in \iota$とし，$\alpha_k = \alpha_i + \alpha_j$であるとする．
-  このとき，矛盾が起こる．
+  Let $X \subseteq b$ and $Y \subseteq \iota$, and suppose that
+  for every $l \in \iota$, if $l \in X$, then $l \notin Y$.
+  Furthermore, suppose that
+  $\inner{\alpha_l}{\alpha_t^\vee} = 0$
+  for every $l \in X$ and $t \in Y$.
+  Also, let $i \in \iota$ and suppose that
+  $\operatorname{InSpan}(X, i)$ holds.
+  Let $j \in Y \cap b$ and $k \in \iota$, and suppose that
+  $\alpha_k = \alpha_i + \alpha_j$.
+  Then a contradiction follows.
 
-  すなわち，$\alpha_i$が単純ルート集合$X$の$\Z$-線型結合で表され，別の単純ルート$\alpha_j$が$X$内のすべての単純ルートと直行するとき，$\alpha_i + \alpha_j$はルートではない．
+  In other words, if $\alpha_i$ is expressed as a $\Z$-linear combination
+  of the simple roots indexed by $X$, and another simple root
+  $\alpha_j$ is orthogonal to every simple root indexed by $X$,
+  then $\alpha_i + \alpha_j$ is not a root.
 \end{lemma}
 
 \begin{proof}
-  補題~\ref{lem:DynkinAux.pairing_eq_zero_of_inSpan}より，$\inner{\alpha_i}{\alpha_j^\vee} = 0$である．
-  $\operatorname{InSpan}(X, i)$であるから，以下を満たす$f : \map{\iota}{\Z}$が存在する：
+  By Lemma~\ref{lem:DynkinAux.pairing_eq_zero_of_inSpan},
+  we have $\inner{\alpha_i}{\alpha_j^\vee} = 0$.
+  Since $\operatorname{InSpan}(X, i)$ holds, there exists
+  $f : \map{\iota}{\Z}$ satisfying the following conditions:
   \begin{enumerate}[label=(\roman*)]
-    \item 任意の$l \in \iota$に対し，$f(l) \ne 0$ならば$l \in X$である．
+    \item For every $l \in \iota$, if $f(l) \ne 0$, then $l \in X$.
     \item $\alpha_i = \dsum_{l \in b} f(l) \alpha_l$.
   \end{enumerate}
-  $j \notin X$であるから，$f(j) = 0$である．
-  $f_1 : \map{\iota}{\Z}$を以下で定める：
+  Since $j \notin X$, we have $f(j) = 0$.
+  Define $f_1 : \map{\iota}{\Z}$ as follows:
   \begin{equation}
     f_1(l) := f(l) + \begin{cases}
       1, & l = j,\\
       0, & \textrm{otherwise}.
     \end{cases}
   \end{equation}
-  すると，$\alpha_k$は以下のように書ける：
+  Then $\alpha_k$ can be written as follows:
   \begin{equation}
     \alpha_k = \alpha_i + \alpha_j
     = \sum_{l \in b} f(l) \alpha_l + 1 \cdot \alpha_j
     = \sum_{l \in b} f_1(l) \alpha_l.
   \end{equation}
-  また，$\set{l}{f_1(l) \ne 0} \subseteq b$である．
-  なぜなら，左辺から$l$をとると，$l = j$のときは$j \in b$から従い，$l \ne j$のときは$0 \ne f_1(l) = f(l)$であるから，$l \in X \subseteq b$となる．
+  Moreover, $\set{l}{f_1(l) \ne 0} \subseteq b$.
+  Indeed, take any $l$ from the set on the left-hand side.
+  If $l = j$, this follows from $j \in b$.
+  If $l \ne j$, then $0 \ne f_1(l) = f(l)$, so $l \in X \subseteq b$.
 
-  任意の$l \in \iota$に対し，$0 \le f(l)$であることを示す．
-  ここまでの議論により，補題~\ref{lem:RootPairing.Base.pos_or_neg_of_sum_smul_root_mem}を$f_1$に適用できる．
-  すると，$0 < f_1$または$f_1 < 0$である．
-  $0 < f_1$のとき，$l = j$ならば$f(l) = f(j) = 0$，$l \ne j$ならば$f(l) = f_1(l) > 0$となり従う．
-  $f_1 < 0$のとき，$0 > f_1(j) = f(j) + 1 = 1$となり矛盾する．
+  We show that $0 \le f(l)$ for every $l \in \iota$.
+  By the argument so far, we can apply
+  Lemma~\ref{lem:RootPairing.Base.pos_or_neg_of_sum_smul_root_mem}
+  to $f_1$.
+  Thus, either $0 < f_1$ or $f_1 < 0$.
+  If $0 < f_1$, then for $l = j$ we have $f(l) = f(j) = 0$,
+  and for $l \ne j$ we have $f(l) = f_1(l) > 0$.
+  Hence the claim follows.
+  If $f_1 < 0$, then
+  $0 > f_1(j) = f(j) + 1 = 1$, which is a contradiction.
 
-  $k$と$j$のpairingを計算する：
+  We calculate the pairing of $k$ and $j$:
   \begin{align}
     \inner{\alpha_k}{\alpha_j^\vee}
     &= \inner{\alpha_i + \alpha_j}{\alpha_j^\vee} \\
@@ -120,15 +154,15 @@ $\R$上のroot pairingから定まるCartan行列はGCMである(補題~\ref{thm
     &= 0 + 2 \\
     & = 2.
   \end{align}
-  $f_2 : \map{\iota}{\Z}$を以下で定める：
+  Define $f_2 : \map{\iota}{\Z}$ as follows:
   \begin{equation}
     f_2(l) := f(l) - \begin{cases}
       1, & l = j,\\
       0, & \textrm{otherwise}.
     \end{cases}
   \end{equation}
-  すると，以下が成り立つ．
-  ただし，$s_j$は$j$に関する鏡映である：
+  Then the following holds, where $s_j$ denotes the reflection
+  corresponding to $j$:
   \begin{align}
     s_j(\alpha_k)
     &= \alpha_k - \inner{\alpha_k}{\alpha_j^\vee} \alpha_j \\
@@ -138,15 +172,22 @@ $\R$上のroot pairingから定まるCartan行列はGCMである(補題~\ref{thm
     &= \dsum_{l \in b} f(l) \alpha_l - 1 \cdot \alpha_j \\
     &= \dsum_{l \in b} f_2(l) \alpha_l
   \end{align}
-  また，$f_1$のときと全く同様にして，$\set{l}{f_2(l) \ne 0} \subseteq b$がわかる．
-  したがって，補題~\ref{lem:RootPairing.Base.pos_or_neg_of_sum_smul_root_mem}を$f_2$に適用できる．
-  すると，$0 < f_2$または$f_2 < 0$である．
-  $0 < f_2$のとき，$0 < f_2(j) = f(j) - 1 = -1$となり矛盾する．
-  $f_2 < 0$のとき，$l = j$ならば$f(l) = f(j) = 0$，$l \ne j$ならば$f(l) = f_2(l) < 0$となり，$f(l) < 0$である．
-  すなわち，任意の$l \in \iota$に対し，$f(l) \le 0$である．
-  
-  $0 \le f(l)$も示していたから，$f = 0$である．
-  すると，$\alpha_i = 0$となるが，これは$\alpha_i$が単純ルートであることに矛盾する．
+  As in the case of $f_1$, we also obtain
+  $\set{l}{f_2(l) \ne 0} \subseteq b$.
+  Therefore, we can apply
+  Lemma~\ref{lem:RootPairing.Base.pos_or_neg_of_sum_smul_root_mem}
+  to $f_2$.
+  Thus, either $0 < f_2$ or $f_2 < 0$.
+  If $0 < f_2$, then
+  $0 < f_2(j) = f(j) - 1 = -1$, which is a contradiction.
+  If $f_2 < 0$, then for $l = j$ we have $f(l) = f(j) = 0$,
+  and for $l \ne j$ we have $f(l) = f_2(l) < 0$.
+  Thus, $f(l) \le 0$ for every $l \in \iota$.
+
+  Since we have also shown that $0 \le f(l)$,
+  it follows that $f = 0$.
+  Hence $\alpha_i = 0$, which contradicts the fact that
+  $\alpha_i$ is a simple root.
 \end{proof}
 
 \begin{theorem}
@@ -154,29 +195,45 @@ $\R$上のroot pairingから定まるCartan行列はGCMである(補題~\ref{thm
   \lean{DynkinAux.exists_cartanMatrix_ne_zero}
   \leanok
   \uses{}
-  $P$はcrystallographicかつirreducibleであるとする．
-  また，$\iota$は有限であるとする．
-  $S \subseteq b$で，$S$は空でも$b$全体でもないとする．
-  このとき，$i \in S,\ j \notin S$で，$C_{ij} \ne 0$となるような$i, j$が存在する．
+  Suppose that $P$ is crystallographic and irreducible.
+  Also, suppose that $\iota$ is finite.
+  Let $S \subseteq b$ be neither empty nor equal to all of $b$.
+  Then there exist $i \in S$ and $j \notin S$ such that
+  $C_{ij} \ne 0$.
 \end{theorem}
 
 \begin{proof}
-  背理法による．
-  任意の$i \in S,\ j \notin S$に対し，$C_{ij} = 0$であると仮定する．
-  $A = S,\ B = b \setminus S$と書く．
-  
-  任意の$k \in \iota$に対し，$\operatorname{InSpan}(A, k)$または$\operatorname{InSpan}(B, k)$であることを示す．
-  命題$p(k)$を「$\operatorname{InSpan}(A, k)$または$\operatorname{InSpan}(B, k)$である」として，補題~\ref{lem:RootPairing.Base.induction_add}を適用したい．
-  各条件を確認する．
+  We argue by contradiction.
+  Suppose that $C_{ij} = 0$ for every $i \in S$ and $j \notin S$.
+  Write $A = S$ and $B = b \setminus S$.
 
-  補題~\ref{lem:RootPairing.Base.induction_add}の\ref{enum:RootPairing.Base.induction_add_1}を調べる．
-  $s_i(\alpha_i) = \alpha_k$とする．
-  $\operatorname{InSpan}(A, i)$または$\operatorname{InSpan}(B, i)$であるとする．
-  示したいことは，$\operatorname{InSpan}(A, k)$または$\operatorname{InSpan}(B, k)$である．
-  $\operatorname{InSpan}(A, i)$のとき$\operatorname{InSpan}(A, k)$が，$\operatorname{InSpan}(B, i)$のとき$\operatorname{InSpan}(B, k)$が従うことを示す．
-  全く同様に示せるため，前者の場合のみ示す．
-  $\operatorname{InSpan}(A, i)$であるから，$f :\map{\iota}{\Z}$が存在して，$\alpha_i = \dsum_{l \in b} f(l) \alpha_l$である．
-  このとき，
+  We show that for every $k \in \iota$,
+  either $\operatorname{InSpan}(A, k)$ or $\operatorname{InSpan}(B, k)$
+  holds.
+  Let $p(k)$ be the proposition that
+  ``$\operatorname{InSpan}(A, k)$ or $\operatorname{InSpan}(B, k)$
+  holds'', and apply Lemma~\ref{lem:RootPairing.Base.induction_add}.
+  We verify each condition.
+
+  Consider condition~\ref{enum:RootPairing.Base.induction_add_1}
+  of Lemma~\ref{lem:RootPairing.Base.induction_add}.
+  Suppose that $s_i(\alpha_i) = \alpha_k$.
+  Also, suppose that
+  $\operatorname{InSpan}(A, i)$ or $\operatorname{InSpan}(B, i)$
+  holds.
+  We want to show that
+  $\operatorname{InSpan}(A, k)$ or $\operatorname{InSpan}(B, k)$
+  holds.
+  We show that $\operatorname{InSpan}(A, k)$ follows from
+  $\operatorname{InSpan}(A, i)$, and that
+  $\operatorname{InSpan}(B, k)$ follows from
+  $\operatorname{InSpan}(B, i)$.
+  Since the two cases are proved in exactly the same way,
+  we consider only the former.
+  Since $\operatorname{InSpan}(A, i)$ holds, there exists
+  $f :\map{\iota}{\Z}$ such that
+  $\alpha_i = \dsum_{l \in b} f(l) \alpha_l$.
+  Then,
   \begin{equation}
     \alpha_k
     = s_i(\alpha_i)
@@ -184,60 +241,96 @@ $\R$上のroot pairingから定まるCartan行列はGCMである(補題~\ref{thm
     = -\sum_{l \in b} f(l) \alpha_l
     = \sum_{l \in b} -f(l) \alpha_l
   \end{equation}
-  であるから，$\operatorname{InSpan}(A, k)$が従う．
+  and hence $\operatorname{InSpan}(A, k)$ follows.
 
-  補題~\ref{lem:RootPairing.Base.induction_add}の\ref{enum:RootPairing.Base.induction_add_2}を調べる．
-  $i \in b$をとる．
-  示したいことは，$\operatorname{InSpan}(A, i)$または$\operatorname{InSpan}(B, i)$である．
-  $i \in A$のとき，$\operatorname{InSpan}(A, i)$が従う．
-  $i \in B$のとき，$\operatorname{InSpan}(B, i)$が従う．
+  Consider condition~\ref{enum:RootPairing.Base.induction_add_2}
+  of Lemma~\ref{lem:RootPairing.Base.induction_add}.
+  Take $i \in b$.
+  We want to show that
+  $\operatorname{InSpan}(A, i)$ or $\operatorname{InSpan}(B, i)$
+  holds.
+  If $i \in A$, then $\operatorname{InSpan}(A, i)$ follows.
+  If $i \in B$, then $\operatorname{InSpan}(B, i)$ follows.
 
-  補題~\ref{lem:RootPairing.Base.induction_add}の\ref{enum:RootPairing.Base.induction_add_3}を調べる．
-  $i, j, k \in \iota$をとし，$\alpha_k = \alpha_i + \alpha_j$，かつ$\operatorname{InSpan}(A, i)$または$\operatorname{InSpan}(B, i)$，かつ$j \in b$とする．
-  示したいことは，$\operatorname{InSpan}(A, k)$または$\operatorname{InSpan}(B, k)$である．
-  $j \in A$かつ$\operatorname{InSpan}(B, i)$，または$j \in B$かつ$\operatorname{InSpan}(A, i)$のとき，補題~\ref{lem:DynkinAux.not_root_add}より矛盾が起こる．
-  $j \in A$かつ$\operatorname{InSpan}(A, i)$，または$j \in B$かつ$\operatorname{InSpan}(B, i)$のとき，それぞれ$\operatorname{InSpan}(A, k)$，または$\operatorname{InSpan}(B, k)$が従うことを示す．
-  前者の場合を示す．
-  $\operatorname{InSpan}(A, i)$であるから，$f : \map{\iota}{\Z}$が存在して，$\alpha_i = \dsum_{l \in b} f(l) \alpha_l$である．
-  $f_1 : \map{\iota}{\Z}$を以下で定める：
+  Consider condition~\ref{enum:RootPairing.Base.induction_add_3}
+  of Lemma~\ref{lem:RootPairing.Base.induction_add}.
+  Take $i, j, k \in \iota$ such that
+  $\alpha_k = \alpha_i + \alpha_j$,
+  $\operatorname{InSpan}(A, i)$ or $\operatorname{InSpan}(B, i)$ holds,
+  and $j \in b$.
+  We want to show that
+  $\operatorname{InSpan}(A, k)$ or $\operatorname{InSpan}(B, k)$
+  holds.
+  If $j \in A$ and $\operatorname{InSpan}(B, i)$ holds,
+  or if $j \in B$ and $\operatorname{InSpan}(A, i)$ holds,
+  then, using
+  $\inner{\alpha_i}{\alpha_j^\vee} = 0
+  \iff \inner{\alpha_j}{\alpha_i^\vee} = 0$,
+  Lemma~\ref{lem:DynkinAux.not_root_add} gives a contradiction.
+  If $j \in A$ and $\operatorname{InSpan}(A, i)$ holds,
+  or if $j \in B$ and $\operatorname{InSpan}(B, i)$ holds,
+  we show that $\operatorname{InSpan}(A, k)$ or
+  $\operatorname{InSpan}(B, k)$, respectively, follows.
+  We consider the former case.
+  Since $\operatorname{InSpan}(A, i)$ holds, there exists
+  $f : \map{\iota}{\Z}$ such that
+  $\alpha_i = \dsum_{l \in b} f(l) \alpha_l$.
+  Define $f_1 : \map{\iota}{\Z}$ as follows:
   \begin{equation}
     f_1(l) := f(l) + \begin{cases}
       1, & l = j,\\
       0, & \textrm{otherwise}.
     \end{cases}
   \end{equation}
-  すると，$\alpha_k$は以下のように書ける：
+  Then $\alpha_k$ can be written as follows:
   \begin{equation}
     \alpha_k = \alpha_i + \alpha_j
     = \sum_{l \in b} f(l) \alpha_l + 1 \cdot \alpha_j
     = \sum_{l \in b} f_1(l) \alpha_l.
   \end{equation}
-  よって，$\operatorname{InSpan}(A, k)$が従う．
+  Hence $\operatorname{InSpan}(A, k)$ follows.
 
-  以上より，任意の$k \in \iota$に対し，$\operatorname{InSpan}(A, k)$または$\operatorname{InSpan}(B, k)$である．
+  Therefore, for every $k \in \iota$,
+  either $\operatorname{InSpan}(A, k)$ or $\operatorname{InSpan}(B, k)$
+  holds.
 
-  $\R$-加群$M$の部分加群$q$を以下で定める：
+  Define a submodule $q$ of the $\R$-module $M$ as follows:
   \begin{equation}
     q := \operatorname{span}_\R \set{\alpha_i}{i \in S}.
   \end{equation}
-  
-  任意の$k \in \iota$に対し，$q$は$s_k$で不変であることを示す．
-  任意に$x \in q$をとる．
-  $s_k(x) = x - \inner{x}{\alpha_k^\vee} \alpha_k \in q$であることを示せばよい．
-  
-  $\operatorname{InSpan}(A, k)$のとき，$\alpha_k = \dsum_{l \in b} f(l) \alpha_l$と書ける．
-  $f(l) = 0$のときは$\alpha_k = 0 \in q$であり，$f(l) \ne 0$のときは$l \in A$であるから，$\alpha_l \in q$，すなわち$\alpha_k \in q$が従う．
 
-  $\operatorname{InSpan}(B, k)$のとき，$\inner{x}{\alpha_k^\vee} = 0$であることを示す．
-  生成元，零ベクトル，加法，スカラー倍について確認すればよい．
-  零ベクトルの場合は明らかであり，加法とスカラー倍の場合は$\inner{\cdot}{\cdot}$の線形性より従う．
-  生成元$y$をとると，$l \in S$を用いて$y = \alpha_l$と書ける．
-  背理法の仮定より，$t \in B,\ l \in A$に対し，$C_{tl} = \inner{\alpha_t}{\alpha_l^\vee} = 0$である．
-  すると，補題~\ref{lem:DynkinAux.pairing_eq_zero_of_inSpan}より，$\inner{\alpha_k}{\alpha_l^\vee} = 0$が従う．
-  よって，$\inner{y}{\alpha_k^\vee} = 0$が従う．
-  
-  また，$S$は空でないから，$q \ne 0$である．
-  よって，$P$のirreducible性より，$q = M$が従う．
-  さらに，$S$は$b$全体ではないから，$t \in b$で$t \notin S$となるものが存在する．
-  このとき，$q = M$であるから$\alpha_t \in q$となるが，これは$q$の定義に矛盾する．
+  We show that $q$ is invariant under $s_k$ for every $k \in \iota$.
+  Take any $x \in q$.
+  It suffices to show that
+  $s_k(x) = x - \inner{x}{\alpha_k^\vee} \alpha_k \in q$.
+
+  Suppose that $\operatorname{InSpan}(A, k)$ holds.
+  Then we can write
+  $\alpha_k = \dsum_{l \in b} f(l) \alpha_l$.
+  By the definition of $\operatorname{InSpan}(A, k)$,
+  for every $l$, if $f(l) \ne 0$, then $l \in A$.
+  Hence $\alpha_k \in q$ follows.
+
+  Suppose that $\operatorname{InSpan}(B, k)$ holds.
+  We show that $\inner{x}{\alpha_k^\vee} = 0$.
+  It suffices to check the generators, the zero vector, addition,
+  and scalar multiplication.
+  The zero vector case is clear, and the cases of addition and scalar
+  multiplication follow from the linearity of $\inner{\cdot}{\cdot}$.
+  Take a generator $y$.
+  Then we can write $y = \alpha_l$ for some $l \in S$.
+  By the assumption for contradiction, for $l \in A$ and $t \in B$,
+  we have $C_{lt} = \inner{\alpha_l}{\alpha_t^\vee} = 0$.
+  Hence $\inner{\alpha_t}{\alpha_l^\vee} = 0$, and
+  Lemma~\ref{lem:DynkinAux.pairing_eq_zero_of_inSpan} gives
+  $\inner{\alpha_k}{\alpha_l^\vee} = 0$.
+  Therefore, $\inner{\alpha_l}{\alpha_k^\vee} = 0$, and thus
+  $\inner{y}{\alpha_k^\vee} = 0$.
+
+  Since $S$ is nonempty, we have $q \ne 0$.
+  Therefore, the irreducibility of $P$ implies that $q = M$.
+  Furthermore, since $S$ is not all of $b$, there exists
+  $t \in b$ such that $t \notin S$.
+  Since $q = M$, we have $\alpha_t \in q$, which contradicts
+  the definition of $q$.
 \end{proof}
