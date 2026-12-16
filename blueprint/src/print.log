@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.3.14)  15 DEC 2026 15:19
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.3.14)  16 DEC 2026 12:45
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1005,11 +1005,15 @@ LaTeX Font Info:    Font shape `TU/HaranoAjiMincho-Regular.otf(0)/b/n' will be
 
 [19]) (./subsections/BoundLemma.tex
 
-[20]) (./subsections/NoCycle.tex
+[20]
 
-[21]) (./subsections/NumOfBranchLeOne.tex
+[21]) (./subsections/NoCycle.tex
 
-[22]
+[22]) (./subsections/NumOfBranchLeOne.tex
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
 
 [23]
 
@@ -1029,9 +1033,9 @@ LaTeX Font Info:    Font shape `TU/HaranoAjiMincho-Regular.otf(0)/b/n' will be
 
 [31]
 
-[32]) (./subsections/Inequality.tex
+[32]
 
-[33]
+[33]) (./subsections/Inequality.tex
 
 [34]
 
@@ -1049,9 +1053,9 @@ LaTeX Font Info:    Font shape `TU/HaranoAjiMincho-Regular.otf(0)/b/n' will be
 
 [41]
 
-[42]) (./subsections/PathCase.tex
+[42]
 
-[43]
+[43]) (./subsections/PathCase.tex
 
 [44]
 
@@ -1067,15 +1071,19 @@ LaTeX Font Info:    Font shape `TU/HaranoAjiMincho-Regular.otf(0)/b/n' will be
 
 [50]
 
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+
 [51]
 
 [52]
 
 [53]
 
-[54]) (./subsections/BranchCase.tex
+[54]
 
-[55]
+[55]) (./subsections/BranchCase.tex
 
 [56]
 
@@ -1112,8 +1120,8 @@ Package rerunfilecheck Info: File `print.out' has not changed.
  ) 
 Here is how much of TeX's memory you used:
  31631 strings out of 473832
- 673868 string characters out of 5729481
- 1106179 words of memory out of 5000000
+ 673867 string characters out of 5729481
+ 1105179 words of memory out of 5000000
  54047 multiletter control sequences out of 15000+600000
  579110 words of font info for 139 fonts, out of 8000000 for 9000
  1353 hyphenation exceptions out of 8191

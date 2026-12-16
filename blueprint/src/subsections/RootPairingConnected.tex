@@ -195,7 +195,7 @@ $\R$上のroot pairingから定まるCartan行列はGCMである(補題~\ref{thm
   補題~\ref{lem:RootPairing.Base.induction_add}の\ref{enum:RootPairing.Base.induction_add_3}を調べる．
   $i, j, k \in \iota$をとし，$\alpha_k = \alpha_i + \alpha_j$，かつ$\operatorname{InSpan}(A, i)$または$\operatorname{InSpan}(B, i)$，かつ$j \in b$とする．
   示したいことは，$\operatorname{InSpan}(A, k)$または$\operatorname{InSpan}(B, k)$である．
-  $j \in A$かつ$\operatorname{InSpan}(B, i)$，または$j \in B$かつ$\operatorname{InSpan}(A, i)$のとき，補題~\ref{lem:DynkinAux.not_root_add}より矛盾が起こる．
+  $j \in A$かつ$\operatorname{InSpan}(B, i)$，または$j \in B$かつ$\operatorname{InSpan}(A, i)$のとき，$\inner{\alpha_i}{\alpha_j^\vee} = 0 \iff \inner{\alpha_j}{\alpha_i^\vee} = 0$であることを用いると，補題~\ref{lem:DynkinAux.not_root_add}より矛盾が起こる．
   $j \in A$かつ$\operatorname{InSpan}(A, i)$，または$j \in B$かつ$\operatorname{InSpan}(B, i)$のとき，それぞれ$\operatorname{InSpan}(A, k)$，または$\operatorname{InSpan}(B, k)$が従うことを示す．
   前者の場合を示す．
   $\operatorname{InSpan}(A, i)$であるから，$f : \map{\iota}{\Z}$が存在して，$\alpha_i = \dsum_{l \in b} f(l) \alpha_l$である．
@@ -226,15 +226,15 @@ $\R$上のroot pairingから定まるCartan行列はGCMである(補題~\ref{thm
   $s_k(x) = x - \inner{x}{\alpha_k^\vee} \alpha_k \in q$であることを示せばよい．
   
   $\operatorname{InSpan}(A, k)$のとき，$\alpha_k = \dsum_{l \in b} f(l) \alpha_l$と書ける．
-  $f(l) = 0$のときは$\alpha_k = 0 \in q$であり，$f(l) \ne 0$のときは$l \in A$であるから，$\alpha_l \in q$，すなわち$\alpha_k \in q$が従う．
+  $\operatorname{InSpan}(A, k)$の定義から，すべての$l$に対して$f(l) \ne 0$ならば$l \in A$であるから，$\alpha_k \in q$が従う．
 
   $\operatorname{InSpan}(B, k)$のとき，$\inner{x}{\alpha_k^\vee} = 0$であることを示す．
   生成元，零ベクトル，加法，スカラー倍について確認すればよい．
   零ベクトルの場合は明らかであり，加法とスカラー倍の場合は$\inner{\cdot}{\cdot}$の線形性より従う．
   生成元$y$をとると，$l \in S$を用いて$y = \alpha_l$と書ける．
-  背理法の仮定より，$t \in B,\ l \in A$に対し，$C_{tl} = \inner{\alpha_t}{\alpha_l^\vee} = 0$である．
-  すると，補題~\ref{lem:DynkinAux.pairing_eq_zero_of_inSpan}より，$\inner{\alpha_k}{\alpha_l^\vee} = 0$が従う．
-  よって，$\inner{y}{\alpha_k^\vee} = 0$が従う．
+  背理法の仮定より，$l \in A,\ t \in B$に対し，$C_{lt} = \inner{\alpha_l}{\alpha_t^\vee} = 0$である．
+  すると，$\inner{\alpha_t}{\alpha_l^\vee} = 0$であるから，補題~\ref{lem:DynkinAux.pairing_eq_zero_of_inSpan}より，$\inner{\alpha_k}{\alpha_l^\vee} = 0$が従う．
+  よって，$\inner{\alpha_l}{\alpha_k^\vee} = 0$であるから，$\inner{y}{\alpha_k^\vee} = 0$が従う．
   
   また，$S$は空でないから，$q \ne 0$である．
   よって，$P$のirreducible性より，$q = M$が従う．

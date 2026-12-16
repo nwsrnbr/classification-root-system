@@ -29,7 +29,7 @@ $I, J$を添字集合とし，$C \in \M_I(\Z),\ C' \in \M_J(\Z)$とする(行と
   \label{def:CartanEquiv}
   \lean{CartanEquiv}
   \leanok
-  同型$\sigma : I \simeq J$があり，$C'_{ij} = C_{\sigma(i), \sigma(j)}$となるとき，$C$と$C'$は\textbf{Cartan同値}であるという．
+  同型$\sigma : I \simeq J$があり，$C'_{ij} = C_{\sigma^{-1}(i), \sigma^{-1}(j)}$となるとき，$C$と$C'$は\textbf{Cartan同値}であるという．
 \end{definition}
 
 \begin{theorem}
@@ -41,14 +41,14 @@ $I, J$を添字集合とし，$C \in \M_I(\Z),\ C' \in \M_J(\Z)$とする(行と
 \end{theorem}
 
 \begin{proof}
-  仮定の同値性より，同型$\sigma : I \simeq J$があり，$C'_{ij} = C_{\sigma(i), \sigma(j)}$である．
+  仮定の同値性より，同型$\sigma : I \simeq J$があり，$C'_{ij} = C_{\sigma^{-1}(i), \sigma^{-1}(j)}$である．
   定義通り確かめる．
 
   任意に$i$をとる．
-  $C'_{ii} = C_{\sigma(i), \sigma(i)} = 2$である．
+  $C'_{ii} = C_{\sigma^{-1}(i), \sigma^{-1}(i)} = 2$である．
 
   任意に$i \ne j$となるよう$i, j$をとる．
-  $C'_{ij} = C_{\sigma(i), \sigma(j)} \le 0$である．
+  $C'_{ij} = C_{\sigma^{-1}(i), \sigma^{-1}(j)} \le 0$である．
 
   任意に$i, j$をとる．
   $C'_{ij} = 0$と$C'_{ji} = 0$は同値である．
@@ -63,17 +63,17 @@ $I, J$を添字集合とし，$C \in \M_I(\Z),\ C' \in \M_J(\Z)$とする(行と
 \end{theorem}
 
 \begin{proof}
-  仮定の同値性より，同型$\sigma : I \simeq J$があり，$C'_{ij} = C_{\sigma(i), \sigma(j)}$である．
+  仮定の同値性より，同型$\sigma : I \simeq J$があり，$C'_{ij} = C_{\sigma^{-1}(i), \sigma^{-1}(j)}$である．
   $S \ne \emptyset,\ S \ne J$となるよう$S \subseteq J$をとる．
-  $0 \ne C'_{ij} = C_{\sigma(i), \sigma(j)}$を示せばよい．
+  ある$i, j \in I$が存在して$\sigma(i) \in S,\ \sigma(j) \notin S,\ C'_{\sigma(i), \sigma(j)} \ne 0$となることを示す．
   
-  このとき，$\sigma^{-1}(S) \ne I$である．
+  $\sigma^{-1}(S) \ne I$である．
   なぜなら，もし$\sigma^{-1}(S) = I$ならば，$S = \sigma(I) = J$となり矛盾するからである．
 
   また，$\sigma^{-1}(S) \ne \emptyset$である．
   なぜなら，もし$\sigma^{-1}(S) = \emptyset$ならば，$S$と$\Im \sigma = J$は交わらず，すなわち$S = \emptyset$となり矛盾するからである．
 
-  よって，$C$のindeccomposable性より，ある$i \in \sigma^{-1}(S)$と$j \notin \sigma^{-1}(S)$が存在して$C_{ij} \ne 0$である．
+  よって，$C$のindecomposable性より，ある$i \in \sigma^{-1}(S)$と$j \notin \sigma^{-1}(S)$が存在して$C_{ij} \ne 0$である．
   したがって，$\sigma(i) \in S,\ \sigma(j) \notin S$であり，$C'_{\sigma(i), \sigma(j)} = C_{ij} \ne 0$である．
 \end{proof}
 

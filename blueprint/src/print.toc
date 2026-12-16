@@ -22,10 +22,10 @@
 \contentsline {subsection}{\numberline {6.3}分岐は高々1つであること}{23}{subsection.6.3}%
 \contentsline {subsection}{\numberline {6.4}各頂点は3分岐以下であること}{25}{subsection.6.4}%
 \contentsline {subsection}{\numberline {6.5}枝の長さ1}{26}{subsection.6.5}%
-\contentsline {subsection}{\numberline {6.6}枝の長さ2}{33}{subsection.6.6}%
-\contentsline {subsection}{\numberline {6.7}多重辺}{40}{subsection.6.7}%
-\contentsline {subsection}{\numberline {6.8}2分岐以下の場合の分類}{43}{subsection.6.8}%
+\contentsline {subsection}{\numberline {6.6}枝の長さ2}{34}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}多重辺}{41}{subsection.6.7}%
+\contentsline {subsection}{\numberline {6.8}2分岐以下の場合の分類}{44}{subsection.6.8}%
 \contentsline {subsection}{\numberline {6.9}3分岐の分類1}{50}{subsection.6.9}%
 \contentsline {subsection}{\numberline {6.10}3分岐の分類2}{56}{subsection.6.10}%
-\contentsline {subsection}{\numberline {6.11}主定理}{58}{subsection.6.11}%
+\contentsline {subsection}{\numberline {6.11}主定理}{59}{subsection.6.11}%
 \contentsline {section}{\numberline {7}付録}{60}{section.7}%

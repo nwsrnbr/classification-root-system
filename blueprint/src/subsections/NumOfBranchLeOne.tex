@@ -24,7 +24,8 @@
   このとき，
   \begin{align}
     \# S
-    &= \# N(i) - \# \{w\} \\
+    &= \# N(i) - \# (N(i) \cap \{w\}) \\
+    &\ge \# N(i) - 1 \\
     &= \deg(i) - 1 \\
     &\ge 3 - 1 \\
     &= 2
@@ -56,7 +57,7 @@
   すなわち，$u$は$3$つ以上の頂点と隣接しているから，そのうち$w_1, a_1, a_2$を相異なるようにとれる．
   全く同様に，$w_2 := p_{\ell - 1}, b_1, b_2$をとる：
   \begin{equation}
-    b_1 \ne b_2,\ b_1 \ne w_2,\ b_2 \ne w_2,\ b_1 \ne u,\ b_2 \ne u,\quad C_{u b_1} \ne 0,\ C_{u b_2} \ne 0.
+    b_1 \ne b_2,\ b_1 \ne w_2,\ b_2 \ne w_2,\ b_1 \ne v,\ b_2 \ne v,\quad C_{v b_1} \ne 0,\ C_{v b_2} \ne 0.
   \end{equation}
   今，以下のような状況である：
   \begin{figure}[h]
@@ -111,17 +112,16 @@
   \begin{align}
     2 x_u
     &= 2 \cdot 2 \\
-    &= 2 + 1 + 1 \\
-    &=  \sum_{j \in \{w_1, a_1, a_2\}} x_j \\
+    &= 4 \\
+    &\le \sum_{j \in \{w_1, a_1, a_2\}} x_j \\
     &\le \sum_{j \in N(u)} x_j
   \end{align}
   である．
-  最後の等号は，$w_1, a_1, a_2$が相異なることから従う．
   最後の不等号は，$\{w_1, a_1, a_2\} \subseteq N(u)$と，$j \in N(u) \setminus \{w_1, a_1, a_2\}$に対し，$0 \le x_j$であることから従う．
 
   $i = v$のときも，$\{w_2, b_1, b_2\}$で考えれば全く同様にしてわかる．
 
-  $i \in P \setminus \{u, v\}$のとき，$i \in P$であるから，$k \in I$を用いて$i = p_k$と表せる．
+  $i \in P \setminus \{u, v\}$のとき，$i \in P$であるから，$k \in \N$を用いて$i = p_k$と表せる．
   $i \ne u = p_0,\ i \ne v = p_\ell$であるから，$0 < k < \ell$である．
   このとき，以下が成り立つことを示す：
   \begin{equation}

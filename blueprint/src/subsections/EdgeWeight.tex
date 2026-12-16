@@ -13,7 +13,7 @@ $m \in \N$とする．
   \leanok
   \uses{}
   $k \in \N$とし，$f : \map{[k]}{[m]}$とする．
-  また，$a_i, f_j \in \R\ (i \in [k],\ j \in [m])$とする．
+  また，$a_i, g_j \in \R\ (i \in [k],\ j \in [m])$とする．
   このとき，以下が成り立つ：
   \begin{equation}
     \sum_{v \in [m]} \left( \sum_{\substack{i \in [k] \\ f(i) = v}} a_i \right) g_v
@@ -64,7 +64,7 @@ $m \in \N$とする．
     \transpose{x} S(X) x
     = \sum_{i \in [k]} \sum_{j \in [k]} x_i x_j S(X)_{ij}
   \end{equation}
-  であるから，$i, j \in [m]$を固定して
+  であるから，$i, j \in [k]$を固定して
   \begin{equation}
     |x_i| |x_j| S(C)_{f(i), f(j)}
     \le x_i x_j S(X)_{ij}
@@ -184,7 +184,7 @@ $m \in \N$とする．
   \label{lem:DynkinAux.no_G2tilde}
   \lean{DynkinAux.no_G2tilde}
   \leanok
-  \uses{lem:edge_product_ge_one, lem:edge_product_ge_zero, thm:DynkinAux.posDef_of_le_prod, thm:CCartanMatrix.A_tilde_isNotPosDef}
+  \uses{lem:edge_product_ge_one, lem:edge_product_ge_zero, thm:DynkinAux.posDef_of_le_prod, thm:CartanMatrix.A_tilde_isNotPosDef}
   $C \in \M_m(\Z)$とし，$C$はGCM，$S(C)$は正定値であるとする．
   また，$a, b, c \in [m]$は相異なるとし，$C_{ab} \ne 0,\ 3 \le C_{bc} C_{cb}$とする．
   このとき，矛盾が起こる．
@@ -199,14 +199,14 @@ $m \in \N$とする．
   \end{equation}
   これらから，$f : \map{[3]}{[m]},\ f(0) = a,\ f(1) = b,\ f(2) = c$とすると，定理~\ref{thm:DynkinAux.posDef_of_le_prod}の前提条件を満たすことがわかる．
   よって，$\widetilde{G}_2$を$C$に埋め込むと，定理~\ref{thm:DynkinAux.posDef_of_le_prod}より，$S(\widetilde{G}_2)$も正定値でなければならない．
-  しかし，これは定理~\ref{thm:CCartanMatrix.A_tilde_isNotPosDef}に矛盾する．
+  しかし，これは定理~\ref{thm:CartanMatrix.A_tilde_isNotPosDef}に矛盾する．
 \end{proof}
 
 \begin{lemma}
   \label{lem:DynkinAux.no_F4tilde}
   \lean{DynkinAux.no_F4tilde}
   \leanok
-  \uses{lem:edge_product_ge_one, lem:edge_product_ge_zero, thm:DynkinAux.posDef_of_le_prod, thm:CCartanMatrix.A_tilde_isNotPosDef}
+  \uses{lem:edge_product_ge_one, lem:edge_product_ge_zero, thm:DynkinAux.posDef_of_le_prod, thm:CartanMatrix.A_tilde_isNotPosDef}
   $C \in \M_m(\Z)$とし，$C$はGCM，$S(C)$は正定値であるとする．
   また，$p : \map{\N}{[m]}$とし，以下をすべて満たすとする：
   \begin{gather}
@@ -230,15 +230,15 @@ $m \in \N$とする．
     \forall i, j \in [m],\ 0 \le C_{ij} C_{ji}.
   \end{equation}
   これらから，$f : \map{[5]}{[m]},\ f(i) = p(4 - i)$とすると，定理~\ref{thm:DynkinAux.posDef_of_le_prod}の前提条件を満たすことがわかる．
-  よって，$\widetilde{F}_2$を$C$に埋め込むと，定理~\ref{thm:DynkinAux.posDef_of_le_prod}より，$S(\widetilde{F}_2)$も正定値でなければならない．
-  しかし，これは定理~\ref{thm:CCartanMatrix.A_tilde_isNotPosDef}に矛盾する．
+  よって，$\widetilde{F}_4$を$C$に埋め込むと，定理~\ref{thm:DynkinAux.posDef_of_le_prod}より，$S(\widetilde{F}_4)$も正定値でなければならない．
+  しかし，これは定理~\ref{thm:CartanMatrix.A_tilde_isNotPosDef}に矛盾する．
 \end{proof}
 
 \begin{lemma}
   \label{lem:DynkinAux.no_Ctilde}
   \lean{DynkinAux.no_Ctilde}
   \leanok
-  \uses{thm:DynkinAux.posDef_of_le_prod, lem:DynkinAux.C_tilde_prod_le, thm:CCartanMatrix.A_tilde_isNotPosDef}
+  \uses{thm:DynkinAux.posDef_of_le_prod, lem:DynkinAux.C_tilde_prod_le, thm:CartanMatrix.A_tilde_isNotPosDef}
   $C \in \M_m(\Z)$とし，$C$はGCM，$S(C)$は正定値であるとする．
   また，$k \in \Z_{\ge1},\ p : \map{\N}{[m]}$とし，以下をすべて満たすとする：
   \begin{gather}
@@ -261,20 +261,20 @@ $m \in \N$とする．
   が言えれば，定理~\ref{thm:DynkinAux.posDef_of_le_prod}の前提条件を満たすことがわかる．
   これは，補題~\ref{lem:DynkinAux.C_tilde_prod_le}を用いて場合分けすれば示せる．
   よって，$\widetilde{C}_{k+2}$を$C$に埋め込むと，定理~\ref{thm:DynkinAux.posDef_of_le_prod}より，$S(\widetilde{C}_{k+2})$も正定値でなければならない．
-  しかし，これは定理~\ref{thm:CCartanMatrix.A_tilde_isNotPosDef}に矛盾する．
+  しかし，これは定理~\ref{thm:CartanMatrix.A_tilde_isNotPosDef}に矛盾する．
 \end{proof}
 
 \begin{lemma}
   \label{lem:DynkinAux.no_Btilde}
   \lean{DynkinAux.no_Btilde}
   \leanok
-  \uses{thm:DynkinAux.posDef_of_le_prod, thm:CCartanMatrix.A_tilde_isNotPosDef}
+  \uses{thm:DynkinAux.posDef_of_le_prod, thm:CartanMatrix.A_tilde_isNotPosDef}
   $C \in \M_m(\Z)$とし，$C$はGCM，$S(C)$は正定値であるとする．
   また，$k \in \Z_{\ge1},\ p : \map{\N}{[m]}$とし，以下をすべて満たすとする：
   \begin{gather}
     \forall a, b,\ (a < k + 4\ \land\ b < k + 4) \implies (p(a) = p(b) \implies a = b),\\
     \forall a,\ a + 1 < k + 3 \implies C_{p(a), p(a+1)} \ne 0,\\
-    C_{p(1), p(k+3) \ne 0},\quad
+    C_{p(1), p(k+3)} \ne 0,\quad
     2 \le C_{p(k+1), p(k+2)} C_{p(k+2), p(k+1)}.
   \end{gather}
   このとき，矛盾が起こる．
@@ -298,5 +298,5 @@ $m \in \N$とする．
   が言えれば，定理~\ref{thm:DynkinAux.posDef_of_le_prod}の前提条件を満たすことがわかる．
   これは，補題~\ref{lem:DynkinAux.B_tilde_prod_le}を用いて場合分けすれば示せる．
   よって，$\widetilde{B}_{k+3}$を$C$に埋め込むと，定理~\ref{thm:DynkinAux.posDef_of_le_prod}より，$S(\widetilde{B}_{k+3})$も正定値でなければならない．
-  しかし，これは定理~\ref{thm:CCartanMatrix.A_tilde_isNotPosDef}に矛盾する．
+  しかし，これは定理~\ref{thm:CartanMatrix.A_tilde_isNotPosDef}に矛盾する．
 \end{proof}
