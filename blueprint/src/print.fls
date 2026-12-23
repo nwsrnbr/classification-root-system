@@ -408,12 +408,9 @@ INPUT content.tex
 INPUT ./subsections/introduction.tex
 INPUT ./subsections/introduction.tex
 INPUT subsections/introduction.tex
-INPUT ./subsections/SylvesterCriterion1.tex
-INPUT ./subsections/SylvesterCriterion1.tex
-INPUT subsections/SylvesterCriterion1.tex
-INPUT ./subsections/SylvesterCriterion2.tex
-INPUT ./subsections/SylvesterCriterion2.tex
-INPUT subsections/SylvesterCriterion2.tex
+INPUT ./subsections/SylvesterCriterion.tex
+INPUT ./subsections/SylvesterCriterion.tex
+INPUT subsections/SylvesterCriterion.tex
 INPUT ./subsections/InductionMatrix.tex
 INPUT ./subsections/InductionMatrix.tex
 INPUT subsections/InductionMatrix.tex

@@ -1,0 +1,99 @@
+\filebox{
+  RootSystem.SylvesterCriterion.SylvesterForward
+}
+
+$M \in \M_n(\R)$とし，$I = \{0, 1, \ldots, n - 1\}$とする．
+
+\begin{definition}
+  \label{def:Matrix.leadingSubmatrix}
+  \lean{Matrix.leadingSubmatrix}
+  \leanok
+  $M_k$と書き，$M$の$k$次主小行列を表す．
+\end{definition}
+
+Sylvesterの判定法の$\ref{enu:Sylvester_posdef} \implies \ref{enu:Sylvester_det}$を示す：
+
+\begin{theorem}
+  \label{thm:posDef_leading_minors_pos}
+  \lean{posDef_leading_minors_pos}
+  \leanok
+  \uses{}
+  $M$が正定値行列であるとき，任意の$k \le n$に対し，$\det M_k > 0$である．
+\end{theorem}
+
+\begin{proof}
+  正定値行列の行列式は正であるので，$M_k$が正定値であることを言えば十分である．
+  $M$が正定値ならば，単射$e : \map{\{0, \ldots, m-1\}}{I}$に対し，行列$(M_{e(i), e(j)})_{i, j = 0}^{m-1}$も正定値であるから従う．
+\end{proof}
+
+逆方向の核となる定理を示す：
+
+\begin{theorem}
+  \label{thm:posDef_of_leading_submatrix_posDef_and_det_pos}
+  \lean{posDef_of_leading_submatrix_posDef_and_det_pos}
+  \leanok
+  \uses{}
+  $M \in \M_{n+1}(\R)$はエルミート行列であるとし，$M_n$は正定値であるとする．
+  また，$0 < \det M$とする．
+  このとき，$M$は正定値である．
+\end{theorem}
+
+\begin{proof}
+  $M$をブロック行列で書く：
+  \begin{equation}
+    M = \begin{pmatrix}
+      A & B \\
+      \transpose{B} & D
+    \end{pmatrix}
+  \end{equation}
+  とする．
+  ただし，$A, B, D$はそれぞれ$n \times n$，$n \times 1$，$1 \times 1$の行列である．
+  すると，もちろん$A = M_n$であるから，$A$は正定値である．
+  よって，$A$は可逆であることもわかる．
+  $M$の行列式を計算すると，
+  \begin{equation}
+    \det M = \det A \cdot \det (D - B^* A^{-1} B)
+  \end{equation}
+  となる．
+  $A$は正定値であるから$0 < \det A$であり，また$0 < \det M$であるから，$0 < \det (D - B^* A^{-1} B)$であることがわかる．
+  ここで，Schur補行列$D - B^* A^{-1} B$は$1 \times 1$の行列であるから，正の実数である．
+  よって，Schur補行列$D - B^* A^{-1} B$は正定値である．
+  したがって，$M$も正定値である．
+\end{proof}
+
+\begin{theorem}
+  \label{thm:leading_minors_pos_implies_posDef}
+  \lean{leading_minors_pos_implies_posDef}
+  \leanok
+  \uses{thm:posDef_of_leading_submatrix_posDef_and_det_pos}
+  $M \in \M_n(\R)$はエルミート行列であるとし，任意の$0 < k \le n$に対し，$0 < \det M_k$であるとする．
+  このとき，$M$は正定値である．
+\end{theorem}
+
+\begin{proof}
+  $n$に関する帰納法で示す．
+
+  $n = 0$のとき，$0 < k \le n$に矛盾する．
+
+  $n$まで正しいとし，$n+1$について示す．
+  定理~\ref{thm:posDef_of_leading_submatrix_posDef_and_det_pos}より，$M_n$が正定値であることと，$0 < \det M$であることを示せば良い．
+
+  $M_n$が正定値であるを示す．
+  帰納法の仮定を用いると，$M_n$がエルミートであることと，任意の$0 < k \le n$に対し$(M_n)_k$が正定値であることを示せば良い．
+  $M_n$がエルミートであることは明らかであり，$(M_n)_k = M_k$であるから，任意の$0 < k \le n$に対し，$(M_n)_k$が正定値であることは仮定より従う．
+
+  $0 < \det M$を示す．
+  $M_{n+1} = M$であるから，仮定より従う．
+\end{proof}
+
+\begin{theorem}[Sylvesterの判定法]
+  \label{thm:sylvester_criterion}
+  \lean{sylvester_criterion}
+  \leanok
+  \uses{thm:posDef_leading_minors_pos, thm:leading_minors_pos_implies_posDef}
+  $\R$上$n \times n$エルミート行列$M$に対し，次は同値である：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $M$は正定値行列である．\label{enu:Sylvester_posdef}
+    \item 任意の$0 < k \le n$に対し，$M$の$k$次主小行列(左上$k \times k$をとった行列)の行列式は正である．\label{enu:Sylvester_det}
+  \end{enumerate}
+\end{theorem}

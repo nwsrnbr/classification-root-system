@@ -1,31 +1,29 @@
 \contentsline {section}{\numberline {1}序論}{2}{section.1}%
 \contentsline {section}{\numberline {2}Sylvesterの判定法}{3}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Sylvesterの判定法1}{3}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Sylvesterの判定法2}{4}{subsection.2.2}%
-\contentsline {section}{\numberline {3}行列式と正定値性}{5}{section.3}%
-\contentsline {subsection}{\numberline {3.1}帰納法の準備}{5}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Cartan行列}{6}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}拡大Cartan行列}{7}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}対称化行列}{8}{subsection.3.4}%
-\contentsline {subsection}{\numberline {3.5}Cartan行列の正定値性}{9}{subsection.3.5}%
-\contentsline {section}{\numberline {4}Root pairing}{9}{section.4}%
-\contentsline {subsection}{\numberline {4.1}定義と性質}{10}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Root pairingから定まるCartan行列}{11}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Root pairingから定まるCartan行列の正定値性}{12}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}RootPairingの連結性(既約性)}{14}{subsection.4.4}%
-\contentsline {section}{\numberline {5}GCMとDynkin graph}{17}{section.5}%
-\contentsline {subsection}{\numberline {5.1}一般Cartan行列(GCM)}{17}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Dynkin graph}{19}{subsection.5.2}%
-\contentsline {section}{\numberline {6}分類}{20}{section.6}%
-\contentsline {subsection}{\numberline {6.1}二次形式の上界}{20}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}サイクルがないこと}{22}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}分岐は高々1つであること}{23}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}各頂点は3分岐以下であること}{25}{subsection.6.4}%
-\contentsline {subsection}{\numberline {6.5}枝の長さ1}{26}{subsection.6.5}%
-\contentsline {subsection}{\numberline {6.6}枝の長さ2}{34}{subsection.6.6}%
-\contentsline {subsection}{\numberline {6.7}多重辺}{41}{subsection.6.7}%
-\contentsline {subsection}{\numberline {6.8}2分岐以下の場合の分類}{44}{subsection.6.8}%
-\contentsline {subsection}{\numberline {6.9}3分岐の分類1}{50}{subsection.6.9}%
-\contentsline {subsection}{\numberline {6.10}3分岐の分類2}{56}{subsection.6.10}%
-\contentsline {subsection}{\numberline {6.11}主定理}{59}{subsection.6.11}%
-\contentsline {section}{\numberline {7}付録}{60}{section.7}%
+\contentsline {section}{\numberline {3}行列式と正定値性}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}帰納法の準備}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Cartan行列}{5}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}拡大Cartan行列}{6}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}対称化行列}{7}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Cartan行列の正定値性}{8}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Root pairing}{8}{section.4}%
+\contentsline {subsection}{\numberline {4.1}定義と性質}{8}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Root pairingから定まるCartan行列}{10}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Root pairingから定まるCartan行列の正定値性}{11}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}RootPairingの連結性(既約性)}{13}{subsection.4.4}%
+\contentsline {section}{\numberline {5}GCMとDynkin graph}{16}{section.5}%
+\contentsline {subsection}{\numberline {5.1}一般Cartan行列(GCM)}{16}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Dynkin graph}{18}{subsection.5.2}%
+\contentsline {section}{\numberline {6}分類}{19}{section.6}%
+\contentsline {subsection}{\numberline {6.1}二次形式の上界}{19}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}サイクルがないこと}{21}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}分岐は高々1つであること}{22}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}各頂点は3分岐以下であること}{24}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}枝の長さ1}{25}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}枝の長さ2}{33}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}多重辺}{39}{subsection.6.7}%
+\contentsline {subsection}{\numberline {6.8}2分岐以下の場合の分類}{42}{subsection.6.8}%
+\contentsline {subsection}{\numberline {6.9}3分岐の分類1}{49}{subsection.6.9}%
+\contentsline {subsection}{\numberline {6.10}3分岐の分類2}{55}{subsection.6.10}%
+\contentsline {subsection}{\numberline {6.11}主定理}{57}{subsection.6.11}%
+\contentsline {section}{\numberline {7}付録}{59}{section.7}%

@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Noboru Nawashiro
 -/
 
-import Mathlib.Data.Matrix.Cartan
-import RootSystem.SylvesterCriterion.SylvesterForward
+import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+import RootSystem.SylvesterCriterion
 import RootSystem.Cartan.Auxiliary
 
 

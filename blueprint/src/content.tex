@@ -3,23 +3,7 @@
 
 \section{Sylvesterの判定法}
 
-\begin{theorem}[Sylvesterの判定法]
-  \label{thm:sylvester_criterion}
-  \lean{sylvester_criterion}
-  \leanok
-  \uses{thm:posDef_leading_minors_pos, thm:leading_minors_pos_implies_posDef}
-  $\R$上$n \times n$エルミート行列$M$に対し，次は同値である：
-  \begin{enumerate}[label=(\arabic*)]
-    \item $M$は正定値行列である．\label{enu:Sylvester_posdef}
-    \item 任意の$0 < k \le n$に対し，$M$の$k$次主小行列(左上$k \times k$をとった行列)の行列式は正である．\label{enu:Sylvester_det}
-  \end{enumerate}
-\end{theorem}
-
-以下，$M \in \M_n(\R)$とし，$I = \{0, 1, \ldots, n - 1\}$とする．
-これを示すために，いくつか定義と補題を用意する．
-
-\input{subsections/SylvesterCriterion1.tex}
-\input{subsections/SylvesterCriterion2.tex}
+\input{subsections/SylvesterCriterion.tex}
 
 \section{行列式と正定値性}
 \input{subsections/InductionMatrix.tex}
