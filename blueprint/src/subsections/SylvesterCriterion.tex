@@ -1,0 +1,119 @@
+
+\filebox{
+  RootSystem.SylvesterCriterion.SylvesterCriterion
+}
+
+Let $M \in \M_n(\R)$ and set $I = \{0, 1, \ldots, n - 1\}$.
+
+\begin{definition}
+  \label{def:Matrix.leadingSubmatrix}
+  \lean{Matrix.leadingSubmatrix}
+  \leanok
+  We write $M_k$ for the leading principal submatrix of $M$ of order $k$.
+\end{definition}
+
+We prove the implication
+$\ref{enu:Sylvester_posdef} \implies \ref{enu:Sylvester_det}$
+in Sylvester's criterion:
+
+\begin{theorem}
+  \label{thm:posDef_leading_minors_pos}
+  \lean{posDef_leading_minors_pos}
+  \leanok
+  \uses{}
+  If $M$ is positive definite, then $\det M_k > 0$ for every $k \le n$.
+\end{theorem}
+
+\begin{proof}
+  Since the determinant of a positive definite matrix is positive,
+  it suffices to show that $M_k$ is positive definite.
+  If $M$ is positive definite, then for any injective map
+  $e : \map{\{0, \ldots, m-1\}}{I}$, the matrix
+  $(M_{e(i), e(j)})_{i, j = 0}^{m-1}$ is also positive definite.
+  The claim follows.
+\end{proof}
+
+We next prove the key theorem for the converse implication:
+
+\begin{theorem}
+  \label{thm:posDef_of_leading_submatrix_posDef_and_det_pos}
+  \lean{posDef_of_leading_submatrix_posDef_and_det_pos}
+  \leanok
+  \uses{}
+  Suppose that $M \in \M_{n+1}(\R)$ is Hermitian and that $M_n$ is
+  positive definite.
+  Also, suppose that $0 < \det M$.
+  Then $M$ is positive definite.
+\end{theorem}
+
+\begin{proof}
+  Write $M$ as a block matrix:
+  \begin{equation}
+    M = \begin{pmatrix}
+      A & B \\
+      \transpose{B} & D
+    \end{pmatrix}
+  \end{equation}
+  where $A, B, D$ are matrices of sizes $n \times n$, $n \times 1$,
+  and $1 \times 1$, respectively.
+  Clearly, $A = M_n$, so $A$ is positive definite.
+  In particular, $A$ is invertible.
+  Computing the determinant of $M$, we obtain
+  \begin{equation}
+    \det M = \det A \cdot \det (D - B^* A^{-1} B).
+  \end{equation}
+  Since $A$ is positive definite, we have $0 < \det A$.
+  Together with $0 < \det M$, this implies
+  $0 < \det (D - B^* A^{-1} B)$.
+  Here, the Schur complement $D - B^* A^{-1} B$ is a $1 \times 1$ matrix,
+  and hence is a positive real number.
+  Therefore, the Schur complement $D - B^* A^{-1} B$ is positive definite.
+  It follows that $M$ is also positive definite.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:leading_minors_pos_implies_posDef}
+  \lean{leading_minors_pos_implies_posDef}
+  \leanok
+  \uses{thm:posDef_of_leading_submatrix_posDef_and_det_pos}
+  Suppose that $M \in \M_n(\R)$ is Hermitian and that
+  $0 < \det M_k$ for every $0 < k \le n$.
+  Then $M$ is positive definite.
+\end{theorem}
+
+\begin{proof}
+  We proceed by induction on $n$.
+
+  If $n = 0$, the condition $0 < k \le n$ is impossible.
+
+  Suppose that the claim holds for $n$, and consider the case $n+1$.
+  By Theorem~\ref{thm:posDef_of_leading_submatrix_posDef_and_det_pos},
+  it suffices to show that $M_n$ is positive definite and that
+  $0 < \det M$.
+
+  We first show that $M_n$ is positive definite.
+  By the induction hypothesis, it suffices to show that $M_n$ is
+  Hermitian and that $\det (M_n)_k > 0$ for every $0 < k \le n$.
+  It is clear that $M_n$ is Hermitian.
+  Moreover, since $(M_n)_k = M_k$, the positivity of
+  $\det (M_n)_k$ for every $0 < k \le n$ follows from the assumption.
+
+  It remains to show that $0 < \det M$.
+  Since $M_{n+1} = M$, this follows from the assumption.
+\end{proof}
+
+\begin{theorem}[Sylvester's criterion]
+  \label{thm:sylvester_criterion}
+  \lean{sylvester_criterion}
+  \leanok
+  \uses{thm:posDef_leading_minors_pos, thm:leading_minors_pos_implies_posDef}
+  For an $n \times n$ Hermitian matrix $M$ over $\R$,
+  the following are equivalent:
+  \begin{enumerate}[label=(\arabic*)]
+    \item $M$ is positive definite. \label{enu:Sylvester_posdef}
+    \item For every $0 < k \le n$, the determinant of the $k$-th
+      leading principal submatrix of $M$ (the submatrix consisting of
+      the upper-left $k \times k$ block) is positive.
+      \label{enu:Sylvester_det}
+  \end{enumerate}
+\end{theorem}

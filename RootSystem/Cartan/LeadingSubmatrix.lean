@@ -5,7 +5,7 @@ Authors: Noboru Nawashiro
 -/
 
 import Mathlib.Data.Matrix.Cartan
-import RootSystem.SylvesterCriterion.SylvesterForward
+import RootSystem.SylvesterCriterion
 import RootSystem.Cartan.Auxiliary
 
 

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.3.14)  16 DEC 2026 12:30
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.3.14)  23 DEC 2026 12:13
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -708,98 +708,103 @@ Overfull \hbox (9.39381pt too wide) in paragraph at lines 44--45
 
 
 
-[2]) (./subsections/SylvesterCriterion1.tex
+[2]) (./subsections/SylvesterCriterion.tex
 
-[3]) (./subsections/SylvesterCriterion2.tex
+[3]) (./subsections/InductionMatrix.tex
 
-[4]) (./subsections/InductionMatrix.tex
-
-[5]) (./subsections/Cartan.tex
-
-[6]
+[4]) (./subsections/Cartan.tex
 Overfull \hbox (30.10007pt too wide) in paragraph at lines 52--59
 []\TU/lmr/m/n/10 From Figure [][]3[][], we can see that the vertex $\OML/cmm/m/it/10 n$ \TU/lmr/m/n/10 of each $\OML/cmm/m/it/10 X[] \OMS/cmsy/m/n/10 2 f\OML/cmm/m/it/10 A[]; B[]; C[]; [] D[]; E[]; [] ; E[]; F[]; G[]\OMS/cmsy/m/n/10 g$
  []
 
-) (./subsections/ExtendedCartan.tex
 
-[7]) (./subsections/SymmMatrix.tex
 
-[8]) (./subsections/CartanPosDef.tex) (./subsections/RootPairing.tex
+[5]) (./subsections/ExtendedCartan.tex
+
+[6]) (./subsections/SymmMatrix.tex
+
+[7]) (./subsections/CartanPosDef.tex) (./subsections/RootPairing.tex
+
+[8]) (./subsections/RootPairingCartan.tex
 
 [9]
 
-[10]) (./subsections/RootPairingCartan.tex
+[10]) (./subsections/RootPairingCartanPosDef.tex
 
-[11]) (./subsections/RootPairingCartanPosDef.tex
+[11]
 
-[12]
+[12]) (./subsections/RootPairingConnected.tex
 
-[13]) (./subsections/RootPairingConnected.tex
+[13]
 
 [14]
-
-[15]
 Overfull \hbox (23.24644pt too wide) in paragraph at lines 218--237
 \TU/lmr/m/n/10 We show that $[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 A; k\OT1/cmr/m/n/10 )$ \TU/lmr/m/n/10 follows from $[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 A; i\OT1/cmr/m/n/10 )$\TU/lmr/m/n/10 , and that $[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 B; k\OT1/cmr/m/n/10 )$ \TU/lmr/m/n/10 follows from $[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 B; i\OT1/cmr/m/n/10 )$\TU/lmr/m/n/10 .
  []
 
 
 
-[16]) (./subsections/GCM.tex
+[15]) (./subsections/GCM.tex
 
-[17]
+[16]) (./subsections/DynkinGraph.tex
 
-[18]) (./subsections/DynkinGraph.tex) (./subsections/BoundLemma.tex
+[17]) (./subsections/BoundLemma.tex
 
-[19]
+[18]
 
-[20]) (./subsections/NoCycle.tex
+[19]) (./subsections/NoCycle.tex
 
-[21]) (./subsections/NumOfBranchLeOne.tex
+[20]) (./subsections/NumOfBranchLeOne.tex
 
-[22]
+[21]
 
-[23]) (./subsections/DegreeLeThree.tex
-
-[24]
+[22]) (./subsections/DegreeLeThree.tex
 Overfull \hbox (32.9926pt too wide) in paragraph at lines 23--25
 []\TU/lmr/m/n/10 We derive a contradiction by assuming that $\OT1/cmr/m/n/10 #\OML/cmm/m/it/10 N\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 i\OT1/cmr/m/n/10 ) = [](\OML/cmm/m/it/10 i\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^^U \OT1/cmr/m/n/10 4$\TU/lmr/m/n/10 . Define $\OML/cmm/m/it/10 x \OT1/cmr/m/n/10 := [][] (\OML/cmm/m/it/10 x[]; x[]; [] ; x[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 2
  []
 
-) (./subsections/Energy.tex
+
+
+[23]) (./subsections/Energy.tex
+
+[24]
 
 [25]
 
 [26]
 
 [27]
-
-[28]
 Overfull \hbox (33.50774pt too wide) detected at line 297
 [][] [] \OT1/cmr/bx/n/10 1[] [] \OT1/cmr/m/n/10 = [] [] [] \OT1/cmr/bx/n/10 1[] [] \OML/cmm/m/it/10 :
  []
 
 
 
+[28]
+
 [29]
 
 [30]
 
 [31]
-
-[32]
 Overfull \hbox (6.06786pt too wide) in paragraph at lines 510--516
 \TU/lmr/m/n/10 This follows by substituting the definition of $\OML/cmm/m/it/10 Sq\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 C\OT1/cmr/m/n/10 )$\TU/lmr/m/n/10 . We now verify the assumptions of Lemma [][]6.16[][].
  []
 
+) (./subsections/Inequality.tex
 
-
-[33]) (./subsections/Inequality.tex
-
-[34]
+[32]
 Overfull \hbox (17.57751pt too wide) in paragraph at lines 86--89
 [][]\TU/lmr/bx/n/10 Lemma 6.25. [][][]\TU/lmr/m/n/10 Assume that $\OML/cmm/m/it/10 C$ \TU/lmr/m/n/10 is a GCM, and let $\OML/cmm/m/it/10 u; v \OMS/cmsy/m/n/10 2 \OML/cmm/m/it/10 I$\TU/lmr/m/n/10 . Then, there exists $\OML/cmm/m/it/10 y \OT1/cmr/m/n/10 := [][] (\OML/cmm/m/it/10 y[]; y[]; [] ; y[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 2
+ []
+
+
+
+[33]
+
+[34]
+Overfull \hbox (3.11339pt too wide) detected at line 310
+[]
  []
 
 
@@ -807,127 +812,118 @@ Overfull \hbox (17.57751pt too wide) in paragraph at lines 86--89
 [35]
 
 [36]
-Overfull \hbox (3.11339pt too wide) detected at line 310
-[]
- []
-
-
-
-[37]
 Overfull \hbox (5.67807pt too wide) in paragraph at lines 349--352
 \TU/lmr/m/n/10 We prove the first equality. By Lemma [][]6.23[][] and the pairwise disjointness of $\OML/cmm/m/it/10 B[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 v[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; B[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 v[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; B[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 v[]\OT1/cmr/m/n/10 )$\TU/lmr/m/n/10 ,
  []
 
 
-
-[38]
 Overfull \hbox (18.2505pt too wide) in paragraph at lines 425--429
 \TU/lmr/m/n/10 By Lemma [][]6.27[][], we have $\OML/cmm/m/it/10 u [] B[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 v[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; B[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 v[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; B[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 v[]\OT1/cmr/m/n/10 )$\TU/lmr/m/n/10 . By Lemma [][]6.35[][], the sets $\OML/cmm/m/it/10 B[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 v[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; B[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 v[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; B[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 v[]\OT1/cmr/m/n/10 )$
  []
 
 
 
+[37]
+
+[38]) (./subsections/EdgeWeight.tex
+
 [39]
 
-[40]) (./subsections/EdgeWeight.tex
+[40]
 
 [41]
-
-[42]
 Overfull \hbox (13.36362pt too wide) detected at line 233
 []\OT1/cmr/m/n/10 1 \OMS/cmsy/m/n/10 ^^T \OML/cmm/m/it/10 C[]C[];  \OT1/cmr/m/n/10 1 \OMS/cmsy/m/n/10 ^^T \OML/cmm/m/it/10 C[]C[];  \OT1/cmr/m/n/10 1 \OMS/cmsy/m/n/10 ^^T \OML/cmm/m/it/10 C[]C[];  \OMS/cmsy/m/n/10 8\OML/cmm/m/it/10 i; j \OMS/cmsy/m/n/10 2 \OT1/cmr/m/n/10 [\OML/cmm/m/it/10 m\OT1/cmr/m/n/10 ]\OML/cmm/m/it/10 ;  \OT1/cmr/m/n/10 0 \OMS/cmsy/m/n/10 ^^T \OML/cmm/m/it/10 C[]C[]:
  []
 
 
 
-[43]) (./subsections/PathCase.tex
+[42]) (./subsections/PathCase.tex
+
+[43]
 
 [44]
-
-[45]
 Overfull \hbox (26.48032pt too wide) in paragraph at lines 145--151
 []\TU/lmr/m/n/10 Recall that $[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 a\OT1/cmr/m/n/10 ) = # []$\TU/lmr/m/n/10 . We show that $\OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 b; c; d\OMS/cmsy/m/n/10 g ^^R []$\TU/lmr/m/n/10 .
  []
 
 
 
+[45]
+
 [46]
 
 [47]
 
-[48]
+[48]) (./subsections/BranchOrder.tex
 
 [49]
 
-[50]) (./subsections/BranchOrder.tex
+[50]
 
 [51]
 
 [52]
-
-[53]
-
-[54]
 Overfull \hbox (28.132pt too wide) in paragraph at lines 418--422
 []\TU/lmr/m/n/10 Suppose that $\OML/cmm/m/it/10 a \OT1/cmr/m/n/10 + 1 \OML/cmm/m/it/10 < k \OT1/cmr/m/n/10 + 3$\TU/lmr/m/n/10 . Unfolding the definition of $\OML/cmm/m/it/10 p$\TU/lmr/m/n/10 , we have $\OML/cmm/m/it/10 C[] \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 C[]$\TU/lmr/m/n/10 ,
  []
 
 
 
-[55]) (./subsections/BranchCase.tex
+[53]
+
+[54]) (./subsections/BranchCase.tex
+
+[55]
 
 [56]
-
-[57]
 Overfull \hbox (47.75214pt too wide) in paragraph at lines 237--243
 []\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 g\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s\OT1/cmr/m/n/10 )) = 3$\TU/lmr/m/n/10 . Then $\OML/cmm/m/it/10 C$ \TU/lmr/m/n/10 is Cartan-equivalent to one of the Cartan matrices $\OML/cmm/m/it/10 A[]; B[]; C[]; D[]; E[]; E[]; E[]; F[]; G[]$\TU/lmr/m/n/10 . 
  []
 
+) (./subsections/Classification.tex
 
+[57])
 
-[58]) (./subsections/Classification.tex
-
-[59])
-
-[60]
-Overfull \hbox (9.37167pt too wide) detected at line 157
+[58]
+Overfull \hbox (9.37167pt too wide) detected at line 141
 []
  []
 
 
 
-[61]
+[59]
 File: graphics/positive_definite_graph.pdf Graphic file (type pdf)
 <use graphics/positive_definite_graph.pdf>
 
-Overfull \hbox (35.83722pt too wide) detected at line 251
+Overfull \hbox (35.83722pt too wide) detected at line 235
 []
  []
 
 
 
-[62]
+[60]
 
-[63]
+[61]
 File: graphics/non-positive_definite_graph.pdf Graphic file (type pdf)
 <use graphics/non-positive_definite_graph.pdf>
 )
 
-[64] (./print.aux)
+[62] (./print.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `print.out' has not changed.
-(rerunfilecheck)             Checksum: 1F8901A0E921A1292F5626438BABDE36;6204.
+(rerunfilecheck)             Checksum: 08023276682D21C634DDB0EDE8429F2E;5809.
  ) 
 Here is how much of TeX's memory you used:
- 26607 strings out of 473832
- 516276 string characters out of 5729481
- 929732 words of memory out of 5000000
- 49111 multiletter control sequences out of 15000+600000
+ 26588 strings out of 473832
+ 515725 string characters out of 5729481
+ 928969 words of memory out of 5000000
+ 49095 multiletter control sequences out of 15000+600000
  575256 words of font info for 107 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  116i,17n,121p,607b,961s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on print.pdf (64 pages).
+Output written on print.pdf (62 pages).

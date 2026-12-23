@@ -3,23 +3,7 @@
 
 \section{Sylvester's Criterion}
 
-\begin{theorem}[Sylvester's Criterion]
-  \label{thm:sylvester_criterion}
-  \lean{sylvester_criterion}
-  \leanok
-  \uses{thm:posDef_leading_minors_pos, thm:leading_minors_pos_implies_posDef}
-  Let $M$ be an $n \times n$ Hermitian matrix over $\R$. The following are equivalent:
-  \begin{enumerate}[label=(\arabic*)]
-    \item $M$ is positive-definite.\label{enu:Sylvester_posdef}
-    \item For every $0 < k \le n$, the determinant of the $k$-th leading principal minor of $M$ (the matrix obtained by taking the upper-left $k \times k$ block) is positive.\label{enu:Sylvester_det}
-  \end{enumerate}
-\end{theorem}
-
-In the following, let $M \in \M_n(\R)$ and $I = \{0, 1, \ldots, n - 1\}$.
-To prove this, we prepare several definitions and lemmas.
-
-\input{subsections/SylvesterCriterion1.tex}
-\input{subsections/SylvesterCriterion2.tex}
+\input{subsections/SylvesterCriterion.tex}
 
 \section{Determinants and Positive-Definiteness}
 \input{subsections/InductionMatrix.tex}

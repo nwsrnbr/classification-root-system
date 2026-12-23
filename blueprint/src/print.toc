@@ -1,31 +1,29 @@
 \contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
 \contentsline {section}{\numberline {2}Sylvester's Criterion}{3}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Sylvester's Criterion (I)}{3}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Sylvester's Criterion (II)}{4}{subsection.2.2}%
-\contentsline {section}{\numberline {3}Determinants and Positive-Definiteness}{5}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Preparation for Induction}{5}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Cartan Matrices}{6}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Extended Cartan Matrices}{7}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Symmetrized Matrices}{8}{subsection.3.4}%
-\contentsline {subsection}{\numberline {3.5}Positive Definiteness of Cartan Matrices}{9}{subsection.3.5}%
-\contentsline {section}{\numberline {4}Root pairing}{10}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Definitions and Properties}{10}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Cartan Matrices Defined by Root Pairings}{11}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Positive Definiteness of Cartan Matrices Defined by Root Pairings}{12}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Connectedness (Irreducibility) of RootPairings}{14}{subsection.4.4}%
-\contentsline {section}{\numberline {5}GCMs and Dynkin Graphs}{17}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Generalized Cartan Matrices (GCM)}{17}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Dynkin Graph}{19}{subsection.5.2}%
-\contentsline {section}{\numberline {6}Classification}{20}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Upper Bound for the Quadratic Form}{20}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Absence of Cycles}{21}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}There Is at Most One Branching Vertex}{22}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Each Vertex Has Degree at Most 3}{25}{subsection.6.4}%
-\contentsline {subsection}{\numberline {6.5}Branches of Length (I)}{26}{subsection.6.5}%
-\contentsline {subsection}{\numberline {6.6}Branches of Length (II)}{34}{subsection.6.6}%
-\contentsline {subsection}{\numberline {6.7}Multiple Edges}{41}{subsection.6.7}%
-\contentsline {subsection}{\numberline {6.8}Classification in the Case of Degree at Most 2}{44}{subsection.6.8}%
-\contentsline {subsection}{\numberline {6.9}Classification of 3-Branch Vertices (I)}{51}{subsection.6.9}%
-\contentsline {subsection}{\numberline {6.10}Classification of 3-Branch Vertices (II)}{56}{subsection.6.10}%
-\contentsline {subsection}{\numberline {6.11}Main Theorems}{59}{subsection.6.11}%
-\contentsline {section}{\numberline {7}Appendix}{61}{section.7}%
+\contentsline {section}{\numberline {3}Determinants and Positive-Definiteness}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Preparation for Induction}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Cartan Matrices}{5}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Extended Cartan Matrices}{6}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Symmetrized Matrices}{7}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Positive Definiteness of Cartan Matrices}{8}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Root pairing}{8}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Definitions and Properties}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Cartan Matrices Defined by Root Pairings}{10}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Positive Definiteness of Cartan Matrices Defined by Root Pairings}{11}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Connectedness (Irreducibility) of RootPairings}{13}{subsection.4.4}%
+\contentsline {section}{\numberline {5}GCMs and Dynkin Graphs}{16}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Generalized Cartan Matrices (GCM)}{16}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Dynkin Graph}{18}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Classification}{18}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Upper Bound for the Quadratic Form}{18}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Absence of Cycles}{20}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}There Is at Most One Branching Vertex}{21}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Each Vertex Has Degree at Most 3}{23}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Branches of Length (I)}{24}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Branches of Length (II)}{33}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Multiple Edges}{40}{subsection.6.7}%
+\contentsline {subsection}{\numberline {6.8}Classification in the Case of Degree at Most 2}{43}{subsection.6.8}%
+\contentsline {subsection}{\numberline {6.9}Classification of 3-Branch Vertices (I)}{49}{subsection.6.9}%
+\contentsline {subsection}{\numberline {6.10}Classification of 3-Branch Vertices (II)}{55}{subsection.6.10}%
+\contentsline {subsection}{\numberline {6.11}Main Theorems}{58}{subsection.6.11}%
+\contentsline {section}{\numberline {7}Appendix}{59}{section.7}%
